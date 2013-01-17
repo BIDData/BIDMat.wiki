@@ -1,0 +1,18 @@
+===Prerequisites===
+* You need a 64-bit Linux or Windows 7 machine. BIDMat may run on later or earlier 64-bit windows but is untested. Also our Linux testing has been solely on RedHat Enterprise Linux 6, so we cant vouch for portability to other Linuxes. 
+
+* You need a version 1.5 or later JVM from Oracle. BIDMat relies heavily on native code which will not run correctly from other JVMs, e.g. the OpenJDK which is the default on Linux. 
+
+* You need an installation of Scala from http://www.scala-lang.org/. We have tested Scala 2.9.1 and 2.9.2 but not other versions. Make sure that scala is on your path and can be run by typing "scala". Trying running scala by itself, start it up, enter some simple math expressions (e.g. "4+5") to make sure its working.
+
+* To use CUDA with an NVidia GPU you need to have a current version of the CUDA driver and CUDA toolkit installed from here https://developer.nvidia.com/cuda-toolkit. Check the INSTALLING.txt file in BIDMat for info on what GPUs and versions of the CUDA toolkit are supported.
+
+===Libraries===
+BIDMat is now housed on Github at [https://github.com/jcanny/BIDMat https://github.com/jcanny/BIDMat]. To get it, do the following:
+
+* If you haven't already: install <code>git</code> on your machine. If you're running windows, it will help to install [http://cygwin.org/ cygwin].
+* Choose a parent directory where you would like to keep the code, and run <code>git clone https://github.com/jcanny/BIDMat.git</code>
+* This will create a directory BIDMat under the parent, containing executables, libs and source code.
+* Follow the directions in BIDMat/INSTALLING.txt
+
+If you're on Linux, running the "bidmat" script from within the BIDMat directory should work (don't try it from somewhere else, it uses relative paths). In windows there is a bidmat.cmd script but you first need to add the dll's to windows path. i.e. add <root_dir>/BIDMat/lib/win64 to the windows path.
