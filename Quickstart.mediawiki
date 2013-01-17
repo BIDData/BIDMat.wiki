@@ -1,0 +1,438 @@
+===Testing Installation and Performance===
+On startup you should see something like this:
+<code><pre>
+$ bidmat
+Loading .\lib\bidmat_init.scala...
+import BIDMat.{Mat, FMat, DMat, IMat, CMat, BMat, CSMat, SMat, SDMat, GMat, GIMat, GSMat, HMat}
+import BIDMat.MatFunctions._
+import BIDMat.SciFunctions._
+import BIDMat.Solvers._
+import BIDMat.Plotting._
+1 CUDA device found
+
+Welcome to Scala version 2.9.2 (Java HotSpot(TM) 64-Bit Server VM, Java 1.6.0_29).
+Type in expressions to have them evaluated.
+Type :help for more information.
+
+scala> 
+</pre></code>
+indicating that the main classes loaded and that a GPU was found. 
+
+Now type the following to create a random matrix:
+<code><pre>
+scala> val a = rand(3000,3000)
+a: BIDMat.FMat =
+   0.67636   0.58297   0.21284   0.97019  0.087385   0.76965   0.47488...
+   0.31279   0.59530   0.25992   0.51720  0.087299   0.80404   0.83870...
+   0.10547   0.55967   0.44922   0.14059   0.16301  0.044989   0.56812...
+   0.83065   0.52546   0.91525   0.16164   0.54631   0.55759   0.21399...
+   0.15675  0.063413   0.78380   0.41679   0.36221   0.78108   0.60856...
+   0.69485   0.72586   0.72184   0.64364  0.050727   0.98329   0.11313...
+   0.88596   0.90342   0.47425   0.51451   0.11018   0.87259   0.72264...
+   0.84817   0.11027   0.19484  0.055551   0.93872   0.22773   0.30985...
+        ..        ..        ..        ..        ..        ..        ..
+</pre></code>
+This uses Intel MKL to generate the matrix, so if it works it means the MKL native code has correctly loaded. Now try:
+
+<code><pre>
+scala> flip; val b = a*a; val ff=gflop
+b: BIDMat.FMat =
+  751.01  751.43  750.92  747.53  750.46  744.76  750.68  750.70  743.39...
+  741.96  751.55  750.10  750.51  741.24  743.60  748.20  757.36  751.57...
+  733.65  751.63  742.97  746.11  738.84  736.44  752.63  745.63  738.64...
+  757.46  781.16  768.23  760.90  766.52  764.85  767.87  762.57  756.51...
+  749.71  754.50  744.89  747.67  752.67  747.45  744.02  742.98  751.14...
+  738.64  753.36  745.65  750.14  737.78  750.55  741.35  753.49  747.13...
+  744.36  761.97  749.35  753.30  747.55  742.92  745.93  753.28  747.26...
+  764.38  768.82  767.72  775.11  767.92  768.01  772.17  775.47  762.84...
+      ..      ..      ..      ..      ..      ..      ..      ..      ..
+
+ff: (Float, Float) = (183.05086,0.295)
+</pre></code>
+This multiplies a by itself and stores the result in b. The functions flip and gflop compute the time and number of Gflops for this call. These values show that the calculation took about 0.3 seconds and netted 183 Gflops. Your machine may be slower or faster (this was for a core i7-2600), but something much slower than this indicates a problem.
+
+Now to test the GPU, do:
+<code><pre>
+scala> val g = grand(3000,3000)
+g: BIDMat.GMat =
+   0.40568   0.11267  0.050967   0.38183   0.91456   0.40912   0.21009...
+   0.59785   0.41277   0.71035   0.68531   0.43714   0.52936   0.53473...
+   0.11102  0.015594   0.25566   0.25119   0.77686   0.62957   0.63329...
+   0.32611  0.082551   0.45868   0.30447  0.088703   0.87002   0.24415...
+   0.97801   0.23068   0.14317   0.82725   0.53067   0.91981   0.72807...
+   0.46033   0.77612   0.69303   0.15826   0.33749   0.82725   0.68517...
+   0.96959   0.40553   0.22919   0.71966   0.74566   0.95769   0.31992...
+   0.17353   0.38096   0.60261   0.77322   0.99008   0.95707   0.69294...
+        ..        ..        ..        ..        ..        ..        ..
+
+
+scala> flip; val h = g*g; val ff=gflop
+h: BIDMat.GMat =
+  759.61  759.56  752.52  748.68  750.42  766.10  751.53  746.98  758.98...
+  741.68  754.99  743.98  744.17  748.52  756.97  752.39  752.53  760.33...
+  741.08  740.15  745.79  747.47  750.61  761.28  738.41  748.33  752.16...
+  749.40  752.29  757.17  753.22  757.10  762.86  757.24  753.07  768.75...
+  726.33  727.78  728.81  730.70  723.53  740.67  729.84  733.18  731.35...
+  753.98  754.07  761.71  749.98  759.18  762.26  750.86  754.75  757.96...
+  743.21  738.98  746.01  742.26  752.80  750.21  743.48  741.29  750.70...
+  744.79  752.71  756.96  755.16  767.80  780.20  759.22  755.62  762.06...
+      ..      ..      ..      ..      ..      ..      ..      ..      ..
+
+ff: (Float, Float) = (782.6087,0.069)
+</pre></code>
+If this works, it means the CUDA libs have loaded correctly.
+This creates a random matrix in GPU memory, then multiplies it by itself and stores the result in h (which will also be in GPU memory). This time the calculation netted about 780 Gflops. You can also do:
+
+<code><pre>
+scala> flip; h ~ g*g; val ff=gflop
+ff: (Float, Float) = (964.2857,0.056)
+</pre></code>
+
+Which stores the result in the existing matrix h instead of creating a new one. As you can see, this speeds things up and nets nearly a teraflop. The GPU is a GTX-680.
+
+Finally, try:
+<code><pre>
+scala> flip; exp(g,h); val ff=gflop
+ff: (Float, Float) = (0.47368422,0.019)
+</pre></code>
+
+This tests that out the BIDMat custom CUDA kernels loaded correctly.
+
+===Define Some Matrices===
+
+Type the following to create an integer matrix:
+
+<code><pre>
+scala> val a = 1\2\3 on 4\5\6
+a: BIDMat.IMat =
+   1   2   3
+   4   5   6
+</pre></code>
+
+"IMat" is an integer (32bit) dense matrix class. The operator \ is horizontal concatenation between matrices, and "on" is a vertical concatenation operator. "\" has higher precedence than "on", so the rows group together. The input arguments were integers, not matrices, but the library includes an implicit cast from Int to IMat. There is an instance of the \ operator that takes an integer as a second argument, so the input arguments to \ are "close enough" (only one implicit cast away) to produce a matrix output. 
+
+Try now
+
+<code><pre>
+scala> val a = 1.0\2\3 on 4.0\5\6
+a: BIDMat.DMat =
+   1   2   3
+   4   5   6
+</pre></code>
+
+"DMat" is a double precision floating-point dense matrix class. The \ operator exists in the DMat class, and there is an implicit conversion from Doubles to DMat, so the first argument converts up to a DMat. The arguments are once again close enough to match and produce a DMat output. Its safer to stick to arguments of one type however.
+
+<code><pre>
+scala> val a = 1.0f\2\3 on 4f\5\6
+a: BIDMat.FMat =
+   1   2   3
+   4   5   6
+</pre></code>
+
+"FMat" is a single precision floating-point dense matrix class. In contrast to Matlab and many other tools, most BIDMat routines return single-precision values and FMat's. This is for size and speed. Float matrices consume half the space and calculations are much faster. On a commodity GPU they are 4-10 times faster. To generate an FMat, we had to start with floating point values. In the base Scala language, 1.0 is a double-precision value, while 1.0f is single-precision.
+
+A few other options:
+<code><pre>
+scala> val b = row(3,5,8,9)
+b: BIDMat.FMat =
+   3   5   8   9
+
+scala> val c = irow(1,1,1)
+c: BIDMat.IMat =
+   1   1   1
+
+scala> val d = drow(1,2,3)
+d: BIDMat.DMat =
+   1   2   3
+</pre></code>
+"row" takes a variable number of arguments and returns a 1xn FMat. "irow" returns a 1xn IMat, and "drow" returns a DMat. 
+
+You can also use ranges in two ways:
+
+<code><pre>
+scala> irow(0 to 5)
+res4: BIDMat.IMat =
+   0   1   2   3   4   5
+
+scala> (1 to 5) on (0 to 4)
+res5: BIDMat.IMat =
+   1   2   3   4   5
+   0   1   2   3   4
+</pre></code>
+i.e. ranges can be used as arguments to row constructors, or can implicitly cast to IMat's when they match an operator or function argument.
+
+A visually cleaner way to use ranges is with Scala's -> operator. If you know Scala, you may know that a->b actually evaluates to a 2-tuple of a,b. However BIDmat has implicit rules to cast 2-tuples of numbers to ranges, and from there they can be used to define matrices:
+
+<code><pre>
+scala> (0->4)on(3->7)
+res5: BIDMat.IMat =
+   0   1   2   3
+   3   4   5   6
+</pre></code>
+
+Note that the -> operator creates ''open'' ranges, i.e. the upper limit is not part of the sequence (like the "until" operator). This simplifies typical indexing expressions in Scala's zero-based matrix indexing regimen.
+
+There are similar column operators col, icol and fcol, e.g. 
+<code><pre>
+scala> fcol(0 to 3)
+res4: BIDMat.FMat =
+   0
+   1
+   2 
+   3
+</pre></code>
+Or you can produce columns from rows using the transpose method .t :
+<code><pre>
+scala> (0 to 3).t
+res4: BIDMat.IMat =
+   0 
+   1   
+   2   
+   3
+</pre></code>
+
+===Matrix-Creating Functions===
+There are several matrix-generating functions: ones, zeros, rand, sprand. Most functions generate FMat results. For random numbers: 
+<code><pre>
+scala> val a = rand(4,4)
+a: BIDMat.FMat =
+   0.46293  0.097704   0.71535   0.10383
+   0.12652   0.71330   0.35587   0.72320
+   0.45308   0.45136  0.069531   0.39674
+   0.73676   0.14168   0.91742   0.64497
+</pre></code>
+and:
+<code><pre>
+scala> rand(3,3) \ ones(3,2) \ zeros(3,4)
+res23: BIDMat.FMat =
+  0.99463  0.15353  0.78576        1        1        0        0        0        0
+  0.50341  0.73873  0.40323        1        1        0        0        0        0
+  0.74681  0.89536  0.34410        1        1        0        0        0        0
+</pre></code>
+There are also integer and double precision floating point versions iones, izeros, dones, dzeros and drand.
+
+===Accessing matrix elements===
+You can access matrix elements in the usual way:
+<code><pre>
+scala> val a = 1\2\3 on 4\5\6 on 7\8\9
+a: BIDMat.IMat =
+   1   2   3
+   4   5   6
+   7   8   9
+
+scala> a(0,0)
+res0: Int = 1
+scala> a(1,2)
+res1: Int = 6
+</pre></code>
+
+Note that indices are zero-based, like Java, C and Scala. Assignment works as expected:
+
+<code><pre>
+scala> a(1,1)= -1
+res2: Int = -1
+
+scala> a
+res3: BIDMat.IMat =
+   1   2   3
+   4  -1   6
+   7   8   9
+</pre></code>
+
+Arrays are stored in '''column-major order''' (Fortran and Matlab style). They support single indices, which will be the position of the element in the internal data array. So:
+
+<code><pre>
+scala> a(5)
+res5: Int = 8
+
+scala> a(3) = 0
+res6: Int = 0
+
+scala> a
+res8: BIDMat.IMat =
+   1   0   3
+   4  -1   6
+   7   8   9
+</pre></code>
+
+===Slicing===
+BIDMat supports slicing of arrays by vectors of indices and by wildcards. So:
+
+<code><pre>
+scala> a(0,?)
+res9: BIDMat.IMat =
+   1   0   3
+
+scala> a(?,1)
+res10: BIDMat.IMat =
+   0
+  -1
+   8
+</pre></code>
+
+You can use ranges for slicing:
+
+<code><pre>
+scala> a(0 to 1, 0 to 1)
+res11: BIDMat.IMat =
+   1   0
+   4  -1
+</pre></code>
+
+or integer matrices of particular elements:
+
+<code><pre>
+scala> a(0\2, 0\2)
+res12: BIDMat.IMat =
+   1   3
+   7   9
+</pre></code>
+
+Slices are assignable
+
+<code><pre>
+scala> a(0 \ 2, 0 \ 2) = 2\2 on 4\4
+
+scala> a
+res14: BIDMat.IMat =
+   2   0   2
+   4  -1   6
+   4   8   4
+</pre></code>
+
+Slices support filling with constants
+
+<code><pre>
+scala> a(?,1) = 0
+
+scala> a
+res1: BIDMat.IMat =
+   2   0   2
+   4   0   6
+   4   0   4
+</pre></code>
+
+Slice indices can be single, accessing the array in column-major order as though it were a single column:
+
+<code><pre>
+scala> a(?)
+res2: BIDMat.IMat =
+   2
+   4
+   4
+   0
+   0
+   0
+   2
+   6
+   4
+
+scala> a(?)=1
+
+scala> a
+res4: BIDMat.IMat =
+   1   1   1
+   1   1   1
+   1   1   1
+</pre></code>
+
+Finally, ranges can be used to fill slices within matrices, or even to create new matrices. In the latter case, you have to guide the compiler about the type of the result so that the implicit case from range to matrix can take effect. Like this:
+
+<code><pre>
+scala> val r:IMat = 0->3
+r: BIDMat.IMat =
+   0   1   2
+</pre></code>
+
+===Find Functions===
+
+Find functions return tuples of indices and possibly values on non-zero elements. e.g. '''find(A)''' returns the single indices of non-zero elements on A. Recall that single indices are of the form '''row + col * nrows''' for matrices in column-major order. 
+
+<code><pre>
+scala> b
+res5: BIDMat.DMat =
+         0   0.87985         0
+   0.78089         0   0.38906
+         0   0.13684  0.078547
+         0         0   0.63639
+         0         0         0
+
+
+scala> find(b)
+res6: BIDMat.IMat =
+   1
+   5
+   7
+  11
+  12
+  13
+</pre></code>
+
+The function '''find2(A)''' returns a two-tuple of the row and column indices of non-zeros of A:
+
+<code><pre>
+scala> val binds = find2(b)
+binds: (BIDMat.IMat, BIDMat.IMat) =
+(   1
+   0
+   2
+   1
+   2
+   3
+,   0
+   1
+   1
+   2
+   2
+   2
+)
+
+scala> binds._1 \ binds._2
+res9: BIDMat.IMat =
+   1   0
+   0   1
+   2   1
+   1   2
+   2   2
+   3   2
+</pre></code>
+
+And '''find3(A)''' returns a three tuple with rowindex, colindex, and value:
+
+<code><pre>
+scala> val binds = find3(b)
+binds: (BIDMat.IMat, BIDMat.IMat, BIDMat.FMat) =
+(   1
+   0
+   2
+   1
+   2
+   3
+,   0
+   1
+   1
+   2
+   2
+   2
+,   0.78089
+   0.87985
+   0.13684
+   0.38906
+  0.078547
+   0.63639
+)
+
+scala> binds._1 \ binds._2 \ binds._3
+res10: BIDMat.FMat =
+         1         0   0.78089
+         0         1   0.87985
+         2         1   0.13684
+         1         2   0.38906
+         2         2  0.078547
+         3         2   0.63639
+</pre></code>
+
+Note that the index matrices returned by '''find''', '''find2''' and '''find3''' are all IMat type. But the value array returned by '''find3''' matches the type of the input matrix.
+
+===Type Errors===
+Generally these operators should behave as expected, but occasionally there will be an ambigious type cast causing an error. In those cases, you can always make indices and RHS types explicit by creating indices of type IMat and RHS matrices of type matching the LHS, i.e. DMat, FMat or IMat.
