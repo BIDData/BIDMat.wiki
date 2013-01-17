@@ -1,4 +1,3 @@
-
 ===Timing===
 To facilitate time measurements and code optimization, BIDMat includes MATLAB-like timing functions '''tic''' and '''toc'''. They can be used to time calculations:
 
@@ -166,4 +165,8 @@ does not store the contents of a in e but
 e ~ a+0       or      e ~ a*1
 </pre>
 
-will.
+will. To copy one matrix into another existing matrix,  use:
+
+<pre>
+e <-- a
+</pre>
