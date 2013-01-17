@@ -1,6 +1,6 @@
 ===Testing Installation and Performance===
 On startup you should see something like this:
-<code>
+<pre>
 $ bidmat
 Loading .\lib\bidmat_init.scala...
 import BIDMat.{Mat, FMat, DMat, IMat, CMat, BMat, CSMat, SMat, SDMat, GMat, GIMat, GSMat, HMat}
@@ -15,7 +15,7 @@ Type in expressions to have them evaluated.
 Type :help for more information.
 
 scala> 
-</code>
+</pre>
 indicating that the main classes loaded and that a GPU was found. 
 
 Now type the following to create a random matrix:
