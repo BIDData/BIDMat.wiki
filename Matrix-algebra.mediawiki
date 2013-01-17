@@ -1,7 +1,8 @@
+
 ===Timing===
 To facilitate time measurements and code optimization, BIDMat includes MATLAB-like timing functions '''tic''' and '''toc'''. They can be used to time calculations:
 
-<code><pre>
+<pre>
 scala> val n = 5000; val a = rand(n,n); val b = rand(n,n)
 n: Int = 5000
 a: BIDMat.FMat =
@@ -14,23 +15,23 @@ a: BIDMat.FMat =
    0.88596   0.66543   0.45513  0.021340   0.31171   0.68933   0.30451   0.87223 ...
 scala> tic; {val c = a*b}; val t1 = toc
 res4: Double = 2.581
-</pre></code>
+</pre>
 
 Showing that the matrix multiply took about 2.6 seconds. The parenthesis around the matrix multiply simply convert the expression into a unit and suppress printing the contents of c. 
 
 There is a similar pair of functions '''flip''' and '''flop''' that compute both time and net gigaflops since the last flip:
 
-<code><pre>
+<pre>
 scala> flip; {val c = a*b}; val t1 = flop
 t1: (Double, Double) = (96.86168151879117,2.581)
-</pre></code>
+</pre>
 
 Showing that this operation netted 97 Gigaflops. Dense matrix multiply is one of the few operations that is not memory-bound. Most other operations are substantially slower. e.g. addition of matrices: 
 
-<code><pre>
+<pre>
 scala> flip; for (i<-0 until 100) {c~a+b}; val t1= flop
 t1: (Double, Double) = (0.5330490405117271,4.69)
-</pre></code>
+</pre>
 
 and the for loop was used to repeat the operation often enough to get an accurate time measurement.
 
@@ -44,7 +45,7 @@ Standard matrix operators are available (*, +, -). There are also element-wise m
 
 e.g.
 
-<code><pre>
+<pre>
 scala> val a = col(1,2,3)*row(0 to 3)
 a: BIDMat.FMat =
    0   1   2   3
@@ -62,13 +63,13 @@ res16: BIDMat.FMat =
    0   1   2   3
    0   4   8  12
    0   9  18  27
-</pre></code>
+</pre>
 
 ===Comparison Operators===
 
 The comparison operators >, <, ==, <=, >=, != are available. They are applied element-wise, like the arithmetic operators +, -, *@ and /@. Right now, they return a result matrix of the same type as the argument matrices filled with 1 (true) or 0 (false). This is to support filtering the contents of a matrix of the original type by element-wise multiplication. This may change in future. There is currently no binary matrix type, so there is no other clearly better type choice than the argument matrix types. 
 
-<code><pre>
+<pre>
 scala> val a = rand(3,4); val b = rand(3,4)
 a: BIDMat.FMat =
     0.98297    0.22743  0.0038280    0.91555
@@ -91,12 +92,12 @@ res18: BIDMat.FMat =
    1   0   0   1
    1   1   1   0
    0   1   1   1
-</pre></code>
+</pre>
 
 ===Equation Solving Operators===
 There are two equation solving operators / and \\. These operators solve systems of equations on the left and right, respectively:
 
-<code><pre>
+<pre>
 scala> a
 res8: BIDMat.FMat =
    0.15675   0.43748  0.081511   0.46293
@@ -136,33 +137,33 @@ e: BIDMat.FMat =
 scala> e * a
 res13: BIDMat.FMat =
   0.67636  0.31279  0.10547  0.83065
-</pre></code>
+</pre>
 
 ===Reusing Storage===
 Each matrix operator generates a new matrix to hold its output. To save on storage, there is an alternative "assignment" operator ~ which saves the result into an existing matrix. e.g. If a, b, and c all have the same dimensions:
 
-<code><pre>
+<pre>
 a ~ b + c 
-</pre></code>
+</pre>
 
 stores the result of the addition in a, without creating a new matrix. Since the expression (a + b) would normally produce a new matrix for output, the operator ~ is chosen to have ''higher'' precedence than arithmetic operators. So a ~ b + c associates as (a ~ b) + c. The pair (a ~ b) contains an operand b and a target matrix a, so when the + method is invoked on it, it is able to perform the addition and then save the result into a. For more complicated expressions, temporary variables can be used to save partial results, keeping in mind the precedence of ~. For example, the expression a*b + c*d requires temp storage for the results (a*b) and (c*d), and then another matrix to hold the final result. It can be implemented with 
 
-<code><pre>
+<pre>
 e ~ (t1~ a*b) + (t2~ c*d)
-</pre></code>
+</pre>
 
 where t1 and t2 are temp matrices whose dimensions match the results of the matrix multiplies.
 
 '''Caution''': ~ is an operator that generates an operand/destination pair, but the operators applied to this pair do the saving. So
 
-<code><pre>
+<pre>
 e ~ a
-</pre></code>
+</pre>
  
 does not store the contents of a in e but 
 
-<code><pre>
+<pre>
 e ~ a+0       or      e ~ a*1
-</pre></code>
+</pre>
 
 will.
