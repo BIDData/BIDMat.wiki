@@ -12,6 +12,7 @@ BIDMat is a matrix/machine learning toolkit designed to be the fastest and most 
 4. Provide high-speed, low-latency communication primitives on clusters (butterfly mixing) for the fast model-mixing needed by stochastic gradient and monte-carlo optimization methods. 
 
 5. Leverage recently-developed block linear-systems and eigenvalue solvers. These solvers use blocks of vectors or ''multi-vectors'' to reduce the number of passes over large datasets when solving linear equations or computing eigenvalues.
+<font size="3">
 
 [[Installation]]
 
@@ -40,5 +41,7 @@ BIDMat is a matrix/machine learning toolkit designed to be the fastest and most 
 [[Random Number Generators]]
 
 [[Plotting]]
+
+</font>
 
 
