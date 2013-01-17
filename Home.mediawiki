@@ -1,5 +1,4 @@
 =BIDMat Matrix Library Documentation=
-__TOC__
 ==Overview==
 
 BIDMat is a matrix/machine learning toolkit designed to be the fastest and most scalable solution for large-scale behavioral data analysis on single machines or clusters. In more detail its designed to:
@@ -14,42 +13,33 @@ BIDMat is a matrix/machine learning toolkit designed to be the fastest and most 
 
 5. Leverage recently-developed block linear-systems and eigenvalue solvers. These solvers use blocks of vectors or ''multi-vectors'' to reduce the number of passes over large datasets when solving linear equations or computing eigenvalues.
 
-==[[Installation|Installation]]==
+[[Installation]]
 
 [[Quickstart]]
 
 [[Matrix Algebra]]
 
-==[[Complex Matrices]]==
+[[Complex Matrices]]
 
-==[[Loading and Saving Matrices]]==
+[[Loading and Saving Matrices]]
 
-==[[Disk-Proxy Matrices]]==
+[[Disk-Proxy Matrices]]
 
-==[[Sparse Matrices]]==
+[[Sparse Matrices]]
 
-==[[String Matrices]]==
+[[String Matrices]]
 
-==[[GPU Matrices]]==
+[[GPU Matrices]]
 
-==[[Matrix Functions]]==
+[[Matrix Functions]]
 
-==[[Scientific Functions]]==
+[[Scientific Functions]]
 
-==[[Linear Solvers and Eigenvalues]]==
+[[Linear Solvers and Eigenvalues]]
 
-==[[Random Number Generators]]==
+[[Random Number Generators]]
 
-==[[Plotting]]==
+[[Plotting]]
 
-==[[Parallelization and Butterfly Mixing]]==
+[[Parallelization and Butterfly Mixing]]
 
-==[[Logistic and Linear Regression]]==
-
-==[[Factor Models]]==
-
-==[[Clustering]]==
-
-==[[Network Algorithms]]==
-
-==[[Benchmarks]]==
