@@ -41,5 +41,4 @@ BIDMat is a matrix/machine learning toolkit designed to be the fastest and most 
 
 [[Plotting]]
 
-[[Parallelization and Butterfly Mixing]]
 
