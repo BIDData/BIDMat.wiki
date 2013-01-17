@@ -14,7 +14,7 @@ BIDMat is a matrix/machine learning toolkit designed to be the fastest and most 
 
 5. Leverage recently-developed block linear-systems and eigenvalue solvers. These solvers use blocks of vectors or ''multi-vectors'' to reduce the number of passes over large datasets when solving linear equations or computing eigenvalues.
 
-==[Installation]==
+==[[Installation]]==
 
 ==[[Quickstart]]==
 
