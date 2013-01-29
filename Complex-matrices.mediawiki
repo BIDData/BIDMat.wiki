@@ -58,3 +58,4 @@ res2: BIDMat.FMat =
 The operator ".i" therefore has two different meanings: When applied to an FMat, it returns a CMat which is sqrt(-1) times the original matrix. When applied to a CMat, it extracts the imaginary part and returns it as an FMat. This is done for simplicity but it could be confusing. If so, the operator ".im" is an alias which will extract the imaginary part of a CMat. 
 
 ===Operations===
+Most of the operations defined for real matrices will work on complex matrices (algebraic operators, concatenation, slicing, find functions). But comparison operators (<,>,==,>=,<=,!=) will not since complex numbers have no linear ordering. 
