@@ -1,4 +1,4 @@
-
+===Representation===
 Arrays are stored in '''column-major order''' (Fortran and Matlab style). They support single indices, which will be the position of the element in the internal data array. So:
 
 <pre>
