@@ -1,5 +1,5 @@
 ===Basics===
-BIDMat includes a complex, single precision matrix type called CMat. Real/complex pairs are stored in consecutive memory words as floats. There is however, no complex scalar type. Similar to Matlab, a complex scalar is realized as a 1x1 matrix. 
+BIDMat includes a complex, single precision matrix type called CMat. Internally, real/complex pairs are stored in consecutive memory words as floats which supports the scientific library functions defined for complex matrices. There is however, no complex scalar type. Similar to Matlab, a complex scalar is realized as a 1x1 matrix. 
 
 To create a complex value, you can use the "i" method like this:
 <pre>
@@ -32,7 +32,12 @@ c: BIDMat.CMat =
    0.36922+0.82463i   0.78521+0.27711i   0.67254+0.71312i...
    0.87246+0.25732i   0.14137+0.19628i   0.98884+0.96585i...
 </pre>
-
+and if we ask for an "element" of this matrix, we get:
+<pre>
+scala> c(1,2)
+res1: BIDMat.CMat =
+    0.038354+0.76330i
+</pre>
 ===Extracting Parts===
 To extract the real or imaginary parts of a complex matrix, use the operators ".r" and ".i". Like this:
 <pre>
