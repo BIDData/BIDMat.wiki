@@ -78,7 +78,7 @@ To sort each row, use '''sort(A,2)''' or '''sortdown(A,2)'''.
 
 To sort rows of a matrix (in lexicographic order), there are two functions '''sortlex(A)''' and '''sortrows(A)'''. '''sortlex''' returns only the permutation matrix for the sort. '''sortrows''' returns both the permutation matrix and the matrix itself. 
 
-<code><pre>
+<pre>
 scala> a
 a: BIDMat.DMat =
    0.083308  0.0053793    0.60398
@@ -105,7 +105,7 @@ res26: BIDMat.DMat =
     0.39092    0.65965   0.020080
     0.53446    0.91638    0.59250
     0.75904    0.91294    0.43385
-</pre></code>
+</pre>
 
 Finally, for descending sorts there are functions '''sortlexdown''' and '''sortrowsdown'''.
 
@@ -120,7 +120,7 @@ The function '''inv(A)''' returns the inverse of the square matrix '''A'''. Matr
 
 There are two eigenvalue functions for symmetric matrices. Both can return two values: a column vector of eigenvalues, and a square matrix whose columns are the corresponding eigenvectors. The '''eig''' function takes two arguments, the matrix '''A''', and a boolean flag which determines whether the eigenvectors are returned. '''eig''' uses reduction to tridiagonal form followed by calculation of eigenvalues. The second function is '''feig''' which uses a faster, divide-and-conquer algorithm for eigenvalues and eigenvectors. 
 
-<code><pre>
+<pre>
 scala> aa
 aa: BIDMat.DMat =
   2.9260  1.6648  2.5727  2.2300
@@ -147,14 +147,14 @@ res31: BIDMat.DMat =
   0.27301  0.31132  0.45670   8.6492
   0.27301  0.31132  0.45670   8.6492
   0.27301  0.31132  0.45670   8.6492
-</pre></code>
+</pre>
 
 Both algorithms take O(n^3) steps, and '''feig''' is about twice as fast as '''eig''' when retrieving the eignvectors. '''feig''' should be used only with positive definite matrices. '''eig''' requires about twice as many flops (3 n^3 vs 4/3 n^3) as matrix inversion, but the calculation is less uniform and the MFlop/s achieved is lower.
 
 ===Cholesky Decomposition===
 The function '''chol''' computes a Cholesky factorization '''A=L*L^T''' of a symmetric matrix. The factor is returned a a lower-triangular matrix. 
 
-<code><pre>
+<pre>
 scala> aa
 res33: BIDMat.DMat =
   2.9260  1.6648  2.5727  2.2300
@@ -175,7 +175,7 @@ res34: BIDMat.DMat =
   1.6648  1.3799  1.6853  1.4514
   2.5727  1.6853  3.1019  2.3740
   2.2300  1.4514  2.3740  2.2825
-</pre></code>
+</pre>
 
 Cholesky factorization is an O(n^3) calculation, and is about twice as fast as matrix inversion.
 
@@ -186,7 +186,7 @@ The '''trisolve''' function solves triangular systems of the form '''T x = y''' 
 * Char2 = "N", "T" or "C" for A not-transposed, transposed or conjugate respectively. 
 * Char3 = "N" or "U" whether the leading diagonal is non-unit "N" or unit "U" respectively.
 
-<code><pre>
+<pre>
 scala> b
 res35: BIDMat.DMat =
    1.7105        0        0        0
@@ -214,6 +214,6 @@ res36: BIDMat.DMat =
    0.65338
    0.58416
    0.26086
-</pre></code>
+</pre>
 
 Triangular matrix solving is an O(n^2) operation for vectors '''x''' and '''y''', or O(n^2 k) for k x n matrices '''x''', '''y'''.
