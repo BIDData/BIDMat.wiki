@@ -32,7 +32,13 @@ c: BIDMat.CMat =
    0.36922+0.82463i   0.78521+0.27711i   0.67254+0.71312i...
    0.87246+0.25732i   0.14137+0.19628i   0.98884+0.96585i...
 </pre>
-one syntactic snag is that we cannot access elements of complex matrices using "a(i,j)" syntax. This operation is shared by all matrices and must return the base (element) type. Instead we use a get operator:
+one syntactic snag is that we cannot access elements of complex matrices using "a(i,j)" syntax. This operation is shared by all matrices and must return the base (element) type. Trying to will produce:
+<pre>
+scala> a(1,2)
+java.lang.RuntimeException: can't use a(i,j) indexing on CMat, use a.get(i,j) instead
+...
+</pre>
+Accordingly, we instead apply the get operator:
 <pre>
 scala> c.get(1,2)
 res1: BIDMat.CMat =
