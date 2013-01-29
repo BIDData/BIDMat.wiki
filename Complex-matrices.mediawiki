@@ -19,4 +19,4 @@ scala> val b = 3 + (4 i)
 b: BIDMat.CMat =
   3+4i
 </pre>
-also works, as does (somewhat surprisingly) "3 + 4.0.i"
+also works, as does (somewhat surprisingly) "3 + 4.0.i" However "3 + 4i" does not parse.
