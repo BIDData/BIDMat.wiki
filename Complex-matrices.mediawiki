@@ -47,7 +47,7 @@ res1: BIDMat.CMat =
 We can however perform element updates with complex or real values:
 <pre>
 scala> c(1,2) = 3 + 4.i
-c: BIDMat.CMat =
+res2: BIDMat.CMat =
    3+4i
 scala> c
 c: BIDMat.CMat =
@@ -56,7 +56,7 @@ c: BIDMat.CMat =
    0.36922+0.82463i   0.78521+0.27711i   0.67254+0.71312i...
    0.87246+0.25732i   0.14137+0.19628i   0.98884+0.96585i...
 scala> c(1,0) = 5
-res12: Float = 5.0
+res3: Float = 5.0
 scala> c
 c: BIDMat.CMat =
    0.21497+0.77080i   0.67449+0.28513i   0.93723+0.71991i...
