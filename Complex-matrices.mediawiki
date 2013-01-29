@@ -7,8 +7,7 @@ scala> val b = 3 + 4.i
 b: BIDMat.CMat =
   3+4i
 </pre>
-which with some Scala magic implicitly casts the integer values as FMats, applies the ".i" operator to the second argument to produce a CMat, and then knows how to apply "+" to an FMat and a CMat. 
-The result is evidently a CMat with a single value. 
+which with some Scala magic implicitly casts the integer values as FMats, applies the ".i" operator to the second argument to produce a CMat, and then knows how to apply "+" to an FMat and a CMat. Not that you should know or care how this happens. The result is evidently a CMat with a single value. 
 
 Note that we used the "." operator to invoke the "i" method rather than using a space:
 <pre>
