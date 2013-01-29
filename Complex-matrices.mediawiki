@@ -1,0 +1,21 @@
+===Basics===
+BIDMat includes a complex, single precision matrix type called CMat. Real/complex pairs are stored in consecutive memory words as floats. There is however, no complex scalar type. Similar to Matlab, a complex scalar is realized as a 1x1 matrix. 
+
+To create a complex value, you can use the "i" method like this:
+<pre>
+scala> val b = 3 + 4.i
+b: BIDMat.CMat =
+  3+4i
+</pre>
+which is evidently a CMat with a single value. Note that we used the "." operator to invoke the "i" method rather than using a space:
+<pre>
+scala> val b = 3 + 4 i
+b: BIDMat.CMat =
+  7i
+</pre>
+since in Scala's syntax, "+" has a higher precedence than "i". 
+<pre>
+scala> val b = 3 + (4 i)
+b: BIDMat.CMat =
+  3+4i
+</pre>
