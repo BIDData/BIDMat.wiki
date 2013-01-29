@@ -1,0 +1,36 @@
+The following functions come in two forms. They either take a single matrix (DMat) argument and return a DMat result, or they accept two (equal-sized) DMat arguments, apply the function to the first and store the results in the second matrix. 
+
+* abs
+* exp
+* sqrt
+* ln
+* log10
+* log1p
+* cos
+* sin
+* tan
+* cosh
+* sinh
+* tanh
+* acos
+* asin
+* atan
+* acosh
+* asinh
+* erf
+* erfinv
+* erfc
+* erfcinv
+* normcdf
+* norminv
+* gamma
+* gammaln
+* ceil
+* floor
+* round
+* trunc
+
+The following functions take two real DMat arguments and return a single DMat result. Or, if provided with three equal-sized DMat arguments, they apply the function to the first two matrices and store the results in the third. 
+
+* atan2
+* pow
