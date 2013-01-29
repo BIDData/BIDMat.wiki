@@ -29,7 +29,7 @@ sums all the values for a given index value, and stores the result in that locat
 ===Sorting Functions===
 The '''sort''' functions sorts columns of a matrix in ascending order. '''sort2(A)''' returns both the a sorted version of '''A''' and a permutation matrix '''P''' such that for each i, '''B(?,i) = A(P(?,i),i)'''. Or if we add column offsets to '''P''', '''POFF''', then we have that '''B=A(P+POFF)'''.
 
-<code><pre>
+<pre>
 scala> a
 res16: BIDMat.DMat =
    0.14771   0.53622   0.85483  0.042617
@@ -70,7 +70,7 @@ res22: BIDMat.DMat =
    0.38885   0.41199   0.81829  0.042617
    0.66535   0.50339   0.85247   0.61777
    0.96534   0.53622   0.85483   0.77564
-</pre></code>
+</pre>
 
 '''sort''' and '''sort2''' always sort in ascending order. For descending sorts, there are functions '''sortdown''' and '''sortdown2'''. 
 
