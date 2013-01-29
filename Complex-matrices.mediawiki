@@ -68,4 +68,4 @@ Most of the operations defined for real matrices will work on complex matrices (
 will not since complex numbers have no linear ordering. 
 
 ===Matrix Functions===
-Most of the standard matrix functions, exp, log etc., are not yet defined for complex matrices. They are primarily used to support linear algebra routines that generate complex values from real ones - e.g. eigenvalues of non-symmetric matrices. 
+Most of the standard matrix functions, exp, log etc., are not yet defined for complex matrices. Complex matrices are primarily used to support linear algebra routines that generate complex values from real ones - e.g. eigenvalues of non-symmetric matrices. 
