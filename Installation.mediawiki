@@ -15,4 +15,4 @@ BIDMat is now housed on Github at [https://github.com/jcanny/BIDMat https://gith
 * This will create a directory BIDMat under the parent, containing executables, libs and source code.
 * Follow the directions in BIDMat/INSTALLING.txt
 
-If you're on Linux, running the "bidmat" script from within the BIDMat directory should work (don't try it from somewhere else, it uses relative paths). In windows there is a bidmat.cmd script but you first need to add the dll's to windows path. i.e. add <root_dir>/BIDMat/lib/win64 to the windows path.
+If you're on Linux, running the "bidmat" script from within the BIDMat directory should work (don't try it from somewhere else, it uses relative paths). In windows there is a bidmat.cmd script but you first need to add the dll's to windows path. i.e. add $root_dir/BIDMat/lib/win64 to the windows path.
