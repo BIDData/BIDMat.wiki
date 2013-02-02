@@ -363,7 +363,6 @@ where t1 and t2 are temp matrices whose dimensions match the results of the matr
 <pre>
 e ~ a
 </pre>
- 
 does not store the contents of a in e but 
 <pre>
 e ~ a+0       or      e ~ a*1
