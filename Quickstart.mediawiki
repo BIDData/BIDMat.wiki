@@ -248,18 +248,4 @@ res3: BIDMat.IMat =
    7   8   9
 </pre>
 
-Arrays are stored in '''column-major order''' (Fortran and Matlab style). They support single indices, which will be the position of the element in the internal data array. So:
 
-<pre>
-scala> a(5)
-res5: Int = 8
-
-scala> a(3) = 0
-res6: Int = 0
-
-scala> a
-res8: BIDMat.IMat =
-   1   0   3
-   4  -1   6
-   7   8   9
-</pre>
