@@ -365,7 +365,6 @@ e ~ a
 </pre>
  
 does not store the contents of a in e but 
-
 <pre>
 e ~ a+0       or      e ~ a*1
 </pre>
