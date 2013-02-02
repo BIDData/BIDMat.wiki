@@ -223,10 +223,10 @@ res4: Double = 2.581
 
 Showing that the matrix multiply took about 2.6 seconds. The parenthesis around the matrix multiply simply convert the expression into a unit and suppress printing the contents of c. 
 
-There is a similar pair of functions '''flip''' and '''flop''' that compute both time and net gigaflops since the last flip:
+There is a similar pair of functions '''flip''' and '''flop''' that compute both net flops and the time since the last flip. For convenience, there is also a '''gflop''' functions which returns gigaflops:
 
 <pre>
-scala> flip; {val c = a*b}; val t1 = flop
+scala> flip; {val c = a*b}; val t1 = gflop
 t1: (Double, Double) = (96.86168151879117,2.581)
 </pre>
 
