@@ -8,7 +8,7 @@
 * To use CUDA with an NVidia GPU you need to have a current version of the CUDA driver and CUDA toolkit installed from here https://developer.nvidia.com/cuda-toolkit. Check the INSTALLING.txt file in BIDMat for info on what GPUs and versions of the CUDA toolkit are supported.
 
 ===Libraries===
-BIDMat is now housed on Github at [https://github.com/jcanny/BIDMat https://github.com/jcanny/BIDMat]. To get it, do the following:
+BIDMat is housed on Github at [https://github.com/jcanny/BIDMat https://github.com/jcanny/BIDMat]. To get it, do the following:
 
 * If you haven't already: install <code>git</code> on your machine. If you're running windows, it will help to install [http://cygwin.org/ cygwin].
 * Choose a parent directory where you would like to keep the code, and run <code>git clone https://github.com/jcanny/BIDMat.git</code>
