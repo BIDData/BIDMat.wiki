@@ -271,7 +271,7 @@ res16: BIDMat.FMat =
 
 ===Comparison Operators===
 
-The comparison operators >, <, ==, <=, >=, != are available. They are applied element-wise, like the arithmetic operators +, -, *@ and /@. Right now, they return a result matrix of the same type as the argument matrices filled with 1 (true) or 0 (false). This is to support filtering the contents of a matrix of the original type by element-wise multiplication. This may change in future. There is currently no binary matrix type, so there is no other clearly better type choice than the argument matrix types. 
+The comparison operators >, \<, ==, \<=, >=, != are available. They are applied element-wise, like the arithmetic operators +, -, *@ and /@. Right now, they return a result matrix of the same type as the argument matrices filled with 1 (true) or 0 (false). This is to support filtering the contents of a matrix of the original type by element-wise multiplication. This may change in future. There is currently no binary matrix type, so there is no other clearly better type choice than the argument matrix types. 
 
 <pre>
 scala> val a = rand(3,4); val b = rand(3,4)
