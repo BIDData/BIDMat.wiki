@@ -181,9 +181,9 @@ res5: BIDMat.IMat =
 
 Note that the -> operator creates ''open'' ranges, i.e. the upper limit is not part of the sequence (like the "until" operator). This simplifies typical indexing expressions in Scala's zero-based matrix indexing regimen.
 
-There are similar column operators col, icol and fcol, e.g. 
+There are similar column operators col, icol and dcol, e.g. 
 <pre>
-scala> fcol(0 to 3)
+scala> col(0 to 3)
 res4: BIDMat.FMat =
    0
    1
