@@ -1,7 +1,7 @@
 ===Prerequisites===
 * At a bare minimum you need a version 1.5 or later JVM. If you want to use any CPU acceleration, you need an Oracle JVM. OpenJDK (the default on Linux) will not correctly load the native libraries. BIDMat will run as a pure java process without any acceleration at all, but that kills all the fun of using it. 
 
-* You need a 64-bit Linux or Windows 7 machine to use the native CPU libraries. BIDMat may run on later or earlier 64-bit windows but is untested. Our Linux testing has been on RedHat Enterprise Linux 6 and Debian 6 without any issues. Other Linuxes are likely to work as well. We will probably add support for Mac soon but the Intel Performance libraries for Mac seem not to be available right now. We are not planning to support 32-bit OSes. 
+* You need a 64-bit Linux, Windows 7 or Intel Mac to use the native CPU libraries. BIDMat may run on later or earlier 64-bit windows but is untested. Our Linux testing has been on RedHat Enterprise Linux 6 and Debian 6 without any issues. Other Linuxes are likely to work as well. We are not planning to support 32-bit OSes. 
 
 * You need an installation of Scala from http://www.scala-lang.org/. You should use version 2.9.2. Make sure that scala is on your path and can be run by typing "scala". Try running scala by itself, start it up, enter some simple math expressions (e.g. "4+5") to make sure its working.
 
