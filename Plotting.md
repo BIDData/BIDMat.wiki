@@ -4,4 +4,4 @@ To plot a dataset, call "plot(M)" with an argument matrix, and you get a straigh
 
 The plot library uses Xwindows through Java and you need to be running an X server on your machine. It works fine when the machine you are typing at and the machine running BIDMat are distant. When you connect to the remote machine (say iclusterxy), you need to enable X packet forwarding. This is a menu option for the Putty application. If you use ssh from the command line to connect, you should add the "-X" option to cause forwarding to happen. 
 
-When you call val p = plot(X), it returns a ptolemy.Plot object. You can call any of the methods described in the plolemy docs to customize the plot. 
+When you call val p = plot(X), it returns a ptolemy.Plot object. You can call any of the methods described in the plolemy docs to customize the plot: http://ptolemy.eecs.berkeley.edu/java/ptplot/
