@@ -241,7 +241,7 @@ and the for loop was used to repeat the operation often enough to get an accurat
 
 ===Matrix Operators===
 
-Standard matrix operators are available (*, +, -). There are also element-wise multiplication and division operators, *@ and /@. All element wise operators work with one of three pairings of arguments:
+Standard matrix operators are available (*, +, -). There are also element-wise multiplication and division operators, *@ and /. All element wise operators work with one of three pairings of arguments:
 
 * (a op b) where a and b have identical dimensions. 
 * (a op b) where one of a and b is a 1x1 matrix. Normally, a scalar will correctly cast as the 1x1 matrix. So a+1 adds 1 to every element of a. 
