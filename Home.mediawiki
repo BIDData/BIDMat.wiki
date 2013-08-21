@@ -23,8 +23,6 @@ BIDMat is a matrix/machine learning toolkit designed to be the fastest and most 
 
 [[Loading and Saving Matrices]]
 
-[[Disk-Proxy Matrices]]
-
 [[Sparse Matrices]]
 
 [[String Matrices]]
