@@ -1,3 +1,33 @@
+===Accessing matrix elements===
+You can access matrix elements in the usual way:
+<pre>
+scala> val a = 1\2\3 on 4\5\6 on 7\8\9
+a: BIDMat.IMat =
+   1   2   3
+   4   5   6
+   7   8   9
+
+scala> a(0,0)
+res0: Int = 1
+scala> a(1,2)
+res1: Int = 6
+</pre>
+
+Note that indices are zero-based, like Java, C and Scala. Assignment works as expected:
+
+<pre>
+scala> a(1,1)= -1
+res2: Int = -1
+
+scala> a
+res3: BIDMat.IMat =
+   1   2   3
+   4  -1   6
+   7   8   9
+</pre>
+
+
+
 ===Representation===
 Arrays are stored in '''column-major order''' (Fortran and Matlab style). They support single indices, which will be the position of the element in the internal data array. So:
 
