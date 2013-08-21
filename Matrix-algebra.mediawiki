@@ -299,7 +299,7 @@ res18: BIDMat.FMat =
 </pre>
 
 ===Equation Solving Operators===
-There are two equation solving operators / and \\. These operators solve systems of equations on the left and right, respectively:
+There are two equation solving operators lsolve (unicode ◁) and rsolve (unicode ▷). These operators solve systems of equations on the left and right, respectively:
 
 <pre>
 scala> a
@@ -316,7 +316,7 @@ res9: BIDMat.FMat =
    0.45136
    0.14168
 
-scala> val d = a \\ c
+scala> val d = a ▷ c
 d: BIDMat.FMat =
    0.56076
    0.59981
@@ -334,7 +334,7 @@ scala> b
 res12: BIDMat.FMat =
   0.67636  0.31279  0.10547  0.83065
 
-scala> val e = b / a
+scala> val e = b ◁ a
 e: BIDMat.FMat =
    0.69000  -0.17383   0.20620   0.59693
 
