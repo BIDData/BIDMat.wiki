@@ -1,17 +1,33 @@
 =BIDMat Matrix Library Documentation=
 ==Overview==
+BIDMat is a matrix library intended to support large-scale exploratory
+data analysis. BIDMat is designed to be both fast and usable. Its
+speed comes from a combination of hardware-accelerated (CPU and GPU)
+kernels and roofline design: kernels have been systematically
+optimized against theoretical limits.  BIDMat is written in the Scala
+and inherits many of its virtues. Our tests show that it is much
+faster than any other similar tool (see the benchmarks in its sister
+project, BIDMach). The goals of BIDMat are:
 
-BIDMat is a matrix/machine learning toolkit designed to be the fastest and most scalable solution for large-scale behavioral data analysis on single machines or clusters. In more detail its designed to:
+1. To provide an interactive data analysis environment, similar to R
+or scipy or Matlab. Thanks to the Scala language, we inherit a
+REPL, a very flexible operator syntax (including unicode math
+operators), and a very clean concurrent programming model using
+actors.
 
-1. Provide an interactive data analysis environment, similar to R or Matlab, for exploratory modeling and analysis, but with a fast deployment path to distributed implementation.
+2. To leverage native machine performance through native libraries
+(Intel MKL, HDF5, CUDA and string/XML processing). Java/Scala are
+excellent high-level languages, but are one or two orders of magnitude
+away from native performance in some key areas: especially matrix
+algebra and string processing, and below the bar to a lesser degree in
+File-IO.
 
-2. Leverage CPU performance through native libraries (Intel MKL, HDF5, string/XML processing). 
-
-3. Leverage GPU hardware and GPU-based data as first-class citizens. 
-
-4. Provide high-speed, low-latency communication primitives on clusters (butterfly mixing) for the fast model-mixing needed by stochastic gradient and monte-carlo optimization methods. 
-
-5. Leverage recently-developed block linear-systems and eigenvalue solvers. These solvers use blocks of vectors or ''multi-vectors'' to reduce the number of passes over large datasets when solving linear equations or computing eigenvalues.
+3. To leverage GPU hardware and GPU-based data as a first-class
+object.  GPUs now offer large improvements (again one or more orders
+of magnitude) over CPU performance in many areas that are relevant to
+data mining: matrix algebra, transcendental functions, random number
+generation. These advantages in low-level operations carry over to
+network and graph algorithms and even natural language parsing. 
 
 [[Installation]]
 
