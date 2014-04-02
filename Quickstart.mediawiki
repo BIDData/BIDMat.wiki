@@ -2,15 +2,15 @@
 On startup you should see something like this:
 <pre>
 $ bidmat
-Loading .\lib\bidmat_init.scala...
-import BIDMat.{Mat, FMat, DMat, IMat, CMat, BMat, CSMat, SMat, SDMat, GMat, GIMat, GSMat, HMat}
+Loading /code/BIDMat/lib/bidmat_init.scala...
+import BIDMat.{SBMat, CMat, CSMat, DMat, Dict, IDict, FMat, GMat, GIMat, GSMat, HMat, IMat, Mat, SMat, SDMat}
 import BIDMat.MatFunctions._
 import BIDMat.SciFunctions._
 import BIDMat.Solvers._
 import BIDMat.Plotting._
-1 CUDA device found, CUDA version 5.0
+1 CUDA device found, CUDA version 5.5
 
-Welcome to Scala version 2.9.2 (Java HotSpot(TM) 64-Bit Server VM, Java 1.6.0_29).
+Welcome to Scala version 2.10.3 (Java HotSpot(TM) 64-Bit Server VM, Java 1.7.0_51).
 Type in expressions to have them evaluated.
 Type :help for more information.
 
