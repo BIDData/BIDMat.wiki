@@ -12,6 +12,12 @@ If you download the small BIDMat bundles, you will need also an installation of 
 * You need version 5.5 of the CUDA toolkit installed from here https://developer.nvidia.com/cuda-toolkit. Check the INSTALLING.txt file in BIDMat for info on what GPUs and versions of the CUDA toolkit are supported.
 
 ===Libraries===
+
+BIDMat is available in architecture-specific bundles at the project download page:
+http://bid2.berkeley.edu/bid-data-project/download/
+
+There are two versions of the bundles. The small version includes BIDMat and all its dependent jar and shared libraries. The large bundles also include Scala and the CUDA runtime libraries. 
+
 BIDMat is housed on Github at [https://github.com/BIDData/BIDMat https://github.com/BIDData/BIDMat]. To get it, do the following:
 
 * If you haven't already: install <code>git</code> on your machine. If you're running windows, it will help to install [http://cygwin.org/ cygwin].
