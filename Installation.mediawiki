@@ -22,7 +22,7 @@ BIDMat source code is housed on Github at [https://github.com/BIDData/BIDMat htt
 
 * If you haven't already: install <code>git</code> on your machine. If you're running windows, it will help to install [http://cygwin.org/ cygwin].
 * Choose a parent directory where you would like to keep the code, and run <code>git clone https://github.com/BIDData/BIDMat.git</code>
-* This will create a directory BIDMat under the parent, containing executables, libs and source code.
+* This will create a directory BIDMat under the parent containing the source code. sbt is included and you can use it to pull most of BIDMat's dependent jars. Unfortunately not all the dependencies are in repositories, so you will need to copy these from one of the bundles. 
 * Follow the directions in BIDMat/INSTALLING.txt
 
 If you're on Linux, running the "bidmat" script should work. In windows there is a bidmat.cmd script that does similar work. Its a good idea to look in these scripts and make sure the options (e.g. JVM heap size) are set to reasonable values for your machine. 
