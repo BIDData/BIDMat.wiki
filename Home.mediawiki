@@ -33,5 +33,7 @@ data analysis. Help topics are listed below.
 
 [[Sparse Allreduce]]
 
+[[Developing Using BIDMat]]
+
 
 
