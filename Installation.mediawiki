@@ -18,10 +18,10 @@ http://bid2.berkeley.edu/bid-data-project/download/
 
 There are two versions of the bundles. The small version includes BIDMat and all its dependent jar and shared libraries. The large bundles also include Scala and the CUDA runtime libraries. 
 
-BIDMat is housed on Github at [https://github.com/BIDData/BIDMat https://github.com/BIDData/BIDMat]. To get it, do the following:
+BIDMat source code is housed on Github at [https://github.com/BIDData/BIDMat https://github.com/BIDData/BIDMat]. To get it, do the following:
 
 * If you haven't already: install <code>git</code> on your machine. If you're running windows, it will help to install [http://cygwin.org/ cygwin].
-* Choose a parent directory where you would like to keep the code, and run <code>git clone https://github.com/jcanny/BIDMat.git</code>
+* Choose a parent directory where you would like to keep the code, and run <code>git clone https://github.com/BIDData/BIDMat.git</code>
 * This will create a directory BIDMat under the parent, containing executables, libs and source code.
 * Follow the directions in BIDMat/INSTALLING.txt
 
