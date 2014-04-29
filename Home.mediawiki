@@ -19,6 +19,8 @@ data analysis. Help topics are listed below.
 
 [[GPU Matrices]]
 
+[[Matrix Caching]]
+
 [[Matrix Functions]]
 
 [[Scientific Functions]]
