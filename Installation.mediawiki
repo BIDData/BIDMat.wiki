@@ -13,8 +13,8 @@ If you download the small BIDMat bundles, you will need also an installation of 
 
 ===Libraries===
 
-BIDMat is available in architecture-specific bundles at the project download page:
-http://bid2.berkeley.edu/bid-data-project/download/
+BIDMat is available in architecture-specific bundles at the [project download page
+http://bid2.berkeley.edu/bid-data-project/download/]
 
 There are two versions of the bundles. The small version includes BIDMat and all its dependent jar and shared libraries. The large bundles also include Scala and the CUDA runtime libraries. 
 
