@@ -2,7 +2,7 @@
 BIDMat supports two main file types: a Matlab-compatible HDF5 format, and a simple custom binary format with optional lz4 compression. The first format makes it easy to exchange data with Matlab, Scipy and many other tools. The second format is generally much faster.
 
 ===Reading Mat Files===
-Matrices in HDF5 format (specified in matlab as "-v7.3") can be read with commands like this:
+Matrices in Matlab-compatible HDF5 format can be read with commands like this:
 
 <pre>
 scala> val a:IMat = load("d:\data\sentiment\data1.mat","tokens")
