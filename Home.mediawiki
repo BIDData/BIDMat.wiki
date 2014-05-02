@@ -29,6 +29,8 @@ data analysis. Help topics are listed below.
 
 [[Random Number Generators]]
 
+[[Dictionaries]]
+
 [[Plotting]]
 
 [[Sparse Allreduce]]
