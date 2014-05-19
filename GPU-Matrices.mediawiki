@@ -1,4 +1,4 @@
-==Matrix Types==
+===Matrix Types===
 BIDMat currently has GPU versions of FMat, IMat and SMat, which are respectively GMat, GIMat and GSMat. Most operators and matrix functions defined for CPU matrices will also work on GPU matrices. These operations should also be defined for the Mat superclass. This allows generic code to be written and run on either CPU host or GPU, and should support sparse or dense data. 
 
 e.g. the inner loop of LDA (Latent Dirichlet Allocation) looks like this:
