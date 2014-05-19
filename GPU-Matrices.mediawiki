@@ -40,6 +40,11 @@ res12: BIDMat.GMat =
 you can access elements of GPU matrices with indices, e.g. <code>a(0,0)</code> but element access is normally only useful for debugging or interactive exploration. Pulling single elements across the CPU/GPU boundary is very expensive, and will normally nullify any benefits from computing on the GPU. 
 
 ===Block Indexing===
+<code>GIMat</code>s support block indexing, e.g. for integer (GIMat) matrices <code>ii</code> and <code>jj</code>, you can access a block of a GMat <code>aa</code> as 
+
+<pre>
+aa(ii,jj)
+</pre>  
 
 ===Type Matching===
 
