@@ -70,4 +70,17 @@ Calculations on the GPU have to be implemented with GPU memory to avoid transit 
 ===Matrix Caching===
 Matrix caching applies to both CPU and GPU matrices but it was developed specifically for GPUs whose C++ runtimes lack memory management. Caching is described in detail in the next chapter. But there are a couple of subtleties with using it without "leaking" uncached matrices which we review here. 
 
-When evaluating operations with constants like <code>a+2</code>, the cache key is built from the <code>GUID</code> of <code>a</code> and the <b>value</b> 2. This is to allow the use of different constant sums like <code>a+3</code>, <code>a+4</code> etc. without aliasing. 
+When evaluating operations with constants like <code>a+2</code>, the cache key is built from the <code>GUID</code> of <code>a</code> and the <b>value</b> 2. This is to allow the use of different constant sums like <code>a+3</code>, <code>a+4</code> etc. without aliasing. But the consequence is that iterative calculations with changing constants will not be cached. e.g., in a moving average expression:
+
+<pre>
+alpha = 1f/n
+newB = alpha * A + (1 - alpha) * B
+</pre>
+
+<code>alpha</code> varies from one iteration to the next, and each iteration will produce different cached copies. One solution is to use a 1x1 matrix container for alpha. The locus of this container (CPU or GPU) should match that of <code>A</code> and <code>B</code>. The value can be updated using the set method:
+
+<pre>
+alpha.set(1f/n)
+</pre>
+
+and then <code>alpha * A</code> and <code>(1-alpha)</code> will both use the same cached container from one iteration to the next. 
