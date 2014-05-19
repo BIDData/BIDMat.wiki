@@ -17,7 +17,7 @@ def uupdate(sdata:Mat, user:Mat, ipass:Int):Unit = {
   }
 </pre>
  
-<code>sdata</code> can be either sparse or dense, and CPU- or GPU-based. 
+The matrix <code>sdata</code> can be either sparse or dense, and CPU- or GPU-based. 
 
 
 You can convert to GPU matrices with constructors for each type, e.g. <code>GMat(a)</code> constructs a GMat from an <code>FMat</code> source (and returns its argument if a is already a GMat). Similarly <code>GIMat(mi)</code> and <code>GSMat(s)</code> construct GIMats and GSMats respectively from IMat or SMat arguments. GPU matrices should have the same toString as the corresponding CPU matrix, so look the same when returned from interactive commands. e.g.
