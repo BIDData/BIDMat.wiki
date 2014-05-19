@@ -46,7 +46,7 @@ you can access elements of GPU matrices with indices, e.g. <code>a(0,0)</code> b
 aa(ii,jj)
 </pre>  
 
-or set the contents of a GMat to a GMat RHS as:
+or set the contents of a GMat to a GMat RHS <code>bb</code> as:
 
 <pre>
 aa(ii,jj) = bb
