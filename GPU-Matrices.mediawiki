@@ -52,6 +52,19 @@ or set the contents of a GMat to a GMat RHS <code>bb</code> as:
 aa(ii,jj) = bb
 </pre>
 
+block indexing can be combined with integer arguments for single row or column access:
+
+<pre>
+aa(5,jj)
+</pre>
+
+or 
+<pre>
+aa(ii,0) = bb(?,2)
+</pre>
+
 ===Type Matching===
+
+
 
 ===Matrix Caching===
