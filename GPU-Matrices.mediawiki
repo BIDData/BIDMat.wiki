@@ -15,8 +15,7 @@ def uupdate(sdata:Mat, user:Mat, ipass:Int):Unit = {
       if (opts.exppsi) exppsi(unew, unew)
       user <-- unew   
   }
-}
-</pre>
+}</pre>
  
 The matrix <code>sdata</code> can be either sparse or dense, and CPU- or GPU-based. 
 
