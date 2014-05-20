@@ -52,6 +52,8 @@ These problems can only occur when mutating operations are used. With functional
 
 The mutating operations in BIDMat are:
 * The copy operator <code>A <-- B</code>
+* The direct assignment operator <code>C ~ A * B</code>
+* Functions with destination arguments <code>sin(A,B)</code>
 
 ===Safe Iteration===
 
