@@ -42,6 +42,9 @@ stores its result into an existing <code>b</code>, mutating <code>b</code> as a 
 > val d = (a * b) - x // (a*b) container in cache, gets rewritten modifying c
 </pre>
 
+that is, there is only one container for <code>a*b</code> and any changes to it will be overwritten by any later occurrence of that expression. 
+
+These problems can only occur when mutating operations are used. With functional steps only, no containers are modified, and results will always be correct. However, there will always be a need to mutate matrix contents. We quickly review mutating operations, and then discuss how to structure code to use mutation safely. 
 
 ===Mutating Operations===
 
