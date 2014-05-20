@@ -15,7 +15,7 @@ with FMat arguments a and b will cause a check of a matrix cache with key
 (a.GUID, b.GUID, "*".##)
 </pre> 
 
-where the third argument is a hash of the string "*" representing the operator. If the cache entry is non-null, it should be a container of appropriate size to hold the result <code>c</code>. This works because the sizes (but not necessarily the contents) of matrices are immutable, and because the size of the result of an operator like * depends on the sizes of its arguments. Thus the size of the result <code>c</code> must always be the same. 
+where the third argument is a hash of the string "*" representing the operator. If the cache entry is non-null, it should be a container of appropriate size to hold the result <code>c</code>. If the cache entry is null, then a new matrix of appropriate size is created, and then saved in the cache. This works because the sizes (but not necessarily the contents) of matrices are immutable, and because the size of the result of an operator like * depends on the sizes of its arguments. Thus the size of the result <code>c</code> must always be the same. 
 
 ==Functional Programming==
 
