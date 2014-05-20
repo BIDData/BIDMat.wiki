@@ -22,9 +22,21 @@ Caching is designed to support algorithms that work with fixed size blocks of (m
 
 ===Functional Programming===
 
-In a functional language, data are immutable and computation means deriving new data from old using operators and functions. Functional languages are <b>referentially transparent</b> meaning <math>A+B</math> always means the same thing in the scope of a particular pair of declarations for <math>A</math> and <math>B</math>. 
+In a functional language, data objects are immutable and computation involves deriving new objects from old using operators and functions. Functional languages are <b>referentially transparent</b> meaning <math>A+B</math> always means the same thing in the scope of a particular pair of declarations for <math>A</math> and <math>B</math>. BIDMat, like its parent language Scala, encourages functional programming but is not "pure". Some objects, matrices in particular, are mutable for very good reasons (performance being high among them). Most of the functions and operators in BIDMat can be used functionally, but also support mutation for efficiency. e.g. 
 
-===Explicit Assignment===
+<pre>
+> val b = sin(a)
+</pre>
+
+creates a new container for <code>b</code> while
+
+<pre>
+sin(a,b)
+</pre>
+
+stores its result into an existing <code>b</code>, mutating <code>b</code> as a result. 
+
+===Mutating Operations===
 
 ===Safe Iteration===
 
