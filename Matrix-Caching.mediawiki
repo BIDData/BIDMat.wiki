@@ -37,9 +37,9 @@ creates a new container for <code>b</code> while
 stores its result into an existing <code>b</code>, mutating <code>b</code> as a result. You can use either approach, but functional style is almost always easier to read and less error-prone. This is true in general, but especially when using caching because there are subtle interactions that can occur with cached data. e.g. 
 
 <pre>
-> val c = a * b       // Now there is a cached container for c with key (a.GUID, b.GUID, "*".##)
+> val c = a * b       // creates cached c with key (a.GUID, b.GUID, "*".##)
 > c(ii) = vv          // a mutating operation on c, bad idea
-> val d = (a * b) - x // the temp for (a*b) will come from cache and be overwritten, rewriting c
+> val d = (a * b) - x // (a*b) container in cache, gets rewritten modifying c
 </pre>
 
 
