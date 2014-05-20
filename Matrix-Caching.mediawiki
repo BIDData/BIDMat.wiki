@@ -31,10 +31,15 @@ In a functional language, data objects are immutable and computation involves de
 creates a new container for <code>b</code> while
 
 <pre>
-sin(a,b)
+> sin(a,b)
 </pre>
 
-stores its result into an existing <code>b</code>, mutating <code>b</code> as a result. 
+stores its result into an existing <code>b</code>, mutating <code>b</code> as a result. You can use either approach, but functional style is almost always easier to read and less error-prone. This is true in general, but especially when using caching because there are subtle interactions that can occur with cached data. e.g. 
+
+<pre>
+> val c = a * b       // Now there is a cached container with key (a.GUID, b.GUID, "*".##)
+</pre>
+
 
 ===Mutating Operations===
 
