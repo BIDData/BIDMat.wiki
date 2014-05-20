@@ -9,7 +9,13 @@ To support caching, every matrix has a unique, 64-bit GUID field which is create
 > val c = a * b
 </pre>
 
-with FMat arguments a and b will cause a check of a matrix cache with key <code>(a.GUID, b.GUID, "*".##)</code> where the third argument is a hash of the string "*" representing the operator. 
+with FMat arguments a and b will cause a check of a matrix cache with key 
+
+<pre>
+(a.GUID, b.GUID, "*".##)
+</pre> 
+
+where the third argument is a hash of the string "*" representing the operator. 
 
 ==Functional Programming==
 
