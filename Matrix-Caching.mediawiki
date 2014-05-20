@@ -44,16 +44,24 @@ stores its result into an existing <code>b</code>, mutating <code>b</code> as a 
 > val d = (a * b) - x // (a*b) container in cache, gets rewritten modifying c
 </pre>
 
-that is, there is only one container for <code>a*b</code> and any changes to it will be overwritten by any later occurrence of that expression. 
+that is, there is only one container for <code>a*b</code> and any changes to it will be overwritten by any later occurrence of that expression. Here <code>c</code> is reset to <code>a*b</code> erasing its update.
 
 These problems can only occur when mutating operations are used. With functional steps only, no containers are modified, and results will always be correct. However, there will always be a need to mutate matrix contents. We quickly review mutating operations, and then discuss how to structure code to use mutation safely. 
 
 ===Mutating Operations===
 
 The mutating operations in BIDMat are:
-* The copy operator <code>A <-- B</code>
+* The copy operator <code>C <-- B</code>
 * The direct assignment operator <code>C ~ A * B</code>
-* Functions with destination arguments <code>sin(A,B)</code>
+* Functions with destination arguments <code>sin(A,C)</code>
+* Sliced assignment <code>A(II,JJ) = VV</code> for matrices <code>II</code> and <code>JJ</code>
+* Element assignment <code>A(i,j) = v</code>, or element/index assignment like <code>A(i,JJ) = VV</code>.
+
+The first three all have functional alternatives. i.e. instead of reusing the contained C, we could have created a new container with: 
+* val C = B.copy
+* val C = A * B
+* val C = sin(A)
+ 
 
 ===Safe Iteration===
 
