@@ -57,7 +57,7 @@ The mutating operations in BIDMat are:
 * Sliced assignment <code>A(II,JJ) = VV</code> for matrices <code>II</code> and <code>JJ</code>
 * Element assignment <code>A(i,j) = v</code>, or element/index assignment like <code>A(i,JJ) = VV</code>.
 
-The first three all have functional alternatives. i.e. instead of reusing the contained C, we could have created a new container with: 
+The first three all have functional alternatives. i.e. instead of reusing the container C, we could have created a new container with: 
 * val C = B.copy
 * val C = A * B
 * val C = sin(A)
