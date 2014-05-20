@@ -50,6 +50,9 @@ These problems can only occur when mutating operations are used. With functional
 
 ===Mutating Operations===
 
+The mutating operations in BIDMat are:
+* The copy operator <code>A <-- B</code>
+
 ===Safe Iteration===
 
 ===Keeping Sizes Fixed===
