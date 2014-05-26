@@ -16,6 +16,8 @@ Note that each variable declaration includes a matrix type. This is important. T
 
 The underlying representation is HDF5, a widely-used format for storing matrices of scientific data, and the format now used by Matlab. Matlab's version of this format is prefaced by a 512-byte header. That is the only difference between Matlab's HDF5 files and non-Matlab HDF5 files. Without the header though, Matlab will not read a data file. It will also complain if certain metadata on each array are missing. So its best to use a save function that is compatible with Matlab.
 
+You can also load and save non-Matlab compatible HDF5 files using <code>saveAsHDF5(fname,varname)</code>. The file contents are the same as <code>saveAs(fname,varname)</code> but the Matlab-compatible header is not created. You can read these files using the same <code>load(fname,varname)</code> command.
+
 ===Saving Data to Files===
 Saving variables to a file is straightforward: 
 
