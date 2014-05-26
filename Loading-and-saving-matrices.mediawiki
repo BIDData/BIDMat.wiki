@@ -61,19 +61,30 @@ SBMat        saveSBMat(fname,var)    loadSBMat(fname)
 </pre>
 
 ===Text File I/O (Dense Matrices)===
-You can also do I/O for matrices that are pure numerical tables. There should be no header data, and no irregularities (or missing values) in the input file. The input routines are:
+You can also do I/O for matrices that are pure numerical tables. There should be no header data, and no irregularities (or missing values) in the input file. The input routines are (in the BIDMat.HMat object):
 <pre>
-loadFMatTxt(fname)
-loadIMatTxt(fname)
-loadDMatTxt(fname)
+loadFMatTxt(fname:String)
+loadIMatTxt(fname:String)
+loadDMatTxt(fname:String)
 </pre>
 you can call these directly but they are also invoked whenever
 <pre>
-loadFMat(fname)
-loadIMat(fname)
-loadDMat(fname)
+loadFMat(fname:String)
+loadIMat(fname:String)
+loadDMat(fname:String)
 </pre>
-are applied to filenames that end in a ".txt" extension. These routines expect the file to contain one row per line, with fields delimited by a space, tab or comma. 
+are applied to filenames that end in a ".txt" or ".txt.gz" or ".txt.lz4" extension. These routines expect the file to contain one row per line, with fields delimited by a space, tab or comma. The corresponding output routines are
+<pre>
+saveFMatTxt(fname:String,v:FMat)
+saveIMatTxt(fname:String,v:IMat)
+saveDMatTxt(fname:String,v:DMat)
+</pre>
+these routines have optional compress type and delimiter options:
+<pre>
+saveFMatTxt(fname:String,v:FMat,compress:Int=0,delim:String="\t")
+saveIMatTxt(fname:String,v:IMat,compress:Int=0,delim:String="\t")
+saveDMatTxt(fname:String,v:DMat,compress:Int=0,delim:String="\t")
+</pre>
 
 ===BIDMat File Compression===
 BIDMat supports gzip or lz4 file compression as in the examples above. LZ4 compression is typically 5-20 times faster than low-compression gzip. File sizes are larger, but the faster load/save times are a big advantage in most applications we have looked at. The default gzip compression level is 3, which also favors faster compression for somewhat higher file sizes. 
