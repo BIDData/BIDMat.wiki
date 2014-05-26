@@ -33,3 +33,13 @@ You can load this data directly into Matlab with the '''load''' command (which d
 Not all Matlab types are supported. Currently there are dense matrices of double, float and int32, and sparse double matrices (you can also save and load sparse matrices with float coefficients which do not exist in Matlab). String data are stored as uint16, which matches well with the internal formats of Matlab and Java/Scala, and will be read by Matlab as strings. A CSMat of string data will be read by Matlab as a cell array of Strings. Unfortunately, this is very inefficient in HDF5. Matlab really only has cell string arrays to handle variable-length strings. As in Matlab, the contents of each cell are stored as a separate array. In HDF5, compression only happens within a given array (i.e. within one string). Arrays of short strings, like dictionaries, cannot be compressed at all. It would be better to use another format, e.g. sparse array of uint16, that could hold variable-length strings for I/O and be converted to cellString array for manipulation.
 
 ==BIDMat File Format with LZ4 Compression==
+
+BIDMat includes a simple binary file format for high-speed load/save of compressed or uncompressed data. BIDMat files include a 4-word (16 byte) binary header. The first word specifies the matrix type. It has the form:
+
+<pre>
+WXYZ00ABC (decimal digits)
+WXYZ = version number (currently zero)
+A = matrix type: 1 (dense), 2 (sparse), 3 (sparse, norows), 4 (3-tensor), 5 (4-tensor), 6 (5-tensor)
+B = data type: 0 (byte), 1 (int), 2 (long), 3 (float), 4 (double), 5 (complex float), 6 (complex double)
+C = index type (sparse matrices only): 1 (int), 2 (long)
+</pre>
