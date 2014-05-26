@@ -83,5 +83,15 @@ nrows (Int)
 ncols (Int)
 nnz   (Int) for sparse matrices, zero for dense matrices
 </pre>
+The remainder of the file contains the data itself. For dense matrices, this is a single array in column-major order. 
+
+For sparse matrices, CSC format is used. There are three data arrays:
+
+<pre>
+(compressed) column array (length = ncols + 1)
+(optional) row array      (length = nnz)
+data array                (length = nnz)
+</pre>
+the row array is optional since some sparse matrices have lower-dense rows. That is, the row indices in a given column are a contiguous range from 0 to k-1, where k is the number of non-zeros in that column. These row indices can be automatically generated from the column array, and do not need to be stored. 
 
 
