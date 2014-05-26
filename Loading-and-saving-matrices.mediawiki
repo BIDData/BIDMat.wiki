@@ -73,7 +73,7 @@ loadFMat(fname)
 loadIMat(fname)
 loadDMat(fname)
 </pre>
-are applied to filenames that end in a ".txt" extension. 
+are applied to filenames that end in a ".txt" extension. These routines expect the file to contain one row per line, with fields delimited by a space, tab or comma. 
 
 ===BIDMat File Compression===
 BIDMat supports gzip or lz4 file compression as in the examples above. LZ4 compression is typically 5-20 times faster than low-compression gzip. File sizes are larger, but the faster load/save times are a big advantage in most applications we have looked at. The default gzip compression level is 3, which also favors faster compression for somewhat higher file sizes. 
