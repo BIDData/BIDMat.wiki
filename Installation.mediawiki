@@ -5,7 +5,7 @@
 
 * To benefit from GPU acceleration, you need an Nvidia Fermi or later architecture GPU (e.g. a GTX >= 500) with a recent driver. If you download the "large" BIDMat bundles, that's it. They include the jars for Scala and the shared libraries for CUDA. 
 
-If you download the small BIDMat bundles, you will need also an installation of Scala 10 (10.3 or 10.4) and the CUDA 5.5 toolkit. 
+If you download the small BIDMat bundles, you will need also an installation of Scala 2.10 (2.10.3 or 2.10.4) and the CUDA 5.5 toolkit. 
 
 * You can get Scala from http://www.scala-lang.org/. You should use version 2.10.3 or 2.10.4. Make sure that scala is on your path and can be run by typing "scala". 
 
