@@ -50,10 +50,8 @@ Each command saves the matrix in BIDMat binary format. The first command stores 
 </pre>
 In each case <code>x</code> will have type FMat, and the correct decompression method will be inferred from the file name. 
 
+===BIDMat File Compression===
 LZ4 compression is typically 5-20 times faster than low-compression gzip. File sizes are larger, but the faster load/save times are a big advantage in most applications we have looked at. The default gzip compression level is 3, which also favors faster compression for somewhat higher file sizes. 
-
-
-
 
 Its possible to override the default compression (e.g. to save as a filename without ".gz" or ".lz4") using a third optional argument:
 
