@@ -68,7 +68,13 @@ Its possible to override the default compression (e.g. to save as a filename wit
 <pre>
 > saveFMat("/data/mymat.fmat", a, compress)
 </pre>
-Where <code>compress:Int=2</code> does gzip compression and <code>compress=3</code> does lz4 compression. With gzip, you can further tailor the compression level from level 1 (faster, lower compression), to level 9 (slower, higher compression) using the global variable:
+Where <code>compress:Int=2</code> does gzip compression and <code>compress=3</code> does lz4 compression. Similarly, you can override filename-inferred compression with an optional argument to the load functions:
+<pre>
+> val x = loadFMat("/data/mymat.fmat", compress)
+</pre>
+where <code>compress</code> has the same meaning as before. 
+
+With gzip, you can further tailor the compression level from level 1 (faster, lower compression), to level 9 (slower, higher compression) using the global variable:
 
 <pre>
 > Mat.compressionLevel
