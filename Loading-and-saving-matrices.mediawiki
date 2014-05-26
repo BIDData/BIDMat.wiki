@@ -60,6 +60,21 @@ SDMat        saveSDMat(fname,var)    loadSDMat(fname)
 SBMat        saveSBMat(fname,var)    loadSBMat(fname)
 </pre>
 
+===Text File I/O (Dense Matrices)===
+You can also do I/O for matrices that are pure numerical tables. There should be no header data, and no irregularities (or missing values) in the input file. The input routines are:
+<pre>
+loadFMatTxt(fname)
+loadIMatTxt(fname)
+loadDMatTxt(fname)
+</pre>
+you can call these directly but they are also invoked whenever
+<pre>
+loadFMat(fname)
+loadIMat(fname)
+loadDMat(fname)
+</pre>
+are applied to filenames that end in a ".txt" extension. 
+
 ===BIDMat File Compression===
 BIDMat supports gzip or lz4 file compression as in the examples above. LZ4 compression is typically 5-20 times faster than low-compression gzip. File sizes are larger, but the faster load/save times are a big advantage in most applications we have looked at. The default gzip compression level is 3, which also favors faster compression for somewhat higher file sizes. 
 
@@ -72,7 +87,7 @@ Where <code>compress:Int=2</code> does gzip compression and <code>compress=3</co
 <pre>
 > val x = loadFMat("/data/mymat.fmat", compress)
 </pre>
-where <code>compress</code> has the same meaning as before. 
+where <code>compress</code> has the same meaning as before. These options apply to all the matrix I/O routines listed above. 
 
 With gzip, you can further tailor the compression level from level 1 (faster, lower compression), to level 9 (slower, higher compression) using the global variable:
 
