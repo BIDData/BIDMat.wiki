@@ -85,7 +85,7 @@ nnz   (Int) for sparse matrices, zero for dense matrices
 </pre>
 The remainder of the file contains the data itself. For dense matrices, this is a single array in column-major order. 
 
-For sparse matrices, CSC format is used. There are three data arrays:
+For sparse matrices, CSC format is used. There are three data arrays stored in this order:
 
 <pre>
 (compressed) column array (length = ncols + 1)
