@@ -1,4 +1,4 @@
-===Accessing matrix elements===
+==Accessing matrix elements==
 You can access matrix elements in the usual way:
 <pre>
 scala> val a = 1\2\3 on 4\5\6 on 7\8\9
@@ -26,7 +26,7 @@ res3: BIDMat.IMat =
    7   8   9
 </pre>
 
-===Matrix Operators===
+==Matrix Operators==
 
 Standard matrix operators are available (*, +, -). There are also element-wise multiplication and division operators, *@ (or unicode ∘) and /. All element wise operators work with one of three pairings of arguments:
 
@@ -56,7 +56,7 @@ res16: BIDMat.FMat =
    0   9  18  27
 </pre>
 
-===Comparison Operators===
+==Comparison Operators==
 
 The comparison operators <nowiki>>, <, ==, <=, >=, !=</nowiki> are available. They are applied element-wise, like the arithmetic operators +, -, *@ and /@. Right now, they return a result matrix of the same type as the argument matrices filled with 1 (true) or 0 (false). This is to support filtering the contents of a matrix of the original type by element-wise multiplication. This may change in future. There is currently no binary matrix type, so there is no other clearly better type choice than the argument matrix types. 
 
@@ -85,7 +85,7 @@ res18: BIDMat.FMat =
    0   1   1   1
 </pre>
 
-===Equation Solving Operators===
+==Equation Solving Operators==
 There are two equation solving operators lsolve (unicode ◁) and rsolve (unicode ▷). These operators solve systems of equations on the left and right, respectively:
 
 <pre>
@@ -130,7 +130,7 @@ res13: BIDMat.FMat =
   0.67636  0.31279  0.10547  0.83065
 </pre>
 
-===Representation===
+==Representation==
 Matrices are stored in '''column-major order''' (Fortran and Matlab style). They support single indices, which will be the position of the element in the internal data array. So:
 
 <pre>
@@ -153,7 +153,7 @@ res8: BIDMat.IMat =
    7   8   9
 </pre>
 
-===Slicing===
+==Slicing==
 BIDMat supports slicing of arrays by vectors of indices and by wildcards. So:
 
 <pre>
@@ -242,7 +242,7 @@ r: BIDMat.IMat =
    0   1   2
 </pre>
 
-===Find Functions===
+==Find Functions==
 
 Find functions return tuples of indices and possibly values on non-zero elements. e.g. '''find(A)''' returns the single indices of non-zero elements on A. Recall that single indices are of the form '''row + col * nrows''' for matrices in column-major order. 
 
@@ -332,10 +332,10 @@ res10: BIDMat.FMat =
 
 Note that the index matrices returned by '''find''', '''find2''' and '''find3''' are all IMat type. But the value array returned by '''find3''' matches the type of the input matrix.
 
-===Type Errors===
+==Type Errors==
 Generally these operators should behave as expected, but occasionally there will be an ambigious type cast causing an error. In those cases, you can always make indices and RHS types explicit by creating indices of type IMat and RHS matrices of type matching the LHS, i.e. DMat, FMat or IMat.
 
-===Timing===
+==Timing==
 To facilitate time measurements and code optimization, BIDMat includes MATLAB-like timing functions '''tic''' and '''toc'''. They can be used to time calculations:
 
 <pre>
@@ -371,7 +371,7 @@ t1: (Double, Double) = (0.5330490405117271,4.69)
 
 and the for loop was used to repeat the operation often enough to get an accurate time measurement.
 
-===Reusing Storage===
+==Reusing Storage==
 Each matrix operator generates a new matrix to hold its output. To save on storage, there is an alternative "assignment" operator ~ which saves the result into an existing matrix. e.g. If a, b, and c all have the same dimensions:
 
 <pre>
