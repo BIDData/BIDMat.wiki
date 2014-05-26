@@ -58,8 +58,7 @@ res16: BIDMat.FMat =
 
 ==Comparison Operators==
 
-The comparison operators <nowiki>>, <, ==, <=, >=, !=</nowiki> are available. They are applied element-wise, like the arithmetic operators +, -, *@ and /@. Right now, they return a result matrix of the same type as the argument matrices filled with 1 (true) or 0 (false). This is to support filtering the contents of a matrix of the original type by element-wise multiplication. This may change in future. There is currently no binary matrix type, so there is no other clearly better type choice than the argument matrix types. 
-
+The comparison operators <nowiki>>, <, ==, <=, >=, !=</nowiki> are available. They are applied element-wise, like the arithmetic operators +, -, *@ and /@. They return a result matrix of the same type as the argument matrices filled with 1 (true) or 0 (false). This approach has worked well in many "application layer" routines in BIDMach, and is likely to persist in future. It allows "vector conditional" operations with the most natural return type. 
 <pre>
 scala> val a = rand(3,4); val b = rand(3,4)
 a: BIDMat.FMat =
@@ -83,6 +82,14 @@ res18: BIDMat.FMat =
    1   0   0   1
    1   1   1   0
    0   1   1   1
+</pre>
+and if we wanted to implement the equivalent of <code>if (a > 0.5) a else b</code> then we would do:
+<pre>
+scala> val c = a > 0.5
+scala> val d = c *@ a + (1 - c) *@ b
+    0.98297    0.53571    0.81189    0.91555
+    0.98098    0.96591    0.92507    0.73449
+    0.75184    0.60378    0.92436    0.94644
 </pre>
 
 ==Equation Solving Operators==
