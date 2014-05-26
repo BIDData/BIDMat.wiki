@@ -48,7 +48,17 @@ Each command saves the matrix in BIDMat binary format. The first command stores 
 > val x = loadFMat("/data/mymat.fmat.gz")   or
 > val x = loadFMat("/data/mymat.fmat.lz4")
 </pre>
-In each case <code>x</code> will have type FMat, and the correct decompression method will be inferred from the file name. 
+In each case <code>x</code> will have type FMat, and the correct decompression method will be inferred from the file name. Similarly, there are I/O routines for the other major BIDMat types:
+
+<pre>
+Mat type           Save                  Load
+FMat         saveFMat(fname,var)     loadFMat(fname)
+DMat         saveDMat(fname,var)     loadDMat(fname)
+IMat         saveIMat(fname,var)     loadIMat(fname)
+SMat         saveSMat(fname,var)     loadSMat(fname)
+SDMat        saveSDMat(fname,var)    loadSDMat(fname)
+SBMat        saveSBMat(fname,var)    loadSBMat(fname)
+</pre>
 
 ===BIDMat File Compression===
 BIDMat supports gzip or lz4 file compression as in the examples above. LZ4 compression is typically 5-20 times faster than low-compression gzip. File sizes are larger, but the faster load/save times are a big advantage in most applications we have looked at. The default gzip compression level is 3, which also favors faster compression for somewhat higher file sizes. 
@@ -63,8 +73,6 @@ Where <code>compress:Int=2</code> does gzip compression and <code>compress=3</co
 <pre>
 > Mat.compressionLevel
 </pre>
-
-
 
 ===BIDMat File Format===
 BIDMat files include a 4-word (16 byte) binary header. The first word specifies the matrix type. It has the form:
