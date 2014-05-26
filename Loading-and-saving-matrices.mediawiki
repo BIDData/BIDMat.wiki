@@ -46,7 +46,11 @@ Each command saves the matrix in BIDMat binary format. The first command stores 
 <pre>
 > saveFMat("/data/mymat.fmat", a, compress)
 </pre>
-Where <code>compress:Int=2</code> does gzip compression and <code>compress=3</code> does lz4 compression. 
+Where <code>compress:Int=2</code> does gzip compression and <code>compress=3</code> does lz4 compression. With gzip, you can further tailor the compression level from level 1 (faster, lower compression), to level 9 (slower, higher compression) using the global variable:
+
+<pre>
+> Mat.compressionLevel
+</pre>
 
 
 
