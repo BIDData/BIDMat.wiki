@@ -1,4 +1,4 @@
-==Matlab HDF5 Files==
+==Matlab and HDF5 Files==
 BIDMat supports two main file types: a Matlab-compatible HDF5 format, and a simple custom binary format with optional lz4 compression. The first format makes it easy to exchange data with Matlab, Scipy and many other tools. The second format is generally much faster.
 
 ===Reading Mat Files===
