@@ -43,3 +43,10 @@ A = matrix type: 1 (dense), 2 (sparse), 3 (sparse, norows), 4 (3-tensor), 5 (4-t
 B = data type: 0 (byte), 1 (int), 2 (long), 3 (float), 4 (double), 5 (complex float), 6 (complex double)
 C = index type (sparse matrices only): 1 (int), 2 (long)
 </pre>
+
+The next 3 words are respectively:
+<pre>
+nrows (Int)
+ncols (Int)
+nnz   (Int) for sparse matrices, zero for dense matrices
+</pre>
