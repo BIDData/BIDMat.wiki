@@ -85,6 +85,13 @@ saveFMatTxt(fname:String,v:FMat,compress:Int=0,delim:String="\t")
 saveIMatTxt(fname:String,v:IMat,compress:Int=0,delim:String="\t")
 saveDMatTxt(fname:String,v:DMat,compress:Int=0,delim:String="\t")
 </pre>
+and they are also invoked when you call:
+<pre>
+saveFMat(fname:String,v:FMat)
+saveIMat(fname:String,v:IMat)
+saveDMat(fname:String,v:DMat)
+</pre>
+with filename arguments that end in ".txt" or ".txt.gz" or ".txt.lz4".
 
 ===BIDMat File Compression===
 BIDMat supports gzip or lz4 file compression as in the examples above. LZ4 compression is typically 5-20 times faster than low-compression gzip. File sizes are larger, but the faster load/save times are a big advantage in most applications we have looked at. The default gzip compression level is 3, which also favors faster compression for somewhat higher file sizes. 
