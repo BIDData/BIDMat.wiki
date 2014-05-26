@@ -41,7 +41,17 @@ BIDMat includes a simple binary file format for high-speed load/save of compress
 > saveFMat("/data/mymat.fmat.lz4", a)
 </pre>
 
-Each command saves the matrix in BIDMat binary format. The first command stores the matrix uncompressed. The second two commands save with gzip or lz4 compression respectively. The compression type in those cases is determined by the file extension. Its possible to override the default compression (e.g. to save as a filename without ".gz" or ".lz4" using a third optional argument:
+Each command saves the matrix in BIDMat binary format. The first command stores the matrix uncompressed. The second two commands save with gzip or lz4 compression respectively. The compression type in those cases is determined by the file extension. To load the data from these files you use corresponding load commands:
+
+<pre>
+> val x = loadFMat("/data/mymat.fmat")      or
+> val x = loadFMat("/data/mymat.fmat.gz")   or
+> val x = loadFMat("/data/mymat.fmat.lz4")
+</pre>
+In each case <code>x</code> will have type FMat, and the correct decompression method will be inferred from the file name. 
+
+
+Its possible to override the default compression (e.g. to save as a filename without ".gz" or ".lz4" using a third optional argument:
 
 <pre>
 > saveFMat("/data/mymat.fmat", a, compress)
