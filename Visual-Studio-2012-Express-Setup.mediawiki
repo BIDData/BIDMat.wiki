@@ -1,4 +1,6 @@
-The CUDA Toolkit installer seems to look in <code>C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\bin\amd64</code> for a file named "vcvars64.bat", and concludes that VS 2012 is not installed if its not there. Visual Studio Express 2012 doesnt create this directory or the file. We had success by copying the contents of directory:
+The CUDA Toolkit installer seems to look in <code>C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\bin\amd64</code> for a file named "vcvars64.bat", and concludes that VS 2012 is not installed if its not there. It then wont install any of the CUDA SDK support for compilation.
+
+Visual Studio Express 2012 doesnt create this directory or the file, but they can be added. We had success by copying the contents of directory:
 <pre>
 C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\bin\x86_amd64 to
 C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\bin\amd64
@@ -7,3 +9,4 @@ and then creating the file "vcvars64.bat" in the latter directory. The contents 
 <pre>
 CALL setenv /x64
 </pre>
+Do this after installing Visual Studio 2012 Express, and before installing the CUDA Toolkit and you should get both the CUDA runtime and a working compiler for CUDA development on Windows 64bit.
