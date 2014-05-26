@@ -32,9 +32,26 @@ You can load this data directly into Matlab with the '''load''' command (which d
 ===Limitations===
 Not all Matlab types are supported. Currently there are dense matrices of double, float and int32, and sparse double matrices (you can also save and load sparse matrices with float coefficients which do not exist in Matlab). String data are stored as uint16, which matches well with the internal formats of Matlab and Java/Scala, and will be read by Matlab as strings. A CSMat of string data will be read by Matlab as a cell array of Strings. Unfortunately, this is very inefficient in HDF5. Matlab really only has cell string arrays to handle variable-length strings. As in Matlab, the contents of each cell are stored as a separate array. In HDF5, compression only happens within a given array (i.e. within one string). Arrays of short strings, like dictionaries, cannot be compressed at all. It would be better to use another format, e.g. sparse array of uint16, that could hold variable-length strings for I/O and be converted to cellString array for manipulation.
 
-==BIDMat File Format with LZ4 Compression==
+==BIDMat Files==
+BIDMat includes a simple binary file format for high-speed load/save of compressed or uncompressed data. Each file holds a single matrix of particular type. We recommend expressing the file type in the file name, although it can be read from a header in the file. To save an FMat <code>a</code> you can do:
 
-BIDMat includes a simple binary file format for high-speed load/save of compressed or uncompressed data. BIDMat files include a 4-word (16 byte) binary header. The first word specifies the matrix type. It has the form:
+<pre>
+> saveFMat("/data/mymat.fmat", a)      or
+> saveFMat("/data/mymat.fmat.gz", a)   or
+> saveFMat("/data/mymat.fmat.lz4", a)
+</pre>
+
+Each command saves the matrix in BIDMat binary format. The first command stores the matrix uncompressed. The second two commands save with gzip or lz4 compression respectively. The compression type in those cases is determined by the file extension. Its possible to override the default compression (e.g. to save as a filename without ".gz" or ".lz4" using a third optional argument:
+
+<pre>
+> saveFMat("/data/mymat.fmat", a, compress)
+</pre>
+Where <code>compress:Int=2</code> does gzip compression and <code>compress=3</code> does lz4 compression. 
+
+
+
+===BIDMat File Format with LZ4 Compression===
+BIDMat files include a 4-word (16 byte) binary header. The first word specifies the matrix type. It has the form:
 
 <pre>
 WXYZ00ABC (decimal digits)
@@ -50,3 +67,5 @@ nrows (Int)
 ncols (Int)
 nnz   (Int) for sparse matrices, zero for dense matrices
 </pre>
+
+
