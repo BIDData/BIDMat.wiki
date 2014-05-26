@@ -342,7 +342,7 @@ Note that the index matrices returned by '''find''', '''find2''' and '''find3'''
 ==Type Errors==
 Generally these operators should behave as expected, but occasionally there will be an ambigious type cast causing an error. In those cases, you can always make indices and RHS types explicit by creating indices of type IMat and RHS matrices of type matching the LHS, i.e. DMat, FMat or IMat.
 
-==Timing==
+==Timing, Gigaflop Counters==
 To facilitate time measurements and code optimization, BIDMat includes MATLAB-like timing functions '''tic''' and '''toc'''. They can be used to time calculations:
 
 <pre>
