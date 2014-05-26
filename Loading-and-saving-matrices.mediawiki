@@ -73,7 +73,9 @@ loadFMat(fname:String)
 loadIMat(fname:String)
 loadDMat(fname:String)
 </pre>
-are applied to filenames that end in a ".txt" or ".txt.gz" or ".txt.lz4" extension. These routines expect the file to contain one row per line, with fields delimited by a space, tab or comma. The corresponding output routines are
+are applied to filenames that end in a ".txt" or ".txt.gz" or ".txt.lz4" extension. These routines expect the file to contain one row per line, with fields delimited by a space, tab or comma. If there is a ".gz" or ".lz4" suffix, then the compression filter is applied first.
+
+The corresponding output routines are
 <pre>
 saveFMatTxt(fname:String,v:FMat)
 saveIMatTxt(fname:String,v:IMat)
