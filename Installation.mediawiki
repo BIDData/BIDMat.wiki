@@ -1,8 +1,7 @@
 ===Prerequisites===
 * You will need a version 1.7 or later JVM. We build against an Oracle JVM but OpenJDK 1.7 (the default on Linux) seems to be working fine as the runtime. BIDMat will run as a pure java process without any acceleration at all, but that kills all the fun of using it. 
 
-* To use the native CPU libraries, you need a 64-bit Linux, Windows 7 or 8, or Intel Mac with OS 10.6-10.9. BIDMat may run on later or earlier 64-bit windows but is untested. Our Linux testing has been on RedHat Enterprise Linux 6 and Debian 6 without any issues. Other Linuxes are likely to work as well. The Mac binaries have been compiled at various times on Snow Leopard through Maverics, but unfortunately we cannot
-check for backward compatibility. The current version is compiled for OS 10.9. We are not planning to support 32-bit OSes. 
+* To use the native CPU libraries, you need a 64-bit Linux, Windows 7 or 8, or Intel Mac with OS 10.6-10.9. BIDMat may run on later or earlier 64-bit windows but is untested. Our Linux testing has been on RedHat Enterprise Linux 6 and Debian 6 without any issues. Other Linuxes are likely to work as well. The Mac binaries have been compiled at various times on Snow Leopard through Maverics, but unfortunately we cannot check for backward compatibility. The current version is compiled for OS 10.9. We are not planning to support 32-bit OSes. 
 
 * To benefit from GPU acceleration, you need an Nvidia Fermi or later architecture GPU (e.g. a GTX >= 500) with a recent driver. If you download the "large" BIDMat bundles, that's it. They include the jars for Scala and the shared libraries for CUDA. 
 
