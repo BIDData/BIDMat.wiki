@@ -1,4 +1,4 @@
-===Basics===
+==Basics==
 BIDMat includes a complex, single precision matrix type called CMat. Internally, real/complex pairs are stored in consecutive memory words as floats which supports the scientific library functions defined for complex matrices. There is however, no complex scalar type. Similar to Matlab, a complex scalar is realized as a 1x1 matrix. 
 
 To create a complex value, you can use the "i" method like this:
@@ -65,7 +65,7 @@ c: BIDMat.CMat =
    0.87246+0.25732i   0.14137+0.19628i   0.98884+0.96585i...
 </pre>
 
-===Extracting Parts===
+==Extracting Parts==
 To extract the real or imaginary parts of a complex matrix, use the operators ".r" and ".i". Like this:
 <pre>
 scala> val a = rand(4,10) + rand(4,10).i
@@ -91,7 +91,7 @@ res2: BIDMat.FMat =
 </pre>
 The operator ".i" therefore has two different meanings: When applied to an FMat, it returns a CMat which is sqrt(-1) times the original matrix. When applied to a CMat, it extracts the imaginary part and returns it as an FMat. This is done for simplicity but it could be confusing. If so, the operator ".im" is an alias which will extract the imaginary part of a CMat. 
 
-===Operations===
+==Operations==
 Most of the operations defined for real matrices will work on complex matrices (algebraic operators, concatenation, slicing, find functions). But comparison operators 
 <pre>
 <,>,==,>=,<=,!=
@@ -99,5 +99,5 @@ Most of the operations defined for real matrices will work on complex matrices (
 
 will not since complex numbers have no linear ordering. 
 
-===Matrix Functions===
+==Matrix Functions==
 Most of the standard matrix functions, exp, log etc., are not yet defined for complex matrices. Complex matrices are primarily used to support linear algebra routines that generate complex values from real ones - e.g. eigenvalues of non-symmetric matrices. 
