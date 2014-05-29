@@ -25,7 +25,7 @@ Its often useful to maintain counts of terms (e.g. for tfidf weighting) so dicti
 
 Counts are implemented with doubles, rather than ints or floats. This gives plenty of precision for large dictionaries, and also the flexibility to use non-integer counts. 
 
-==Dictionary Mappings==
+===Dictionary Mappings===
 BIDMat like many other systems encodes strings as integer references into dictionaries. There is no universal dictionary, and dictionaries are typically created by merging local dictionaries built from subsets of a corpus. When a dictionary is changed, previous references to that dictionary need to be updated. The dictionary class (Dict) includes an operator <code>--></code> which does computes a mapping from one dictionary into another. Lets suppose <code>d1</code> and <code>d2</code> are two dictionaries, and <code>i1</code> and <code>i2</code> are IMats of references into them. We can first create a merged dictionary <code>d</code> and then compute mappings and updated references like this:
 
 <pre> 
@@ -65,4 +65,5 @@ Since its common to need the maps when merging dictionaries, a single function i
 </pre> 
 
 ==IDict Dictionaries==
+IDicts extend the functionality of string dictionaries to n-grams. An IDict is built from a IMat argument whose rows represent n-grams. A set of bigrams would be represented as an IMat with two columns, trigrams with a 3-column IMat, and unigrams with a single-column IMat. 
 
