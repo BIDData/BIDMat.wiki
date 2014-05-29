@@ -119,3 +119,18 @@ which produces a unique set of (sorted) n-grams. You can also use the flatten me
    1   1   1
 </pre>
 
+IDicts are used to support n-gram features. Each n-gram feature is an index into a row of an IDict dictionary. The entries in an IDict are integers which in turn point to a string in a Dict dictionary. You can merge and compute remappings for IDicts just as you would for Dicts. 
+
+<pre> 
+> val d = union(d1, d2)
+> val d1m = d1 --> d
+> val d2m = d2 --> 2
+</pre>
+
+which can be done with a single <code>union2</code> function as before:
+
+<pre>
+> val (d, d1m, d2m) = union2(d1, d2)
+</pre>
+
+
