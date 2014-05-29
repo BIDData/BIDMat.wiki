@@ -138,13 +138,13 @@ which can be done with a single <code>union2</code> function as before:
 Since an IDict contains references to a string dictionary, those references also need to change when the string dictionary changes. That mapping should happen before doing anything else with the IDict representation. Here's an example of fully merging some bigram data:
 
 <pre>
-> bg1:IMat    // IMat contain bigram data (references to bd1)
+> bg1:IMat    // IMat contain bigram data (references bd1)
 > d1:Dict     // String dictionary
-> bd1:IDict   // bigram dictionary, k x 2
+> bd1:IDict   // bigram dictionary, k x 2, references d1
 
-> bg2:IMat    // IMat contain bigram data (references to bd1)
+> bg2:IMat    // IMat contain bigram data (references bd1)
 > d2:Dict     // String dictionary
-> bd2:IDict   // bigram dictionary, k x 2
+> bd2:IDict   // bigram dictionary, k x 2, references d2
 
 > val (d, d1m, d2m) = union2(d1, d2)
 > val b1 = IDict(d1m(bd1.grams))
