@@ -65,13 +65,13 @@ Since its common to need the maps when merging dictionaries, a single function i
 </pre> 
 
 ===Flatten Command===
-The dictionary constructor does not check by default if the input strings are unique or not. So its possible to create dictionaries with repeated entries. You can use the flatten function to create a valid dictionary from a redundant one:
+The dictionary constructor does not check by default if the input strings are unique or not. So its possible to create dictionaries with repeated entries. You can use the flatten method to create a valid dictionary from a redundant one:
 
 <pre>
 > val dd = Dict(csrow("the","time","has","come","the","walrus","said"))
 > dd.cstr
 the,time,has,come,the,walrus,said
-> val d = Dict.flatten(dd)
+> val d = dd.flatten
 > d.cstr.t
 the,time,has,come,walrus,said
 </pre>
