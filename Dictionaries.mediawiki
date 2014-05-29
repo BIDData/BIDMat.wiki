@@ -64,3 +64,5 @@ Since its common to need the maps when merging dictionaries, a single function i
 > val (d, dm1, dm2) = Dict.union2(d1,d2)
 </pre> 
 
+==IDict Dictionaries==
+
