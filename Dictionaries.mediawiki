@@ -1,0 +1,11 @@
+==Creating Dictionaries==
+Dictionaries manage mappings between sets of strings (usually words or n-grams) and integers. A basic dictionary can be created from a matrix of strings (a CSMat) or an SBMat.
+
+<pre>
+> val a = csrow("you", "me", "them") 
+> val d = Dict(a)
+> d(1)
+me
+> d("them")
+2
+</pre>
