@@ -77,5 +77,29 @@ the,time,has,come,walrus,said
 </pre>
 
 ==IDict Dictionaries==
-IDicts extend the functionality of string dictionaries to n-grams. An IDict is built from a IMat argument whose rows represent n-grams. A set of bigrams would be represented as an IMat with two columns, trigrams with a 3-column IMat, and unigrams with a single-column IMat. 
+IDicts extend the functionality of string dictionaries to n-grams. An IDict is built from a IMat argument whose rows represent n-grams. A set of bigrams would be represented as an IMat with two columns, trigrams with a 3-column IMat, and unigrams with a single-column IMat. As with Dicts, the IDict constructor does not look for repeated rows. To construct a valid IDict from a collection of n-grams, use this command:
+
+<pre>
+> val a = IMat(floor(3*rand(7,3)))
+   1   1   1
+   1   0   1
+   1   0   0
+   1   1   1
+   1   0   1
+   1   1   0
+   0   0   0
+> val da = IDict.dictFromData(a)
+> da.grams
+   0   0   0
+   1   0   0
+   1   0   1
+   1   1   0
+   1   1   1
+</pre>
+
+   2   1   2
+   2   2   1
+</pre>
+
+which produces a unique set of (sorted) n-grams. 
 
