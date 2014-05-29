@@ -24,9 +24,48 @@ Its often useful to maintain counts of terms (e.g. for tfidf weighting) so dicti
 Counts are implemented with doubles, rather than ints or floats. This gives plenty of precision for large dictionaries, and also the flexibility to use non-integer counts. 
 
 ==Dictionary Mappings==
-BIDMat like many other systems encodes strings as integer references into dictionaries. There is no universal dictionary, and dictionaries are typically created by merging local dictionaries built from subsets of a corpus. When a dictionary is changed, previous references to that dictionary need to be updated. The dictionary class (Dict) includes an operator <code>--></code> which does this. Lets suppose <code>i1</code> is an IMat of references to a dictionary <code>d1</code> and <code>i2</code> an IMat of references into a dictionary <code>d2</code>. We can first create a merged dictionary <code>d</code> and then compute mappings and updated references like this:
+BIDMat like many other systems encodes strings as integer references into dictionaries. There is no universal dictionary, and dictionaries are typically created by merging local dictionaries built from subsets of a corpus. When a dictionary is changed, previous references to that dictionary need to be updated. The dictionary class (Dict) includes an operator <code>--></code> which does computes a mapping from one dictionary into another. Lets suppose <code>d1</code> and <code>d2</code> are two dictionaries, and <code>i1</code> and <code>i2</code> are IMats of references into them. We can first create a merged dictionary <code>d</code> and then compute mappings and updated references like this:
 
 <pre> 
 > val d = Dict.union(d1,d2)
+> val map1 = d1 --> d
+> val map2 = d2 --> d
+</pre>
+
+now we can use the maps to update the indices. Suppose:
+<pre> 
+> val cs1=csrow("it","was","the","best","of","times")
+> val i1 = irow(0,1,2,3,4,5)
+> val cs2=csrow("it","was","the","worst","of","times")
+> val i1 = irow(0,1,2,3,4,5)
+> cs1(i1)
+it,was,the,best,of,times
+> cs2(i2)
+it,was,the,worst,of,times
+> val d1 = Dict(cs1)
+> val d2 = Dict(cs2)
+> val d = Dict.union(d1,d2)
+> d.cstr.t
+it,was,the,best,of,times,worst
+> val dm1 = d1 --> d
+   0
+   1
+   2
+   3
+   4
+   5
+> val dm2 = d2 --> d
+   0
+   1
+   2
+   6
+   4
+   5
+> val i1x = dm1(i1)
+0,1,2,3,4,5
+> val i2x = dm2(i2)
+0,1,2,6,4,5
+> d(i1x \ ix2)
+it,was,the,best,of,times,it,was,the,worst,of,times
 </pre>
 
