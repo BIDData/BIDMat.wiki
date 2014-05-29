@@ -48,19 +48,9 @@ it,was,the,worst,of,times
 > d.cstr.t
 it,was,the,best,of,times,worst
 > val dm1 = d1 --> d
-   0
-   1
-   2
-   3
-   4
-   5
+...
 > val dm2 = d2 --> d
-   0
-   1
-   2
-   6
-   4
-   5
+...
 > val i1x = dm1(i1)
 0,1,2,3,4,5
 > val i2x = dm2(i2)
