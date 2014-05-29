@@ -85,7 +85,7 @@ The second way to clear all GPU matrices on a particular GPU is to call <code>re
 </pre>
 
 ==Matrix Caching==
-Matrix caching applies to both CPU and GPU matrices but it was developed specifically for GPUs whose C++ runtimes lack memory management. Caching is described in detail in the next chapter. But there are a couple of subtleties with using it without "leaking" uncached matrices which we review here. 
+Explicit storage management is very tricky for complex calculations. Luckily, a simple caching scheme works very well for storage re-use for minibatch algorithms. Matrix caching applies to both CPU and GPU matrices but it was developed specifically for GPUs whose C++ runtimes lack memory management. Caching is described in detail in the next chapter. But there are a couple of subtleties with using it without "leaking" uncached matrices which we review here. 
 
 When evaluating operations with constants like <code>a+2</code>, the cache key is built from the <code>GUID</code> of <code>a</code> and the <b>value</b> 2. This is to allow the use of different constant sums like <code>a+3</code>, <code>a+4</code> etc. without aliasing. But the consequence is that iterative calculations with changing constants will not be cached. e.g., in a moving average expression:
 
