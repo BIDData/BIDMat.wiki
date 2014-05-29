@@ -36,16 +36,14 @@ BIDMat like many other systems encodes strings as integer references into dictio
 
 now we can use the maps to update the indices. Suppose:
 <pre> 
-> val cs1=csrow("it","was","the","best","of","times")
+> val d1  =Dict(csrow("it","was","the","best","of","times"))
 > val i1 = irow(0,1,2,3,4,5)
-> val cs2=csrow("it","was","the","worst","of","times")
+> val d2 = Dict(csrow("it","was","the","worst","of","times"))
 > val i1 = irow(0,1,2,3,4,5)
-> cs1(i1)
+> d1(i1)
 it,was,the,best,of,times
-> cs2(i2)
+> d22(i2)
 it,was,the,worst,of,times
-> val d1 = Dict(cs1)
-> val d2 = Dict(cs2)
 > val d = Dict.union(d1,d2)
 > d.cstr.t
 it,was,the,best,of,times,worst
