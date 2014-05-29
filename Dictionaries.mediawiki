@@ -64,6 +64,18 @@ Since its common to need the maps when merging dictionaries, a single function i
 > val (d, dm1, dm2) = Dict.union2(d1,d2)
 </pre> 
 
+===Flatten Command===
+The dictionary constructor does not check by default if the input strings are unique or not. So its possible to create dictionaries with repeated entries. You can use the flatten function to create a valid dictionary from a redundant one:
+
+<pre>
+> val dd = Dict(csrow("the","time","has","come","the","walrus","said"))
+> dd.cstr
+the,time,has,come,the,walrus,said
+> val d = Dict.flatten(dd)
+> d.cstr.t
+the,time,has,come,walrus,said
+</pre>
+
 ==IDict Dictionaries==
 IDicts extend the functionality of string dictionaries to n-grams. An IDict is built from a IMat argument whose rows represent n-grams. A set of bigrams would be represented as an IMat with two columns, trigrams with a 3-column IMat, and unigrams with a single-column IMat. 
 
