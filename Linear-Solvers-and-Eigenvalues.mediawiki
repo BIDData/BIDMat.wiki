@@ -1,8 +1,8 @@
-===Matrix Inverse===
+==Matrix Inverse==
 
 The function '''inv(A)''' returns the inverse of the square matrix '''A'''. Matrix inversion is an O(n^3) operation. 
 
-===Eigenvalues===
+==Eigenvalues==
 
 There are two eigenvalue functions for symmetric matrices. Both can return two values: a column vector of eigenvalues, and a square matrix whose columns are the corresponding eigenvectors. The '''eig''' function takes two arguments, the matrix '''A''', and a boolean flag which determines whether the eigenvectors are returned. '''eig''' uses reduction to tridiagonal form followed by calculation of eigenvalues. The second function is '''feig''' which uses a faster, divide-and-conquer algorithm for eigenvalues and eigenvectors. 
 
@@ -37,7 +37,7 @@ res31: BIDMat.DMat =
 
 Both algorithms take O(n^3) steps, and '''feig''' is about twice as fast as '''eig''' when retrieving the eignvectors. '''feig''' should be used only with positive definite matrices. '''eig''' requires about twice as many flops (3 n^3 vs 4/3 n^3) as matrix inversion, but the calculation is less uniform and the MFlop/s achieved is lower.
 
-===Cholesky Decomposition===
+==Cholesky Decomposition==
 The function '''chol''' computes a Cholesky factorization '''A=L*L^T''' of a symmetric matrix. The factor is returned a a lower-triangular matrix. 
 
 <pre>
@@ -65,7 +65,7 @@ res34: BIDMat.DMat =
 
 Cholesky factorization is an O(n^3) calculation, and is about twice as fast as matrix inversion.
 
-===Triangular Solve===
+==Triangular Solve==
 The '''trisolve''' function solves triangular systems of the form '''T x = y''' for '''x'''. '''trisolve''' accepts a string argument that specifies the type of calculation. The mode string has three letters:
 
 * Char1 is "U" or "L" for upper or lower triangular matrices.
