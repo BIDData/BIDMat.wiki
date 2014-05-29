@@ -84,6 +84,8 @@ The second way to clear all GPU matrices on a particular GPU is to call <code>re
 > Mat.clearCaches
 </pre>
 
+You can also call <code>resetGPUs</code> to reset all available GPUs. 
+
 ==Matrix Caching==
 Explicit storage management is very tricky for complex calculations. Luckily, a simple caching scheme works very well for storage re-use for minibatch algorithms. Matrix caching applies to both CPU and GPU matrices but it was developed specifically for GPUs whose C++ runtimes lack memory management. Caching is described in detail in the next chapter. But there are a couple of subtleties with using it without "leaking" uncached matrices which we review here. 
 
