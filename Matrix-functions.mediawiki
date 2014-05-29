@@ -110,7 +110,7 @@ res26: BIDMat.DMat =
 Finally, for descending sorts there are functions '''sortlexdown''' and '''sortrowsdown'''.
 
 ===Set Functions===
-'''unique''' and '''uniquerows'''. The <code>unique<code> takes a single argument matrix (which should be a vector) <code>A</code> and returns:
+'''unique''' and '''uniquerows'''. The <code>unique</code> takes a single argument matrix (which should be a vector) <code>A</code> and returns:
 
 <pre>
 > A
