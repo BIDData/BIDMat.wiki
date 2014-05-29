@@ -1,6 +1,6 @@
 ===Element-wise Functions===
 
-Currently, the only functions in this category are '''max''' and '''min''' (most element-wise functions are listed under scientific functions later, and element-wise operators are list under Matrix algebra). '''max(A,B)''' for equal-sized '''A''' and '''B''' computes the element-wise '''max''' of the matrices. Just as for matrix operators, matrix functions also work in these cases:
+Currently, the only (non-scientific) functions in this category are '''max''' and '''min''' (most element-wise functions are listed under scientific functions later, and element-wise operators are list under Matrix algebra). '''max(A,B)''' for equal-sized '''A''' and '''B''' computes the element-wise '''max''' of the matrices. Just as for matrix operators, matrix functions also work in these cases:
 * A or B is a scalar, in which case that value is applied against all values in the other matrix.
 * A or B is a 1 x 1 matrix, in which case the value is treated as a scalar as above.
 * A or B is a vector whose length matches the corresponding dimension of the other matrix. In that case, each value in the vector is applied against all the elements in the other matrix in the corresponding row or column.
