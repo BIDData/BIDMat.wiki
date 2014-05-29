@@ -22,4 +22,6 @@ Its often useful to maintain counts of terms (e.g. for tfidf weighting) so dicti
 </pre>
 
 Counts are implemented with doubles, rather than ints or floats. This gives plenty of precision for large dictionaries, and also the flexibility to use non-integer counts. 
-3.0
+
+==Dictionary Mappings==
+
