@@ -8,6 +8,8 @@ Dictionaries manage mappings between sets of strings (usually words or n-grams) 
 me
 > d("them")
 2
+> d(irow(0,3))
+you,them
 </pre>
 
 Its often useful to maintain counts of terms (e.g. for tfidf weighting) so dictionaries accept a second argument which is a set of counts.
