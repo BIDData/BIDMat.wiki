@@ -128,7 +128,7 @@ From the three returned values, the value <code>B</code> is the set of distinct 
 
 <pre>
 if (B, ii, jj) = unique(A), then
-A(ii) = B
+A(ii) = B   where each ii(i) is the smallest such value
 B(jj) = A
 </pre>
 
