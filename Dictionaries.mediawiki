@@ -69,3 +69,8 @@ it,was,the,best,of,times,worst
 it,was,the,best,of,times,it,was,the,worst,of,times
 </pre>
 
+Since its common to need the maps when merging dictionaries, a single function is provided to do this:
+<pre>
+> val (d, dm1, dm2) = Dict.union2(d1,d2)
+</pre> 
+
