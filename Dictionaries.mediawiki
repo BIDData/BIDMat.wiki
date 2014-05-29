@@ -97,9 +97,5 @@ IDicts extend the functionality of string dictionaries to n-grams. An IDict is b
    1   1   1
 </pre>
 
-   2   1   2
-   2   2   1
-</pre>
-
 which produces a unique set of (sorted) n-grams. 
 
