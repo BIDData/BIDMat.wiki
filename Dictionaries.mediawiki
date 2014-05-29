@@ -97,5 +97,25 @@ IDicts extend the functionality of string dictionaries to n-grams. An IDict is b
    1   1   1
 </pre>
 
-which produces a unique set of (sorted) n-grams. 
+which produces a unique set of (sorted) n-grams. You can also use the flatten method on an already-created dictionary:
+
+<pre>
+> val a = IMat(floor(3*rand(7,3)))
+> val da = IDict(a)
+> a.grams
+   1   1   1
+   1   0   1
+   1   0   0
+   1   1   1
+   1   0   1
+   1   1   0
+   0   0   0
+> val fa = a.flatten
+> fa.grams
+   0   0   0
+   1   0   0
+   1   0   1
+   1   1   0
+   1   1   1
+</pre>
 
