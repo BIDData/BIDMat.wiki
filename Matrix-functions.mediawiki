@@ -132,6 +132,53 @@ A(ii) = B   where each ii(i) is the smallest such value
 B(jj) = A
 </pre>
 
+The <code>uniquerows</code> function is very similarly to <code>unique</code>, but normally takes a matrix input which it treats as a vector of rows. The output <code>B</code> contains the distinct rows, sorted in lexicographic order. That is, it satisfies the relations:
+
+<pre>
+if (B, ii, jj) = uniquerows(A), then
+every row of B is distinct
+A(ii,?) = B   where each ii(i) is the smallest such value
+B(jj,?) = A
+</pre>
+
+as an example:
+
+<pre>
+> val a = round(0.5+2*rand(8,2))
+   2   1
+   1   2
+   1   2
+   2   1
+   1   1
+   2   2
+   2   2
+   2   1
+> val (b, i, j) = uniquerows(a)
+> b
+   1   1
+   1   2
+   2   1
+   2   2
+> i
+   4
+   1
+   0
+   5
+> j
+   2
+   1
+   1
+   2
+   0
+   3
+   3
+   2
+</pre>
+
+
+
+
+
 
 
 
