@@ -9,3 +9,17 @@ me
 > d("them")
 2
 </pre>
+
+Its often useful to maintain counts of terms (e.g. for tfidf weighting) so dictionaries accept a second argument which is a set of counts.
+
+<pre>
+> val a = csrow("you", "me", "them"); val c = irow(1,2,3)
+> val d = Dict(a,c)
+> d.count(0)
+1.0
+> d.count("them")
+3.0
+</pre>
+
+Counts are implemented with doubles, rather than ints or floats. This gives plenty of precision for large dictionaries, and also the flexibility to use non-integer counts. 
+3.0
