@@ -110,13 +110,13 @@ res26: BIDMat.DMat =
 Finally, for descending sorts there are functions '''sortlexdown''' and '''sortrowsdown'''.
 
 ===Set Functions===
-'''unique''' and '''uniquerows'''. The <code>unique</code> takes a single argument matrix (which should be a vector) <code>A</code> and returns:
+'''unique''' and '''uniquerows'''. The <code>unique</code> takes a single argument matrix (which should be a vector) <code>a</code> and returns:
 
 <pre>
 > A
 3,1,0,3,1,3,4,3,2,4,2,0,0,3,4,0,2,1,2,3,0,3,2,1,3,1,0,4
-> val (B, ii, jj) = unique(A)
-> B.t
+> val (b, ii, jj) = unique(a)
+> b.t
 0,1,2,3,4
 > ii.t
 2,1,8,0,6
@@ -124,21 +124,21 @@ Finally, for descending sorts there are functions '''sortlexdown''' and '''sortr
 3,1,0,3,1,3,4,3,2,4,2,0,0,3,4,0,2,1,2,3,0,3,2,1,3,1,0,4
 </pre>
 
-From the three returned values, the value <code>B</code> is the set of distinct values in <code>A</code>, in sorted order. <code>ii(i)</code> holds the position of the first occurrence of <code>B(i)</code> in <code>A</code>. That is <code>A(ii) = B</code>, and each element of <code>ii</code> is the smallest value for which this holds. <code>jj</code> gives the index in <code>B</code> for each element of <code>A</code>, so that <code>B(jj) = A</code>. In summary:
+From the three returned values, the value <code>b</code> is the set of distinct values in <code>a</code>, in sorted order. <code>ii(i)</code> holds the position of the first occurrence of <code>b(i)</code> in <code>a</code>. That is <code>a(ii) = b</code>, and each element of <code>ii</code> is the smallest value for which this holds. <code>jj</code> gives the index in <code>B</code> for each element of <code>a</code>, so that <code>b(jj) = a</code>. In summary:
 
 <pre>
-if (B, ii, jj) = unique(A), then
-A(ii) = B   where each ii(i) is the smallest such value
-B(jj) = A
+if (b, ii, jj) = unique(a), then
+a(ii) = b   where each ii(i) is the smallest such value
+b(jj) = a
 </pre>
 
 The <code>uniquerows</code> function is very similarly to <code>unique</code>, but normally takes a matrix input which it treats as a vector of rows. The output <code>B</code> contains the distinct rows, sorted in lexicographic order. That is, it satisfies the relations:
 
 <pre>
-if (B, ii, jj) = uniquerows(A), then
+if (b, ii, jj) = uniquerows(a), then
 every row of B is distinct
-A(ii,?) = B   where each ii(i) is the smallest such value
-B(jj,?) = A
+a(ii,?) = b   where each ii(i) is the smallest such value
+b(jj,?) = a
 </pre>
 
 as an example:
@@ -153,18 +153,18 @@ as an example:
    2   2
    2   2
    2   1
-> val (b, i, j) = uniquerows(a)
+> val (b, ii, jj) = uniquerows(a)
 > b
    1   1
    1   2
    2   1
    2   2
-> i
+> ii
    4
    1
    0
    5
-> j
+> jj
    2
    1
    1
