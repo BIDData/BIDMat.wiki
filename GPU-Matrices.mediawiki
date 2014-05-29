@@ -75,6 +75,15 @@ mat.free
 </pre>
 There is no checking for other references to that matrix, and those references will lead to errors if used. But this approach is quite handy for e.g. functions that copy some matrices from CPU to GPU, process them, and copy the results back. The GPU matrices allocated for that calculation can safely be freed after use. This approach is used in several sorting routines. 
 
+In any case, you are responsible for checking for dangling references if you use <code>free</code>
+
+The second way to clear all GPU matrices on a particular GPU is to call <code>resetGPU</code>. If you do this and have been using caching (next section), then the cache will probably contain references to GPU matrices that are no longer valid. Therefore you should clear the caches after a GPU reset. Do this with:
+
+<pre>
+> resetGPU
+> Mat.clearCaches
+</pre>
+
 ==Matrix Caching==
 Matrix caching applies to both CPU and GPU matrices but it was developed specifically for GPUs whose C++ runtimes lack memory management. Caching is described in detail in the next chapter. But there are a couple of subtleties with using it without "leaking" uncached matrices which we review here. 
 
