@@ -4,7 +4,9 @@ The function '''inv(A)''' returns the inverse of the square matrix '''A'''. Matr
 
 ==Eigenvalues==
 
-There are two eigenvalue functions for symmetric matrices. Both can return two values: a column vector of eigenvalues, and a square matrix whose columns are the corresponding eigenvectors. The '''eig''' function takes two arguments, the matrix '''A''', and a boolean flag which determines whether the eigenvectors are returned. '''eig''' uses reduction to tridiagonal form followed by calculation of eigenvalues. The second function is '''feig''' which uses a faster, divide-and-conquer algorithm for eigenvalues and eigenvectors. 
+===Real Symmetric Matrices===
+
+There are two eigenvalue functions for real symmetric matrices <code>seig</code> and <code>feig</code>. Both can return two values: a column vector of eigenvalues, and a square matrix whose columns are the corresponding eigenvectors. The <code>seig</code> function takes two arguments, the matrix '''A''', and a boolean flag which determines whether the eigenvectors are returned. <code>seig</code> uses reduction to tridiagonal form followed by calculation of eigenvalues. The second function is <code>feig</code> which uses a faster, divide-and-conquer algorithm for eigenvalues and eigenvectors. Both functions work on both single precision (FMat) and double precision (DMat) arguments. 
 
 <pre>
 scala> aa
@@ -35,7 +37,10 @@ res31: BIDMat.DMat =
   0.27301  0.31132  0.45670   8.6492
 </pre>
 
-Both algorithms take O(n^3) steps, and '''feig''' is about twice as fast as '''eig''' when retrieving the eignvectors. '''feig''' should be used only with positive definite matrices. '''eig''' requires about twice as many flops (3 n^3 vs 4/3 n^3) as matrix inversion, but the calculation is less uniform and the MFlop/s achieved is lower.
+Both algorithms take O(n^3) steps, and '''feig''' is about twice as fast as '''seig''' when retrieving the eignvectors. '''feig''' should be used only with positive definite matrices. '''seig''' requires about twice as many flops (3 n^3 vs 4/3 n^3) as matrix inversion, but the calculation is less uniform and the MFlop/s achieved is lower.
+
+===General Real Matrices===
+There is a third eigenvalue routine which can deal with non-symmetric matrices. This routine is called <code>geig</code> and returns complex results. 
 
 ==Cholesky Decomposition==
 The function '''chol''' computes a Cholesky factorization '''A=L*L^T''' of a symmetric matrix. The factor is returned a a lower-triangular matrix. 
