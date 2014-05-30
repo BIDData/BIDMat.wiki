@@ -6,7 +6,7 @@ The function '''inv(A)''' returns the inverse of the square matrix '''A'''. Matr
 
 ===Real Symmetric Matrices===
 
-There are two eigenvalue functions for real symmetric matrices <code>seig</code> and <code>feig</code>. Both can return two values: a column vector of eigenvalues, and a square matrix whose columns are the corresponding eigenvectors. The <code>seig</code> function takes two arguments, the matrix '''A''', and a boolean flag which determines whether the eigenvectors are returned. <code>seig</code> uses reduction to tridiagonal form followed by calculation of eigenvalues. The second function is <code>feig</code> which uses a faster, divide-and-conquer algorithm for eigenvalues and eigenvectors. Both functions work on both single precision (FMat) and double precision (DMat) arguments. 
+There are two eigenvalue functions for real symmetric matrices <code>seig</code> and <code>feig</code>. Both can return two values: a column vector of eigenvalues, and a square matrix whose columns are the corresponding eigenvectors. The <code>seig</code> function takes two arguments, the matrix '''A''', and a boolean flag which determines whether the eigenvectors are returned. <code>seig</code> uses reduction to tridiagonal form followed by calculation of eigenvalues. The second function is <code>feig</code> which uses a faster, divide-and-conquer algorithm for eigenvalues and eigenvectors. <code>seig</code> always returns eigenvectors and does not have a flag to turn this off. Both functions work on both single precision (FMat) and double precision (DMat) arguments. 
 
 <pre>
 scala> aa
@@ -39,7 +39,7 @@ res31: BIDMat.DMat =
 
 Both algorithms take O(n^3) steps, and '''feig''' is about twice as fast as '''seig''' when retrieving the eignvectors. '''feig''' should be used only with positive definite matrices. '''seig''' requires about twice as many flops (3 n^3 vs 4/3 n^3) as matrix inversion, but the calculation is less uniform and the MFlop/s achieved is lower.
 
-Note that these functions always return two arguments. If the second argument is false (dont return eigenvectors), the second returned result should be discarded. 
+Note that these functions always return two amatrices. If the second argument to seig is false (dont return eigenvectors), the second returned result should be discarded. 
 
 ===General Real Matrices===
 There is a third eigenvalue routine which can deal with non-symmetric matrices. This routine is called <code>geig</code> and returns complex results. 
