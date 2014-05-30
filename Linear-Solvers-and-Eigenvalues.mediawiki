@@ -157,7 +157,7 @@ Triangular matrix solving is an O(n^2) operation for vectors '''x''' and '''y'''
 ==QR Decomposition==
 There are thick and thin QR decomposition routines. <code>QRdecomp</code> operates on FMat, DMat or CMat arguments and returns a standard QR decomposition of matching type. That is given m x n a, it returns m x m orthonormal Q and m x n upper-triangular R. i.e. 
 <pre>
-> val (q,r) = QRdecomp(a)
+> val (q, r) = QRdecomp(a)
 </pre>
 The QRdecomp routine will also store results into the second and third arguments if given:
 <pre>
