@@ -164,4 +164,4 @@ The QRdecomp routine will also store results into the second and third arguments
 > QRdecomp(a, q, r)
 </pre>
 
-Three related routines produce a "thin" QR-decomposition. <code>QRdecompt</code> also operates on FMat, DMat, or CMat inputs and returns a QR-decomposition of matching type. i.e. Given m x n input A with m >= n, return m x n orthonormal Q and n x n upper triangular R such that A = Q*R 
+Three related routines produce a "thin" QR-decomposition. <code>QRdecompt</code> also operates on FMat, DMat, or CMat inputs and returns a QR-decomposition of matching type. i.e. Given m x n input A with m >= n, return m x n orthonormal Q and n x n upper triangular R such that A = Q*R. These routines can also be called with second and third arguments and will store the factorization into those arguments. 
