@@ -1,11 +1,11 @@
-===Element-wise Functions===
+==Element-wise Functions==
 
 Currently, the only (non-scientific) functions in this category are '''max''' and '''min''' (most element-wise functions are listed under scientific functions later, and element-wise operators are list under Matrix algebra). '''max(A,B)''' for equal-sized '''A''' and '''B''' computes the element-wise '''max''' of the matrices. Just as for matrix operators, matrix functions also work in these cases:
 * A or B is a scalar, in which case that value is applied against all values in the other matrix.
 * A or B is a 1 x 1 matrix, in which case the value is treated as a scalar as above.
 * A or B is a vector whose length matches the corresponding dimension of the other matrix. In that case, each value in the vector is applied against all the elements in the other matrix in the corresponding row or column.
 
-===Reducing Functions===
+==Reducing Functions==
 Reducing functions apply a binary operator cumulatively to rows or columns of the input matrix, and produce either a vector output (standard reducing functions) or a same-size matrix (cumulative reducing functions). The standard reducing functions are
 
 * '''maxi(A, n)''', '''mini(A, n)''', '''sum(A, n)''', '''mean(A, n)''', '''variance(A, n)''', '''sdev(A, n)'''
@@ -26,7 +26,7 @@ The following function constructs dense matrices from tuples of indices.
 
 sums all the values for a given index value, and stores the result in that location. The '''inds''' matrix can be either a vector of single indices, or a 2 x n matrix whose columns are row and column indices respectively. If called without dimension arguments: '''accum(inds, vals)''' the matrix is sized to fit the largest row and column indices.
 
-===Sorting Functions===
+==Sorting Functions==
 The '''sort''' functions sorts columns of a matrix in ascending order. '''sort2(A)''' returns both the a sorted version of '''A''' and a permutation matrix '''P''' such that for each i, '''B(?,i) = A(P(?,i),i)'''. Or if we add column offsets to '''P''', '''POFF''', then we have that '''B=A(P+POFF)'''.
 
 <pre>
@@ -109,7 +109,7 @@ res26: BIDMat.DMat =
 
 Finally, for descending sorts there are functions '''sortlexdown''' and '''sortrowsdown'''.
 
-===Set Functions===
+==Set Functions==
 '''unique''' and '''uniquerows'''. The <code>unique</code> takes a single argument matrix (which should be a vector) <code>a</code> and returns:
 
 <pre>
