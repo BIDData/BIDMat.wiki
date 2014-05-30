@@ -15,4 +15,13 @@ When you call val p = plot(X), it returns a ptolemy.Plot object. You can call an
 
 Various log-scale plots are supported, like loglog(), semilogx(), and semilogy(). 
 
-There is a simple histogram function, called by hist(M, nbins)
+==Histograms==
+
+There is a simple histogram function, which you can invoke as
+<pre>
+> hist(a)
+</pre>
+for any vector <code>a</code> of values. With a single argument, <code>hist</code> automatically choose 20 bins to distribute data values into. You can also control the number of bins with
+<pre>
+> hist(a, n)
+</pre>
