@@ -33,7 +33,7 @@ data analysis. Help topics are listed below.
 
 [[Plotting]]
 
-[[Sparse Allreduce]]
+<!-- [[Sparse Allreduce]] -->
 
 [[Developing Using BIDMat]]
 
