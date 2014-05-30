@@ -164,4 +164,12 @@ The QRdecomp routine will also store results into the second and third arguments
 > QRdecomp(a, q, r)
 </pre>
 
-Three related routines produce a "thin" QR-decomposition. <code>QRdecompt</code> also operates on FMat, DMat, or CMat inputs and returns a QR-decomposition of matching type. i.e. Given m x n input A with m >= n, return m x n orthonormal Q and n x n upper triangular R such that A = Q*R. These routines can also be called with second and third arguments and will store the factorization into those arguments. 
+Three related routines produce a "thin" QR-decomposition. <code>QRdecompt</code> also operates on FMat, DMat, or CMat inputs and returns a thin QR-decomposition of matching type. i.e. Given m x n input A with m >= n, return m x n orthonormal Q and n x n upper triangular R such that A = Q*R. These routines can also be called with second and third arguments and will store the factorization into those arguments. 
+
+==Block GMRES==
+There is an experimental block-GMRES implementation. GMRES is an iterative solver for non-symmetric matrices. Block GMRES is a communication-minimizing algorithm that computes powers <math>A^p*V</math> with n x s matrices <math>V</math> rather than n x 1 vectors. The arguments are:
+
+<pre>
+def blgmres(A:FMat, b:FMat, nrst:Int, m:Int, s:Int, tol:Float)
+</pre>
+where <code>A</code> is the input matrix, <code>b</code>, the RHS of the equation <code>A X = b</code>, <code>nrst</code> is the number of restarts, <code>m</code> the number of powers to keep, <code>s</code> the dimension of the blocks <math>A^p*V</math>, <code>tol</code> the tolerance (stopping criterion). 
