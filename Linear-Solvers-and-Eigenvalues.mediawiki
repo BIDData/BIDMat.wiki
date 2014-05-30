@@ -1,6 +1,32 @@
 ==Matrix Inverse==
 
-The function '''inv(A)''' returns the inverse of the square matrix '''A'''. Matrix inversion is an O(n^3) operation. 
+The function '''inv(A)''' returns the inverse of the square matrix '''A'''. Matrix inversion is an O(n^3) operation. If given a second argument, <code>inv</code> places the result in that second matrix. 
+
+<pre>
+> val a = rand(4,4)
+   0.75591   0.51697   0.33410   0.25645
+   0.91592   0.19109   0.64584   0.77816
+   0.82078   0.93623   0.25824   0.88392
+   0.58401  0.066242   0.58547   0.12139
+> val b = inv(a)
+    4.5832    2.1498   -2.7010   -3.7955
+   -1.2931   -2.3139    2.0868    2.3700
+   -4.0738   -2.1043    2.3012    5.3390
+   -1.6960    1.0694   0.75683  -0.54570
+> a * b
+       1.0000   2.3842e-07  -3.1292e-07   3.1292e-07
+   2.3842e-07       1.0000  -4.7684e-07   4.1723e-07
+   3.5763e-07   4.7684e-07       1.0000   2.0862e-07
+   1.7881e-07   2.8312e-07  -3.0547e-07       1.0000
+> val c = zeros(4,4)
+> inv(a, c)
+> c
+    4.5832    2.1498   -2.7010   -3.7955
+   -1.2931   -2.3139    2.0868    2.3700
+   -4.0738   -2.1043    2.3012    5.3390
+   -1.6960    1.0694   0.75683  -0.54570
+
+</pre>
 
 ==Eigenvalues==
 
