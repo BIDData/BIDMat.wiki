@@ -100,7 +100,7 @@ res5: BIDMat.FMat =
 
 </pre>
 
-==Find Functions and Sparse Matrix Representation==
+==Find Functions==
 '''find''' functions work exactly as they do for dense matrices. i.e. '''find(A)''' returns the single indices of non-zeros of A, '''find2(A)''' returns a two-tuple with row and column indices of non-zeros, and '''find3(A)''' returns a three-tuple with row, column and value as column matrices. It should always be the case that '''findx(A) = findx(sparse(A))''' and '''findx(B) = findx(full(B))''' for '''findx''' one of '''find()''', '''find2()''' or '''find3()'''. 
 
 Just as for Dense matrices, the find functions for sparse matrices return the indices in column-major order. That means that the indices returned by '''find()''' will be strictly increasing. 
@@ -200,7 +200,7 @@ scala> a(0,0)=1
 java.lang.RuntimeException: Can't set missing values
 </pre>
 
-===Slicing===
+==Slicing==
 Slicing is an important operation for sparse matrices because it allows operations on sparse matrices in blocks. Of particular importance is column slicing (where the row index is a wildcard), which is always efficient:
 
 <pre>
