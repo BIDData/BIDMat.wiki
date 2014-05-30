@@ -1,3 +1,5 @@
+==Basic Plots==
+
 BIDMat has basic plotting and histogram capabilities similar to Matlab. 
 
 To plot a dataset, call "plot(M)" with an argument matrix, and you get a straight line plot of the value along Y with an implicit X-axis. Plotting two one-dimensional matrices "plot(X,Y)" plots the values as x-y coordinate pairs. You can also plot multiple graphs on the same axes by using alternating X and Y matrices: plot(X1, Y1, X2, Y2,...)
