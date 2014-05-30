@@ -1,4 +1,4 @@
-===Creating Sparse Matrices===
+==Creating Sparse Matrices==
 Sparse matrices can be created in several ways: by converting a dense matrix to sparse:
 
 <pre>
@@ -100,7 +100,7 @@ res5: BIDMat.FMat =
 
 </pre>
 
-===Find Functions and Sparse Matrix Representation===
+==Find Functions and Sparse Matrix Representation==
 '''find''' functions work exactly as they do for dense matrices. i.e. '''find(A)''' returns the single indices of non-zeros of A, '''find2(A)''' returns a two-tuple with row and column indices of non-zeros, and '''find3(A)''' returns a three-tuple with row, column and value as column matrices. It should always be the case that '''findx(A) = findx(sparse(A))''' and '''findx(B) = findx(full(B))''' for '''findx''' one of '''find()''', '''find2()''' or '''find3()'''. 
 
 Just as for Dense matrices, the find functions for sparse matrices return the indices in column-major order. That means that the indices returned by '''find()''' will be strictly increasing. 
@@ -109,7 +109,7 @@ The '''find()''' functions play a special role for sparse matrices however, beca
 
 The '''find3()''' function effectively converts the matrix to coordinate format, where all of row, column and value matrices are available. It allows the matrix elements to be reordered or filtered in various ways. All the find functions are efficient, and take linear time.
 
-===Creating Sparse Matrices from Elements===
+==Creating Sparse Matrices from Elements==
 The '''sparse''' function is overloaded to construct (CSC) sparse matrices from vectors of indices and value. So if we had indices defined like this:
 
 <pre>
@@ -160,7 +160,7 @@ res0: BIDMat.FMat =
 
 Note that creating sparse matrices in this way is expensive. Its necessary to sort the indices to column-major order, to reduce (sum values) over duplicate indices, and to remove zero values. In general this is an O(n log n) process.
 
-===Accessing Sparse Matrix Elements===
+==Accessing Sparse Matrix Elements==
 Sparse array elements can be accessed directly as '''A(row,column)'''
 <pre>
 scala> full(a)
