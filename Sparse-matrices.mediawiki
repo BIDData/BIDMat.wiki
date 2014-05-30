@@ -248,7 +248,9 @@ res8: BIDMat.FMat =
 On the other hand, row slicing in general requires a sort of the result and can be O(n log n). If Regular row slicing is needed, it may be better to compute the transpose of the matrix first, and then slice by columns.
 
 ==Sparse Matrix Contents==
-We have found it very useful to expose the non-zero values of a sparse matrix as a dense vector. This allows transformations of the non-zeros without any actions on the indices. e.g. you can transform counts using log, sqrt or signum functions. To access the contents of a sparse matrix, call its <code>contents</code> method:
+We have found it very useful to expose the non-zero values of a sparse matrix as a dense vector. This allows transformations of the non-zeros without use of the indices. e.g. you can transform counts using log, sqrt or signum functions, or compute quotients of sparse matrices with identical non-zeros.  
+
+Sparse matrix contents are deliberately aliased since the intention is to be able to change the values, so should be used with care. To access the contents of a sparse matrix, call its <code>contents</code> method:
 
 <pre>
 > val a = sprand(4,4,0.3)
@@ -272,3 +274,5 @@ We have found it very useful to expose the non-zero values of a sparse matrix as
 (   0,   3)   1
 (   1,   3)   1
 </pre>
+
+The <code>contents</code> method is defined also for dense matrices, and in that case returns a vector with the same storage as the dense matrix, and whose length is the product of nrows and ncols for the matrix. 
