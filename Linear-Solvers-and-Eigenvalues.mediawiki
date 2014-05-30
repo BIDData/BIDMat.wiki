@@ -39,8 +39,27 @@ res31: BIDMat.DMat =
 
 Both algorithms take O(n^3) steps, and '''feig''' is about twice as fast as '''seig''' when retrieving the eignvectors. '''feig''' should be used only with positive definite matrices. '''seig''' requires about twice as many flops (3 n^3 vs 4/3 n^3) as matrix inversion, but the calculation is less uniform and the MFlop/s achieved is lower.
 
+Note that these functions always return two arguments. If the second argument is false (dont return eigenvectors), the second returned result should be discarded. 
+
 ===General Real Matrices===
 There is a third eigenvalue routine which can deal with non-symmetric matrices. This routine is called <code>geig</code> and returns complex results. 
+
+<pre>
+> val a = rand(3,3)
+  0.12405  0.44249  0.56792
+  0.48652  0.16163  0.97430
+  0.87441  0.56278  0.50188
+> val (x,y) = geig(a)
+> x
+  1.5904-3.7253e-08i
+   -0.40140+0.13727i
+   -0.40140-0.13727i
+> y
+  -0.43595-0.057657i   -0.35285+0.19000i   -0.40351-0.28035i
+  -0.59819-0.079114i  -0.040044-0.79776i   -0.15932+0.96626i
+  -0.65949-0.087222i    0.31174+0.36049i    0.42970-0.39594i
+</pre>
+
 
 ==Cholesky Decomposition==
 The function '''chol''' computes a Cholesky factorization '''A=L*L^T''' of a symmetric matrix. The factor is returned a a lower-triangular matrix. 
