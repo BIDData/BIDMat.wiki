@@ -23,6 +23,8 @@ data analysis. Help topics are listed below.
 
 [[Matrix Functions]]
 
+[[Generic Matrices]]
+
 [[Scientific Functions]]
 
 [[Linear Solvers and Eigenvalues]]
