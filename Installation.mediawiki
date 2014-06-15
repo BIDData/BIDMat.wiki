@@ -25,3 +25,66 @@ BIDMat source code is housed on Github at [https://github.com/BIDData/BIDMat htt
 * Follow the directions in BIDMat/INSTALLING.txt
 
 If you're on Linux, running the "bidmat" script should work. In windows there is a bidmat.cmd script that does similar work. Its a good idea to look in these scripts and make sure the options (e.g. JVM heap size) are set to reasonable values for your machine. 
+
+
+==Running Remotely in Windows==
+
+CUDA works seamlessly from remote machines in Linux. Using CUDA remotely with Windows can be more challenging. High-end GPUs (Tesla series) run in "TCC" mode in windows, which means that they are running outside the graphics system. Other GPUs can only run in "WDM" mode, which means that are using graphics
+drivers and are part of the graphics system. Remote desktop disables access to the graphics system on a remote machine, which means that you cannot use CUDA with a commodity GPU on a machine you are using with Remote Desktop. This is not a problem with Tesla devices. You <b>can</b> use another remote desktop technology to access a commodity GPU, and specifically most flavors of VNC (Virtual Network Computing). We use RealVNC for our own work on remote machines.
+
+Finally, Commodity NVIDIA GPUs do an energy-saving shutdown if they are not connected to a monitor, independent of whether a compute process is trying to use them. This is true for Windows, Linux or MacOS. So commodity devices must always be connected to a physical monitor, or to a dummy load, to be used by CUDA. You can build dummy loads with a few pennies of hardware following [http://rumorscity.com/2013/12/06/how-to-create-dummy-plugs-for-your-graphics-cards/ these directions]
+
+==Developing==
+BIDMach has several components with their own very different prerequisites. There is no global build command, and most users shouldn't need to compile everything. Scala and Java sources live in <code><BIDMach>/src/main/scala</code> and <code><BIDMach>/src/main/java</code>. BIDMach code compiles into a single <code>BIDMach.jar</code> which is stored in the root directory. It depends on a variety of jars and native shared libraries which are in <code><BIDMach>/lib</code>. You build the jar using Scala's sbt (simple build tool). There is a copy in the root directory. So you can
+
+<pre>
+> cd <BIDMach>
+> ./sbt package
+</pre>
+
+to build the jar. The jar itself will be placed in <code><BIDMach>/target/scala-2.10/bidmach-<version></code>. If you want to use the command line shortcute <code>bidmach</code> to start BIDMach, you should copy the jar from <code><BIDMach>/target/scala-2.10</code> to <code><BIDMach>/BIDMach.jar</code>. 
+
+===Compiling GPU Code===
+BIDMach includes some native GPU code in <code>/BIDMach/jni/src</code>. Its integral to Random Forests, Gibbs LDA, and GLM on the GPU. To compile it you will need the matching CUDA SDK (currently 5.5) and a compiler supported by CUDA. These are listed on the CUDA SDK site. There is a simple configure script in that directory, and in most cases you can do:
+
+<pre>
+./configure
+make
+make install
+</pre>
+
+make install simply places a shared library in the <code>lib</code> subdirectory of your BIDMach tree. If this doesnt work, check the configure script for a missing or erroneous shell variable. 
+
+We cant provide much support for developing your own GPU code, but it is not difficult. You can see from BIDMach's own kernels it involves a CUDA __global__ main C function in a .cu file in <code>BIDMach/jni/src</code>, a JNI wrapper in BIDMACH_CUMACH.cpp, and a native function declaration in Java in <code>BIDMach/src/main/java/edu/berkeley/bid/CUMACH.java</code>. Arrays are passed from Java to C using JCuda's Pointer class. 
+
+===Compiling CPU code===
+
+BIDMach includes a few C routines for pre-processing large data files without having to start a Scala instance. C text processing is also typically faster than java/scala, which makes a big difference on large data. The C source files are in <code>BIDMach/src/main/C/newparse</code>. Their use is discussed in the Data Wrangling section of the docs. To compile, you should be able to do:
+
+<pre>
+> ./configure
+> make
+> make install
+</pre>
+
+If you running Cygwin on a Windows machine, by default configure will prepare for compilation using gcc. To use a visual studio compiler instead, do <code>./configure win</code>. <code>make install</code> just copies the executables into <code>BIDMach/bin</code>.
+
+===Using Eclipse===
+Eclipse has good scala integration and you can download a bundle with Eclipse and the scala plugin preinstalled from <a href="http://scala-ide.org/">here</a>. You should receive .project and .classpath files when you fetch BIDMach from github, and these define the main project settings you need for eclipse. But you will also need to connect Eclipse to the native libraries. There are two ways to do this. First you can set the "VM arguments" in your run configuration something like this:
+
+<pre>
+-Xmx12G
+-Xms128M
+-Dfile.encoding=UTF-8
+-Djava.library.path=c:/code/BIDMach/lib;C:/PROGRA~1/NVIDIA~2/CUDA/v5.5/bin
+</pre>
+
+the library path entry should point to both the library subdirectory of BIDMach, and the CUDA shared  library path. 
+
+Secondly you can add the shared library paths to the "Java Build Path" for the project. Under Project settings, select "Java Build Path", then "Source", and expand either the java or scala package. You will see an entry for "Native Library Location". Point it to either the BIDMach lib directory or the CUDA bin directory. Do the same for the other package so that both library path entries are in one of the packages. 
+
+===UTF-8 Encoding===
+BIDMach uses UTF-8 encoding in order to be able to use math characters as operators. You have to set the UTF-8 encoding for editors in Eclipse, which is under windows->Preferences->General->Workspace->Text Encoding. You will need UTF-8 support in your sbt build files. It is already there in the build files that come with the BIDMach distribution. 
+
+Not all fonts include UTF-8 math characters, or print well in command-line windows. We have found Deja-Vu fonts to be very good in both respects, and we strongly recommend you use them. They're available <a href="http://dejavu-fonts.org/wiki/Main_Page">here</a>. We use them in Eclipse, in Cygwin and Putty command windows, and in other editors (Emacs). 
+
