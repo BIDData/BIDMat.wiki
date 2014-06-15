@@ -19,4 +19,4 @@ both the input matrices (<code>sdata</code>, <code>user</code>) and the model ma
 
 Not all specializations are possible though, and most would not be useful (e.g. mixing GPU and CPU matrices would cause expensive copies). Still, the code author doesnt need to worry about any of this, since its only the logic of the program that matters. 
 
-This reasoning applies to '''high-level''' code, but not to low-level code. By low-level, we mean routines which explicitly manipulate elements. While its technically possible to write generic code over scala "Numeric" type, this is going to be slow. Its better to write custom code for each specialization of the matrix element field. 
+This reasoning applies to '''high-level''' code, but not to low-level code. By low-level, we mean routines which explicitly manipulate elements. While its technically possible to write generic code over Scala's "Numeric" type, this is going to be slow. Its better to write custom code for each specialization of the matrix element field. 
