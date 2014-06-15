@@ -1,4 +1,4 @@
-===Prerequisites===
+==Prerequisites==
 * You will need a version 1.7 or later JVM. We build against an Oracle JVM but OpenJDK 1.7 (the default on Linux) seems to be working fine as the runtime. BIDMat will run as a pure java process without any acceleration at all, but that kills all the fun of using it. 
 
 * To use the native CPU libraries, you need a 64-bit Linux, Windows 7 or 8, or Intel Mac with OS 10.6-10.9. BIDMat may run on later or earlier 64-bit windows but is untested. Our Linux testing has been on RedHat Enterprise Linux 6 and Debian 6 without any issues. Other Linuxes are likely to work as well. The Mac binaries have been compiled at various times on Snow Leopard through Maverics, but unfortunately we cannot check for backward compatibility. The current version is compiled for OS 10.9. We are not planning to support 32-bit OSes. 
@@ -11,7 +11,7 @@ If you download the small BIDMat bundles, you will need also an installation of 
 
 * You need version 5.5 of the CUDA toolkit installed from here https://developer.nvidia.com/cuda-toolkit. Check the INSTALLING.txt file in BIDMat for info on what GPUs and versions of the CUDA toolkit are supported. The CUDA Toolkit requires a compiler. On Linux, you should have gcc and gnu development tools installed. On Macs, you need to install Xcode (which is free). On Windows, you need a supported version of Visual Studio. Most of these require a purchase, but we have had success with Visual Studio 2012 Express. The CUDA SDK will not detect VSE2012 correctly on 64bit Windows so you need to move some of the files around as described [[Visual Studio 2012 Express Setup|here]]
 
-===Libraries===
+==Libraries==
 
 BIDMat is available in architecture-specific bundles at the [http://bid2.berkeley.edu/bid-data-project/download/ project download page]
 
@@ -35,17 +35,17 @@ drivers and are part of the graphics system. Remote desktop disables access to t
 Finally, Commodity NVIDIA GPUs do an energy-saving shutdown if they are not connected to a monitor, independent of whether a compute process is trying to use them. This is true for Windows, Linux or MacOS. So commodity devices must always be connected to a physical monitor, or to a dummy load, to be used by CUDA. You can build dummy loads with a few pennies of hardware following [http://rumorscity.com/2013/12/06/how-to-create-dummy-plugs-for-your-graphics-cards/ these directions]
 
 ==Developing==
-BIDMach has several components with their own very different prerequisites. There is no global build command, and most users shouldn't need to compile everything. Scala and Java sources live in <code><BIDMach>/src/main/scala</code> and <code><BIDMach>/src/main/java</code>. BIDMach code compiles into a single <code>BIDMach.jar</code> which is stored in the root directory. It depends on a variety of jars and native shared libraries which are in <code><BIDMach>/lib</code>. You build the jar using Scala's sbt (simple build tool). There is a copy in the root directory. So you can
+BIDMat has several components with their own very different prerequisites. There is no global build command, and most users shouldn't need to compile everything. Scala and Java sources live in <code><BIDMat>/src/main/scala</code> and <code><BIDMat>/src/main/java</code>. BIDMat code compiles into a single <code>BIDMat.jar</code> which is stored in the root directory. It depends on a variety of jars and native shared libraries which are in <code><BIDMat>/lib</code>. You build the jar using Scala's sbt (simple build tool). There is a copy in the root directory. So you can
 
 <pre>
-> cd <BIDMach>
+> cd <BIDMat>
 > ./sbt package
 </pre>
 
-to build the jar. The jar itself will be placed in <code><BIDMach>/target/scala-2.10/bidmach-<version></code>. If you want to use the command line shortcute <code>bidmach</code> to start BIDMach, you should copy the jar from <code><BIDMach>/target/scala-2.10</code> to <code><BIDMach>/BIDMach.jar</code>. 
+to build the jar. The jar itself will be placed in <code><BIDMat>/target/scala-2.10/bidmat-<version></code>. If you want to use the command line shortcute <code>bidmat</code> to start BIDMat, you should copy the jar from <code><BIDMat>/target/scala-2.10</code> to <code><BIDMat>/BIDMat.jar</code>. 
 
 ===Compiling GPU Code===
-BIDMach includes some native GPU code in <code>/BIDMach/jni/src</code>. Its integral to Random Forests, Gibbs LDA, and GLM on the GPU. To compile it you will need the matching CUDA SDK (currently 5.5) and a compiler supported by CUDA. These are listed on the CUDA SDK site. There is a simple configure script in that directory, and in most cases you can do:
+BIDMat includes some native GPU code in <code>/BIDMat/jni/src</code>. Its integral to Random Forests, Gibbs LDA, and GLM on the GPU. To compile it you will need the matching CUDA SDK (currently 5.5) and a compiler supported by CUDA. These are listed on the CUDA SDK site. There is a simple configure script in that directory, and in most cases you can do:
 
 <pre>
 ./configure
@@ -53,13 +53,13 @@ make
 make install
 </pre>
 
-make install simply places a shared library in the <code>lib</code> subdirectory of your BIDMach tree. If this doesnt work, check the configure script for a missing or erroneous shell variable. 
+make install simply places a shared library in the <code>lib</code> subdirectory of your BIDMat tree. If this doesnt work, check the configure script for a missing or erroneous shell variable. 
 
-We cant provide much support for developing your own GPU code, but it is not difficult. You can see from BIDMach's own kernels it involves a CUDA __global__ main C function in a .cu file in <code>BIDMach/jni/src</code>, a JNI wrapper in BIDMACH_CUMACH.cpp, and a native function declaration in Java in <code>BIDMach/src/main/java/edu/berkeley/bid/CUMACH.java</code>. Arrays are passed from Java to C using JCuda's Pointer class. 
+We cant provide much support for developing your own GPU code, but it is not difficult. You can see from BIDMat's own kernels it involves a CUDA __global__ main C function in a .cu file in <code>BIDMat/jni/src</code>, a JNI wrapper in BIDMAT_CUMAT.cpp, and a native function declaration in Java in <code>BIDMat/src/main/java/edu/berkeley/bid/CUMAT.java</code>. Arrays are passed from Java to C using JCuda's Pointer class. 
 
 ===Compiling CPU code===
 
-BIDMach includes a few C routines for pre-processing large data files without having to start a Scala instance. C text processing is also typically faster than java/scala, which makes a big difference on large data. The C source files are in <code>BIDMach/src/main/C/newparse</code>. Their use is discussed in the Data Wrangling section of the docs. To compile, you should be able to do:
+BIDMat includes a number of CPU-accelerated routines that rely on Intel's compiler and the Intel Math Kernel Library (MKL). You need a version of e.g. Intel's "C++ Composer XE" for your platform. Then do
 
 <pre>
 > ./configure
@@ -67,10 +67,10 @@ BIDMach includes a few C routines for pre-processing large data files without ha
 > make install
 </pre>
 
-If you running Cygwin on a Windows machine, by default configure will prepare for compilation using gcc. To use a visual studio compiler instead, do <code>./configure win</code>. <code>make install</code> just copies the executables into <code>BIDMach/bin</code>.
+<code>make install</code> just copies the libraries into <code>BIDMat/lib</code>. We rarely add to these, so you'll probably find the pre-compiled libs in the bundles for BIDMat are enough. 
 
 ===Using Eclipse===
-Eclipse has good scala integration and you can download a bundle with Eclipse and the scala plugin preinstalled from <a href="http://scala-ide.org/">here</a>. You should receive .project and .classpath files when you fetch BIDMach from github, and these define the main project settings you need for eclipse. But you will also need to connect Eclipse to the native libraries. There are two ways to do this. First you can set the "VM arguments" in your run configuration something like this:
+Eclipse has good scala integration and you can download a bundle with Eclipse and the scala plugin preinstalled from <a href="http://scala-ide.org/">here</a>. You should receive .project and .classpath files when you fetch BIDMat from github, and these define the main project settings you need for eclipse. But you will also need to connect Eclipse to the native libraries. There are two ways to do this. First you can set the "VM arguments" in your run configuration something like this:
 
 <pre>
 -Xmx12G
@@ -79,12 +79,12 @@ Eclipse has good scala integration and you can download a bundle with Eclipse an
 -Djava.library.path=c:/code/BIDMach/lib;C:/PROGRA~1/NVIDIA~2/CUDA/v5.5/bin
 </pre>
 
-the library path entry should point to both the library subdirectory of BIDMach, and the CUDA shared  library path. 
+the library path entry should point to both the library subdirectory of BIDMat, and the CUDA shared  library path. The DOS-style 8-char pathnames without whitespace are necessary to get the arguments passed correctly to java. 
 
-Secondly you can add the shared library paths to the "Java Build Path" for the project. Under Project settings, select "Java Build Path", then "Source", and expand either the java or scala package. You will see an entry for "Native Library Location". Point it to either the BIDMach lib directory or the CUDA bin directory. Do the same for the other package so that both library path entries are in one of the packages. 
+Secondly you can add the shared library paths to the "Java Build Path" for the project. Under Project settings, select "Java Build Path", then "Source", and expand either the java or scala package. You will see an entry for "Native Library Location". Point it to either the BIDMat lib directory or the CUDA bin directory. Do the same for the other package so that both library path entries are in one of the packages. 
 
 ===UTF-8 Encoding===
-BIDMach uses UTF-8 encoding in order to be able to use math characters as operators. You have to set the UTF-8 encoding for editors in Eclipse, which is under windows->Preferences->General->Workspace->Text Encoding. You will need UTF-8 support in your sbt build files. It is already there in the build files that come with the BIDMach distribution. 
+BIDMat uses UTF-8 encoding in order to be able to use math characters as operators. You have to set the UTF-8 encoding for editors in Eclipse, which is under windows->Preferences->General->Workspace->Text Encoding. You will need UTF-8 support in your sbt build files. It is already there in the build files that come with the BIDMat distribution. 
 
 Not all fonts include UTF-8 math characters, or print well in command-line windows. We have found Deja-Vu fonts to be very good in both respects, and we strongly recommend you use them. They're available <a href="http://dejavu-fonts.org/wiki/Main_Page">here</a>. We use them in Eclipse, in Cygwin and Putty command windows, and in other editors (Emacs). 
 
