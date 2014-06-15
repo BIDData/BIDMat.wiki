@@ -220,6 +220,22 @@ res23: BIDMat.FMat =
 </pre>
 There are also integer and double precision floating point versions iones, izeros, dones, dzeros and drand.
 
+===Row and Col Functions===
+Its often convenient to define a row or column with given elements, or even a 1x1 matrix with a given value. There are several functions for this purpose. <code>row</code> and <code>col</code> work on FMat data:
+
+<pre> 
+> row(1,2,3,4)
+res2: BIDMat.FMat = 1,2,3,4
+> col(2,2,1)
+res3: BIDMat.FMat =
+   2
+   2
+   1
+</pre>
+
+There are also integer <code>irow</code>, <code>icol</code> and double versions <code>drow</code>, <code>dcol</code>.  
+
+
 
 ==Loading and Saving==
 BIDMat can read 2D tabular numerical data from text files, one row per line, fixed number of elements per line. It returns a matrix whose number of rows is the number of lines in the file, and whose number of columns is the number of elements per line. The elements on each line can be separated by spaces, tabs or commas. The loader function also loads binary files, and it needs a hint that the file contains ASCII data. You do this by using a ".txt" extension in the filename. So
