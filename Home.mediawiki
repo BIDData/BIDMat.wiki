@@ -17,6 +17,8 @@ data analysis. Help topics are listed below.
 
 [[String Matrices]]
 
+[[Dictionaries]]
+
 [[GPU Matrices]]
 
 [[Matrix Caching]]
@@ -31,7 +33,7 @@ data analysis. Help topics are listed below.
 
 [[Random Number Generators]]
 
-[[Dictionaries]]
+
 
 [[Plotting]]
 
