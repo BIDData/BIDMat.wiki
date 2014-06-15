@@ -1,4 +1,4 @@
-===Testing Installation and Performance===
+==Testing Installation and Performance==
 On startup you should see something like this:
 <pre>
 $ bidmat
@@ -107,7 +107,7 @@ res1: BIDMat.GMat =
 
 This tests that out the BIDMat custom CUDA kernels loaded correctly.
 
-===Define Some Matrices===
+==Define Some Matrices==
 
 Type the following to create an integer matrix:
 
@@ -200,7 +200,7 @@ res4: BIDMat.IMat =
    3
 </pre>
 
-===Matrix-Creating Functions===
+==Matrix-Creating Functions==
 There are several matrix-generating functions: ones, zeros, rand, sprand. Most functions generate FMat results. For random numbers: 
 <pre>
 scala> val a = rand(4,4)
@@ -221,7 +221,7 @@ res23: BIDMat.FMat =
 There are also integer and double precision floating point versions iones, izeros, dones, dzeros and drand.
 
 
-===Loading and Saving===
+==Loading and Saving==
 BIDMat can read 2D tabular numerical data from text files, one row per line, fixed number of elements per line. It returns a matrix whose number of rows is the number of lines in the file, and whose number of columns is the number of elements per line. The elements on each line can be separated by spaces, tabs or commas. The loader function also loads binary files, and it needs a hint that the file contains ASCII data. You do this by using a ".txt" extension in the filename. So
 
 <pre>
@@ -260,9 +260,9 @@ and to save do
 
 See <a href="https://github.com/BIDData/BIDMat/wiki/Loading-and-saving-matrices">here</a> for more details.
 
-===Creating Test Matrices===
+==Creating Test Matrices==
 
-====Random Dense Matrices====
+===Random Dense Matrices===
 You can create random dense matrices with either:
 <pre>
 > val a=rand(n,m)    //Creating a random FMat
@@ -270,7 +270,7 @@ You can create random dense matrices with either:
 </pre>
 by convention, BIDMach's datasources assume that the row index is the feature index and the column index is for instances. You may want to use the GMat version if you're in a hurry. Its about 30x faster on our test machine. 
 
-====Random Labels====
+===Random Labels===
 To create an array of random binary labels with probability p, just generate a uniform (0,1) array as above, and then do:
 <pre>
 > val labels = a < p
@@ -288,14 +288,14 @@ To generate random integers in some range 0..k-1, you can do
 </pre>
 where the 0.99999f is to guard against the rare event that rand returns 1f.
 
-====Random Sparse Matrices====
+===Random Sparse Matrices===
 You can create random sparse matrices with the <code>sprand</code> function. It takes two dimension arguments and then a density argument. 
 <pre>
 val a=sprand(n,m,0.2)   //Creating a random SMat with 20% non-zero values
 </pre>
 This returns a sparse matrix with approximately 20% non-zeros and where the non-zero values are distributed uniformly in the range (0,1). 
 
-====Random Power-Law Matrices====
+===Random Power-Law Matrices===
 Since power-law matrices are so common in data analysis, there are convenience functions for generating random power-law matrices. The simplest is <code>powrand</code> which takes row,column dimension arguments and then a density argument which indicates the expected number of items per column:
 
 <pre>
