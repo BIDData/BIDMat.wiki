@@ -268,7 +268,7 @@ You can create random dense matrices with either:
 > val a=rand(n,m)    //Creating a random FMat
 > val a=grand(n,m)   //Creating a random GMat
 </pre>
-by convention, BIDMach's datasources assume that the row index is the feature index and the column index is for instances. You may want to use the GMat version if you're in a hurry. Its about 30x faster on our test machine. 
+You may want to use the GMat version if you're in a hurry. Its about 30x faster on our test machine. 
 
 ===Random Labels===
 To create an array of random binary labels with probability p, just generate a uniform (0,1) array as above, and then do:
