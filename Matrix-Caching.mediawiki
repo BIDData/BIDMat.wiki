@@ -77,5 +77,7 @@ In a piece of code which is executed repeatedly, e.g. a scala for loop, local va
 > }
 </pre>
 
+This requires at most two copies of each local var. With care, you can often reduce the number of copies further by using the direct update operator <code>~</code> but this form is always safe and you can use it as a reference when optimizing. 
+
 ===Keeping Sizes Fixed===
 
