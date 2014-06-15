@@ -16,7 +16,7 @@ def uupdate(sdata:Mat, user:Mat, ipass:Int):Unit = {
       user <-- unew   
   }
 }</pre>
- 
+
 The matrix <code>sdata</code> can be either sparse or dense, and CPU- or GPU-based. <code>DDS</code> returns the product of <code>mm</code> and <code>user</code> at the non-zeros of <code>sdata</code> which for a dense <code>sdata</code> is just the full product. 
 
 
