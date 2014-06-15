@@ -1,2 +1,20 @@
 ==Writing Generic Code==
 Having introduced BIDMat's matrix types, we'd now like to encourage you to forget about them. Matrices as mathematical types are just indexed sets of real (or complex) values. When you write high-level functions, you  want the code to be able to run on various kinds of input data, and certainly to be able to run on either CPU or GPU. Using the generic matrix type <code>Mat</code> allows you to do this. Going back to the LDA example:
+
+<pre>
+def uupdate(sdata:Mat, user:Mat, ipass:Int):Unit = {
+  for (i <- 0 until opts.uiter) {
+      val preds = DDS(mm, user, sdata)	
+      val dc = sdata.contents
+      val pc = preds.contents
+      max(opts.weps, pc, pc)
+      pc ~ dc / pc
+      val unew = user ∘ (mm * preds) + opts.alpha
+      if (opts.exppsi) exppsi(unew, unew)
+      user <-- unew   
+  }
+}</pre>
+
+both the input matrices (<code>sdata</code>, <code>user</code>) and the model matrix <code>mm</code> have type <code>Mat</code>. But the operators and functions can accept a variety of specializations: <code>sdata</code> can be <code>SMat</code>, <code>FMat</code>, <code>SDMat</code>, <code>DMat</code>, <code>GMat</code> or <GSMat>. i.e it can be any dense or sparse floating point type, on CPU or GPU. And <code>user</code> and <code>mm</code> can be any dense floating point type on CPU or GPU. 
+
+Not all specializations are possible though, and most would not be useful (e.g. mixing GPU and CPU matrices would cause expensive copies). Still, the code author doesnt need to worry about any of this, since its only the logic of the program that matters. 
