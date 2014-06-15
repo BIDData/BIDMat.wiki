@@ -18,3 +18,5 @@ def uupdate(sdata:Mat, user:Mat, ipass:Int):Unit = {
 both the input matrices (<code>sdata</code>, <code>user</code>) and the model matrix <code>mm</code> have type <code>Mat</code>. But the operators and functions can accept a variety of specializations: <code>sdata</code> can be <code>SMat</code>, <code>FMat</code>, <code>SDMat</code>, <code>DMat</code>, <code>GMat</code> or <GSMat>. i.e it can be any dense or sparse floating point type, on CPU or GPU. And <code>user</code> and <code>mm</code> can be any dense floating point type on CPU or GPU. 
 
 Not all specializations are possible though, and most would not be useful (e.g. mixing GPU and CPU matrices would cause expensive copies). Still, the code author doesnt need to worry about any of this, since its only the logic of the program that matters. 
+
+This reasoning applies to '''high-level''' code, but not to low-level code. By low-level, we mean routines which explicitly manipulate elements. While its technically possible to write generic code over scala "Numeric" type, this is going to be slow. Its better to write custom code for each specialization of the matrix element field. 
