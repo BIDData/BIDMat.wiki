@@ -2,7 +2,7 @@
 BIDMat includes two matrix types intended to store strings, CSMat and SBMat.
 
 ===CSMat===
- CSMat is a dense matrix whose elements are Java strings. You can create CSMats e.g. with the <code>csrow</code> and <code>cscol</code> functions:
+CSMat is a dense matrix whose elements are Java strings. You can create CSMats e.g. with the <code>csrow</code> and <code>cscol</code> functions:
 
 <pre>
 > val x=csrow("to","be","or","not","to","be")
