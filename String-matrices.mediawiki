@@ -35,4 +35,6 @@ CSMat's have limited functionality because BIDMat by preference represents colle
 CSMat's can be stored in a Matlab (-v7.3) file in a format compatible with Matlab. But we found that this format is slow to read and write: each string is treated as a separate block of data in HDF5, and compressed separately. This leads to slow reads and writes, and little or no compression. 
 
 ===SBMat===
-SBMat is a specialization of BIDMat's sparse matrix type
+SBMat is a specialization of BIDMat's sparse matrix type to byte contents. In an SBMat, each *column* represents a single string, so an SBMat can hold only a vector of strings (not a 2d matrix). The <code>data</code> field of an SBMat is a byte array containing the entire, concatenated contents of all the strings. The internal <code>jc</code> array of the sparse matrix points to the start of each string in the array. This is a much more memory-efficient, and much more IO-friendly representation than CSMat. 
+
+SBMat's are ideal for IO of dictionary data. They don't support much else. You can slice columns of an SBMat to get substrings, but many other operations (e.g. slicing rows) can lead to bad consequences. 
