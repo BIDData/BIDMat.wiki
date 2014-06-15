@@ -61,9 +61,21 @@ The first three all have functional alternatives. i.e. instead of reusing the co
 * val C = B.copy
 * val C = A * B
 * val C = sin(A)
- 
 
 ===Safe Iteration===
+In a piece of code which is executed repeatedly, e.g. a scala for loop, local variables can be reused in the next iteration. It would be wasteful to use only functional operations, because each variable in each iteration would require separate storage, but only the current generation of variables would be accessed. Such an iteration needs to use both mutating and non-mutating operations, but this can always be done in a way that avoids aliasing. The safe iteration pattern looks like this:
+
+<pre>
+> while (condition) { 
+>   val newA = fn(A,B,C,...)
+>   val newB = fn(A,B,C,...,newA)
+>   val newC = fn(A,B,C,...,newA,newB)
+>   ....
+>   A <-- newA
+>   B <-- newB
+>   C <-- newC
+> }
+</pre>
 
 ===Keeping Sizes Fixed===
 
