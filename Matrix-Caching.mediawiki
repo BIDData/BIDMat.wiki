@@ -81,3 +81,7 @@ This requires at most two copies of each local var. With care, you can often red
 
 ===Keeping Sizes Fixed===
 
+Caching relies on matrix variables having the same size from one iteration to the next. Size really means storage. Standard matrix operations fix the size of the output, i.e. operands A and B with given sizes always produce a C of the same size. This applies to unary and binary operators, and even slicing operators. 
+
+For dense matrices, storage is proportional to nrows x ncols. For sparse matrices, the storage is proportional to the number of non-zero elements. Caching sparse matrices is still possible, but is a bit more work. We assume the size (storage) of sparse matrices is roughly fixed (e.g. is sampled from some fixed probability distribution) from one mini-batch to the next. The caching system makes an initial guess at the storage needed for each sparse matrix (e.g. by reading the first mini-batch), and then allocates storage which is slightly larger. It uses this container until it is found to be too small, and then creates a new one which is larger by a global growth factor <code>Mat.recycleGrow</code>.
+
