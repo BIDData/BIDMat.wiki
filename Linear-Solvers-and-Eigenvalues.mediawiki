@@ -42,7 +42,7 @@ aa: BIDMat.DMat =
   2.5727  1.6853  3.1019  2.3740
   2.2300  1.4514  2.3740  2.2825
 
-scala> val (v, m)= eig(aa, true)
+scala> val (v, m)= seig(aa, true)
 v: BIDMat.DMat =
   0.27301
   0.31132
