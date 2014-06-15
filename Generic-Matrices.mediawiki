@@ -1,0 +1,2 @@
+==Writing Generic Code==
+Having introduced BIDMat's matrix types, we'd now like to encourage you to forget about them. Matrices as mathematical types are just indexed sets of real (or complex) values. When you write high-level functions, you  want the code to be able to run on various kinds of input data, and certainly to be able to run on either CPU or GPU. Using the generic matrix type <code>Mat</code> allows you to do this. Going back to the LDA example:
