@@ -21,11 +21,11 @@ data analysis. Help topics are listed below.
 
 [[GPU Matrices]]
 
+[[Generic Matrices]]
+
 [[Matrix Caching]]
 
 [[Matrix Functions]]
-
-[[Generic Matrices]]
 
 [[Scientific Functions]]
 
