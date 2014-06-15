@@ -16,7 +16,7 @@ res4: BIDMat.CSMat =
   NULL  NULL
 </pre>
 
-Note that CSMat's can have null elements. CSMat supports "structural" operations like slicing and horizontal and vertical concatenation, but none of the algebraic options. It also doesnt support comparison operators for now. It does support a concatenation operator <code>+</code> and a kronecker product operator <code>**</code> or <math>\kron<math>
+Note that CSMat's can have null elements. CSMat supports "structural" operations like slicing and horizontal and vertical concatenation, but none of the algebraic options. It also doesnt support comparison operators for now. It does support a concatenation operator <code>+</code> and a kronecker product operator <code>**</code> or <math>\kron</math>
 
 CSMat's can be stored in a Matlab (-v7.3) file in a format compatible with Matlab. But we found that this format is slow to read and write: each string is treated as a separate block of data in HDF5, and compressed separately. This leads to slow reads and writes, and little or no compression. 
 
