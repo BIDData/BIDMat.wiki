@@ -1,2 +1,23 @@
 ===Matrices of Strings===
-BIDMat includes a String Matrix type called CSMat. This is simply a dense matrix whose elements are Java strings. CSMat supports "structural" operations like slicing and horizontal and vertical concatenation, but none of the algebraic options. It also doesnt support comparison operators for now. CSMat's can be stored in a Matlab (v7.3) file in a format compatible with Matlab. They will be read/written. 
+BIDMat includes two matrix types intended to store strings, CSMat and SBMat. CSMat is a dense matrix whose elements are Java strings. You can create CSMats e.g. with the <code>csrow</code> and <code>cscol</code> functions:
+
+<pre>
+> val x=csrow("to","be","or","not","to","be")
+x: BIDMat.CSMat = to,be,or,not,to,be
+> val y=CSMat(1,6)
+y: BIDMat.CSMat = NULL,NULL,NULL,NULL,NULL,NULL
+> val z = x on y
+z: BIDMat.CSMat =
+    to    be    or   not    to    be
+  NULL  NULL  NULL  NULL  NULL  NULL
+> z(?,0->2)
+res4: BIDMat.CSMat =
+    to    be
+  NULL  NULL
+</pre>
+
+Note that CSMat's can have null elements. CSMat supports "structural" operations like slicing and horizontal and vertical concatenation, but none of the algebraic options. It also doesnt support comparison operators for now. 
+
+CSMat's can be stored in a Matlab (-v7.3) file in a format compatible with Matlab. But we found that this format is slow to read and write: each string is treated as a separate block of data in HDF5, and compressed separately. This leads to slow reads and writes, and little or no compression. 
+
+SBMat is a specialization of BIDMat's sparse matrix type
