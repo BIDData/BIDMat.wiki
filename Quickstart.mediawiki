@@ -221,17 +221,44 @@ res23: BIDMat.FMat =
 There are also integer and double precision floating point versions iones, izeros, dones, dzeros and drand.
 
 
-===Saving your results===
-Result matrices are almost always stored as GMat (useGPU=true) or FMat (useGPU=false), and have general (Mat) type. Its easier to work with them as FMats (and this facilitates saving). The result of a training session is stored in the Learner's <code>modelmat</code> or <code>modelmats</code> field (for models with several components). You can extract and convert them to FMat like this:
+===Loading and Saving===
+BIDMat can read 2D tabular numerical data from text files, one row per line, fixed number of elements per line. It returns a matrix whose number of rows is the number of lines in the file, and whose number of columns is the number of elements per line. The elements on each line can be separated by spaces, tabs or commas. The loader function also loads binary files, and it needs a hint that the file contains ASCII data. You do this by using a ".txt" extension in the filename. So
 
 <pre>
-> val (nn,opts) = LDA.learner(a,256)
-> nn.train
-> ...
-> val m = FMat(nn.modelmat)
+> val a = loadFMat("/data/mydata.fmat.txt")
 </pre>
 
-After that, you can use saveAs("filename.mat",m,"model") to save your results in a Matlab-compatible HDF5 format mat file, or use saveFMat("filename.fmat.lz4",m) to save in BIDMat's own format using lz4 compression. You will find the latter to be significantly faster. We strongly recommend you use a similar file naming convention (".mat" suffix for matlab-compatible files, and "name.mattype.compresstype" for BIDMat-format files. HDF5 can store multiple arrays in each file, and requires a string name for each (in this case, we named <code>m</code> as "model" in the HDF5 file). BIDMat requires matrices to each be saved in their own file. There is type meta-data in the file but it is easier to track matrix types and contents using filenames. (See <a href="https://github.com/BIDData/BIDMat/wiki/Loading-and-saving-matrices">here</a> for more details).
+loads <code>a</code> into an FMat of appropriate size. The filename should end with ".txt" but does not have to end with ".fmat.txt". But we recommend using that format to make clear what each file contains. Similarly, you can save data in a matrix <code>a</code> out in ASCII format with
+
+<pre>
+> saveFMat("/data/newdata.fmat.txt", a)
+</pre>
+
+BIDMat can read and save files in Matlab's HDF5 format (set with the "-v7.3" option when saving in Matlab). To load a matlab file, do:
+
+<pre>
+> val a:DMat = load("/data/matdata.mat", "mat1")
+</pre>
+
+where the first argument is the filename and the second is the name of the variable to load. You should use the type qualifier <code>:DMat</code> on the return value to make sure <code>a</code> gets the correct type. Matrices in Matlab have double precision contents by default, but you can specify (and load into BIDMat) single-precision, integer, and cellstring arrays. To save a matrix in Matlab-compatible format, do:
+ 
+<pre>
+> saveAs("/data/matdata.mat", a, "mat2")
+</pre>
+
+Finally, BIDMat has an lz4-compressed format which is generally much faster than these first two options. To load and lz4-compressed file, do
+
+<pre> 
+> val a = loadFMat("/data/mydata.fmat.lz4")
+</pre>
+
+and to save do
+
+<pre>
+> saveFMat("/data/newdata.fmat.lz4")
+</pre>
+
+See <a href="https://github.com/BIDData/BIDMat/wiki/Loading-and-saving-matrices">here</a> for more details.
 
 ===Creating Test Matrices===
 
