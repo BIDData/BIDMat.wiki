@@ -219,3 +219,79 @@ res23: BIDMat.FMat =
   0.74681  0.89536  0.34410        1        1        0        0        0        0
 </pre>
 There are also integer and double precision floating point versions iones, izeros, dones, dzeros and drand.
+
+
+===Saving your results===
+Result matrices are almost always stored as GMat (useGPU=true) or FMat (useGPU=false), and have general (Mat) type. Its easier to work with them as FMats (and this facilitates saving). The result of a training session is stored in the Learner's <code>modelmat</code> or <code>modelmats</code> field (for models with several components). You can extract and convert them to FMat like this:
+
+<pre>
+> val (nn,opts) = LDA.learner(a,256)
+> nn.train
+> ...
+> val m = FMat(nn.modelmat)
+</pre>
+
+After that, you can use saveAs("filename.mat",m,"model") to save your results in a Matlab-compatible HDF5 format mat file, or use saveFMat("filename.fmat.lz4",m) to save in BIDMat's own format using lz4 compression. You will find the latter to be significantly faster. We strongly recommend you use a similar file naming convention (".mat" suffix for matlab-compatible files, and "name.mattype.compresstype" for BIDMat-format files. HDF5 can store multiple arrays in each file, and requires a string name for each (in this case, we named <code>m</code> as "model" in the HDF5 file). BIDMat requires matrices to each be saved in their own file. There is type meta-data in the file but it is easier to track matrix types and contents using filenames. (See <a href="https://github.com/BIDData/BIDMat/wiki/Loading-and-saving-matrices">here</a> for more details).
+
+===Creating Test Matrices===
+
+====Random Dense Matrices====
+You can create random dense matrices with either:
+<pre>
+> val a=rand(n,m)    //Creating a random FMat
+> val a=grand(n,m)   //Creating a random GMat
+</pre>
+by convention, BIDMach's datasources assume that the row index is the feature index and the column index is for instances. You may want to use the GMat version if you're in a hurry. Its about 30x faster on our test machine. 
+
+====Random Labels====
+To create an array of random binary labels with probability p, just generate a uniform (0,1) array as above, and then do:
+<pre>
+> val labels = a < p
+</pre>
+
+which will create an array with the same type as a (assumed to be FMat or GMat) containing 0s and 1s. If you need integer labels apply IMat or GIMat to the output, e.g. 
+<pre>
+> val labels = IMat(a < p)
+</pre>
+
+To generate random integers in some range 0..k-1, you can do
+
+<pre> 
+> val randints = IMat(floor(k * 0.99999f * rand(n,m)))
+</pre>
+where the 0.99999f is to guard against the rare event that rand returns 1f.
+
+====Random Sparse Matrices====
+You can create random sparse matrices with the <code>sprand</code> function. It takes two dimension arguments and then a density argument. 
+<pre>
+val a=sprand(n,m,0.2)   //Creating a random SMat with 20% non-zero values
+</pre>
+This returns a sparse matrix with approximately 20% non-zeros and where the non-zero values are distributed uniformly in the range (0,1). 
+
+====Random Power-Law Matrices====
+Since power-law matrices are so common in data analysis, there are convenience functions for generating random power-law matrices. The simplest is <code>powrand</code> which takes row,column dimension arguments and then a density argument which indicates the expected number of items per column:
+
+<pre>
+> val a = powrand(10000,1000,100)
+> mean(sum(a))
+99.5
+</pre>
+Which could represent a set of documents over a dictionary of 10000 terms, with 1000 documents of average length 100. 
+
+This function generates data by columns. For each column, it samples from a power-law distribution with exponent -1 to determine the number of elements in that column. Using this number, it repeatedly samples from a second power-law distribution with exponent -1 to obtain the final coefficient samples.
+
+<code>powrand</code> uses the general form of sprand, which is:
+<pre>
+sprand(nrows, ncols, rowGenFunction, colGenFunction)
+</pre> 
+This routine samples from the second function (colGenFunction) to get the number of elements in each column and uses this as a count to repeatedly sample from the row generator. For basic power-law data, both functions are specializations of 
+<pre> 
+simplePowerLaw(range:Int)
+</pre>
+which produces power-law distributed integers with exponent -1 in the range 0,...,range-1. 
+
+For more general power-law data, you can specialize the Pareto random generator whose interface is:
+<pre>
+paretoGen(low:Int, high:Int, alpha:Double)
+</pre>
+where <code>low,high</code> give the range of output values, and <code>alpha</code> is the shape parameter.
