@@ -274,5 +274,4 @@ Sparse matrix contents are deliberately aliased since the intention is to be abl
 (   0,   3)   1
 (   1,   3)   1
 </pre>
-
-The <code>contents</code> method is defined also for dense matrices, and in that case returns a vector with the same storage as the dense matrix, and whose length is the product of nrows and ncols for the matrix. 
+The contents of an SMat will be an FMat vector, for an SDMat it will be a DMat, and for GSMat it will be a GMat. The <code>contents</code> method is defined also for dense matrices so that fully generic programs can use <code>contents</code>. In that case returns a vector with the same storage as the dense matrix, and whose length is the product of nrows and ncols for the matrix. 
