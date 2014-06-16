@@ -103,3 +103,21 @@ alpha.set(1f/n)
 </pre>
 
 and then <code>alpha * A</code> and <code>(1-alpha)</code> will both use the same cached container from one iteration to the next. 
+
+==Missing Operators==
+Not every binary operator that works for CPU matrices is implemented for GPU matrices. We are working to add more. Sometimes they are missing by choice. The workhorse of many gradient algorithms is dense-sparse matrix multiply, and dense-sparse on a transposed data matrix. i.e.
+
+<pre> 
+> val a:GMat = grand(4096,4096)
+> val b:GSMat = GSMat(sprand(4096,4096,0.1))
+> val x = a * b
+> val y = a *^ b
+</pre>
+
+both these operators are defined and implemented very efficiently. But
+<pre>
+> val u = b * a
+> val v = b *^ a
+</pre>
+
+are not. Algebraically, they are equivalent modulo transpose since <code>u = (a.t * b.t).t = (a.t *^ b).t</code> and <code>v = (a * b.t).t = (a *^ b).t</code>
