@@ -130,3 +130,8 @@ and
 > val v = (a * b.t).t
 > val v = (a *^ b).t
 </pre>
+the problem is that we don't have a fast way to implement <code>b * a</code> directly, and because the dense-sparse form has much more coherent memory accesses, its always likely to be faster. Transpose is quite a fast operation, so the best way to implement these operations is by using explicit transposes as suggested above. 
+
+We could have implemented sparse-dense operators with explicit transposes, but that would require allocating temp variables somehow. That's a challenge with GPUs. The allocation itself can easily dominate the calculation. Relying on matrix caching is another option, but its not a good one in this case, because the intermediate results are hidden from the user. So a user that writes a series of apparently non-allocating operations (e.g. using the <code>~</code> operator) without caching would find that a significant amount of GPU memory was being allocated anyway. 
+
+For now these operators are not included. This may change in future if we can find a better way to implement them.
