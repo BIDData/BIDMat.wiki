@@ -120,4 +120,13 @@ both these operators are defined and implemented very efficiently. But
 > val v = b *^ a
 </pre>
 
-are not. Algebraically, they are equivalent modulo transpose since <code>u = (a.t * b.t).t = (a.t *^ b).t</code> and <code>v = (a * b.t).t = (a *^ b).t</code>
+are not. Algebraically, they are equivalent modulo transpose and we could do: 
+<pre>
+> val u = (a.t * b.t).t 
+> val u = (a.t *^ b).t
+</pre>
+and
+<pre>
+> val v = (a * b.t).t
+> val v = (a *^ b).t
+</pre>
