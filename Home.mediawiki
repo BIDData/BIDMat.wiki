@@ -1,7 +1,9 @@
 =BIDMat Matrix Library Documentation=
 ==Overview==
 BIDMat is a matrix library+interactive environment intended to support large-scale exploratory
-data analysis. Help topics are listed below. 
+data analysis. It includes GPU and cluster computing support and is a sibling of BIDMach, a machine learning Toolkit. Together BIDMat and BIDMach on single nodes hold the performance records (including vs. cluster systems) for a large and growing list of machine learning problems. Here are our <a href="https://github.com/BIDData/BIDMach/wiki/Benchmarks">current benchmarks</a>. Here is the <a href="http://bid2.berkeley.edu/bid-data-project/">project home page</a> which includes links to compiled code bundles for both toolkits.
+
+This is the main documentation page. Help topics are listed below. 
 
 [[Installation]]
 
