@@ -32,3 +32,13 @@
 |-
 | a(?) || 1<br>3<br>2<br>4<br> || linear access<br>column-major order || FMat
 |}
+
+===Ranges===
+{|
+|-
+! Expression !! returns !! Description !! Type
+|-
+| 0 to 2 || Range(0,1,2) || &nbsp; || immutable.Range.Inclusive
+|-
+| 0 until 2 || Range(0,1) || &nbsp; || immutable.Range
+|}
