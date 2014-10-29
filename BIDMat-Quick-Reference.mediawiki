@@ -94,23 +94,13 @@
 |-
 | sort[down](a) || sort columns ascending [descending] || sorted values
 |-
-| sortdown(a) || sort columns descending|| sorted values
+| sort[down](a,i) || sort ascending [descending]<br>i=1: columns, i=2: rows || sorted values
 |-
-| sort(a,i) || sort ascending<br>i=1: columns, i=2: rows || sorted values
+| sort[down]2(a) || sort columns ascending [descending] || (sortvals, sortinds)
 |-
-| sortdown(a,i) || sort descending<br>i=1: columns, i=2: rows|| sorted values
+| sort[down]2(a,i) || sort ascending [descending]<br>i=1: columns, i=2: rows || (sortvals, sortinds)
 |-
-| sort2(a) || sort columns ascending || (sortvals, sortinds)
-|-
-| sortdown2(a) || sort columns descending|| (sortvals, sortinds)
-|-
-| sort2(a,i) || sort ascending<br>i=1: columns, i=2: rows || (sortvals, sortinds)
-|-
-| sortdown2(a,i) || sort descending<br>i=1: columns, i=2: rows|| (sortvals, sortinds)
-|-
-| sortrows(a,i) || sort rows ascending<br>i=1: columns, i=2: rows || (sortvals, sortinds)
-|-
-| sortrowsdown(a,i) || sort rows descending<br>i=1: columns, i=2: rows || (sortvals, sortinds)
+| sortrows[down](a,i) || sort rows ascending [descending]<br>i=1: columns, i=2: rows || (sortvals, sortinds)
 |}
 
 
