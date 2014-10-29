@@ -8,7 +8,7 @@ Creating Matrices
 |-
 | 1\2\3 || 1,2,3 || horizontal concatenation || IMat
 |-
-| 1\2 on 3\4 || 1,2<br>3,4 || vertical concatenation || IMat
+| 1\2.5 on 3.5\4 || 1,2.5<br>3.5,4 || vertical concatenation || FMat
 |-
 | irow(2,2,4) || 2,2,4 || row constructor || IMat
 |-
@@ -16,5 +16,7 @@ Creating Matrices
 |-
 | row(2,2,4) || 2,2,4 || row constructor || FMat
 |-
-| col(2,4) || 2<br>4 || column constructor || FMat
+| drow(2,4) || 2,2,4 || row constructor || DMat
+|-
+| crow(2,4) || 2,2,4 || row constructor || CMat
 |}
