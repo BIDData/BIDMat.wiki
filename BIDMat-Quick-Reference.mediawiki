@@ -9,7 +9,11 @@ Creating Matrices
 | 1, 2, 3
 | horizontal concatenation
 |-
-| 1 on 2
+|rowspan="2"| 1 on 2
 | 1
 | vertical concatenation
+|-
+|
+| 2
+|
 |}
