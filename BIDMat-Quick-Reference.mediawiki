@@ -245,6 +245,12 @@ SBMat is a sparse matrix of bytes. The columns represent strings, so this format
 |-
 | d.count("A") || 1 || retrieve count of string
 |-
+| d.count(0) || 1 || retrieve count by index
+|-
+| d.cstr || CSMat || retrieve the string matrix
+|- 
+| d.counts || DMat || retrieve the counts matrix
+|-
 | union(d1,d2) || d3(Dict) || returns the union of two dictionaries
 |-
 | d1 --&gt; d2 || map(IMat) || mapping from indices in d1 to d2
