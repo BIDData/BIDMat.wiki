@@ -29,7 +29,7 @@
 ====Advanced Math Operators====
 {|
 |-
-! Expression !! alias !! Description 
+! Expression !! ASCII alias !! Description 
 |-
 | a ∙ b || dot || dot product along columns
 |-
