@@ -9,7 +9,7 @@
 |- 
 | a / b || element-wise division
 |-
-| a * b || matrix multiply
+| a &ast; b || matrix multiply
 |}
 
 ====Comparison Operators====
