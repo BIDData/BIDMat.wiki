@@ -123,4 +123,6 @@
 | sort2(a,i) || sort ascending<br>i=1: columns, i=2: rows || (sortvals, sortinds)
 |-
 | sortdown2(a,i) || sort descending<br>i=1: columns, i=2: rows|| (sortvals, sortinds)
+|-
+| sortrows(a,i) || sort rows ascending<br>i=1: columns, i=2: rows || (sortvals, sortinds)
 |}
