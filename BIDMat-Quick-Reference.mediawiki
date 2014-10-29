@@ -242,6 +242,10 @@ SBMat is a sparse matrix of bytes. The columns represent strings, so this format
 | d("A") || 0 || lookup index of string
 |-
 | d(1) || B || retrieve string by index
+|- 
+| d(c:CSMat) || IMat || bulk lookup of strings
+|-
+| d(c:IMat) || CSMat || bulk retrieval of strings
 |-
 | d.count("A") || 1 || retrieve count of string
 |-
