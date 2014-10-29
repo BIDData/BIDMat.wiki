@@ -188,13 +188,15 @@
 |-
 ! Expression !! Description !! Type
 |-
-| load[F,D,I,S,SD]Mat(fname) || loads a matrix from file fname.<br>".txt" suffix is interpreted as text<br>".gz" is interpreted as gzip<br>".lz4" is read as lz4 || [F,D,I,S,SD]Mat
+| load[F,D,I,S,SD]Mat(fname) || loads a matrix from file fname.<br>".txt" suffix is interpreted as text<br>".gz" is interpreted as gzip<br>".lz4" is read as lz4 || [F,D,I,S,SB,SD]Mat
 |-
-| save[F,D,I,S,SD]Mat(fname,a) || saves matrix "a" to file fname.<br>same suffix rules as above|| [F,D,I,S,SD]Mat
+| save[F,D,I,S,SD]Mat(fname,a) || saves matrix "a" to file fname.<br>same suffix rules as above|| [F,D,I,S,SB,SD]Mat
 |-
 | loadMat(fname) || loads a matrix from file fname.<br>reads matrix type from file<br>same suffix rules || 
-static type Mat<br>[F,D,I,S,SD]Mat
+static type Mat<br>[F,D,I,S,SB,SD]Mat
 |-
-| saveMat(fname,a) || saves matrix "a" to file fname.<br>same suffix rules as above|| [F,D,I,S,SD]Mat
+| saveMat(fname,a) || saves matrix "a" to file fname.<br>same suffix rules as above|| [F,D,I,S,SB,SD]Mat
+|-
+| load(fname,"vname") || loads variable named "vname"<br>from Matlab v7.3 file || [F,D,I,S,SD]Mat
 |}
 
