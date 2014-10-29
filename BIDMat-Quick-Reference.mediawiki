@@ -5,7 +5,7 @@
 |-
 | 1\2\3 || 1,2,3 || horizontal concatenation || IMat
 |-
-| 1\2 on 3\4 || 1  2<br>3  4 || vertical concatenation || IMat
+| 1\2 on 3\4 || 1 &nbsp; 2<br>3 &nbsp; 4 || vertical concatenation || IMat
 |-
 | irow(2,2,4) || 2,2,4 || row constructor || IMat
 |-
@@ -26,7 +26,7 @@
 |-
 | a(0,1) || 2 || array access || Float
 |-
-| a(0,0\1) || 1 2 || IMat column slice || FMat
+| a(0,0\1) || 1 &nbsp; 2 || IMat column slice || FMat
 |-
 | a(?,0) || 1<br>3 || wildcard row slice || FMat
 |-
