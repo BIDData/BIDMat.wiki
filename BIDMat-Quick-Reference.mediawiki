@@ -92,7 +92,7 @@
 |-
 ! Function  !! operation !! returns
 |-
-| sort(a) || sort columns ascending || sorted values
+| sort[down](a) || sort columns ascending [descending] || sorted values
 |-
 | sortdown(a) || sort columns descending|| sorted values
 |-
