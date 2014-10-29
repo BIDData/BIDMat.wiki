@@ -10,6 +10,7 @@
 | irow(2,2,4)<br>row(2,2,4)<br>drow(2,2,4) || 2,2,4 || row constructor || IMat<br>FMat<br>DMat
 |-
 | icol(2,3,4)<br>col(2,3,4)<br>dcol(2,3,4) || 2<br>3<br>4 || column constructor || IMat<br>FMat<br>DMat
+|-
 | izeros(2,2)<br>zeros(2,2)<br>dzeros(2,2)<br>gzeros(2,2) || 0 &nbsp; 0 <br> 0 &nbsp; 0 || Matrix of zeros ||IMat<br>FMat<br>DMat<br>GMat
 |-
 | iones(2,2)<br>ones(2,2)<br>dones(2,2)<br>gones(2,2) || 1 &nbsp; 1 <br> 1 &nbsp; 1 || Matrix of ones ||IMat<br>FMat<br>DMat<br>GMat
