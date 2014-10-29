@@ -215,6 +215,6 @@ static type Mat<br>[F,D,I,S,SB,SD]Mat
 |-
 | var a = b || variable assignment || type(b)
 |-
-| a <-- b || copy contents of b to b || type(b) or GPU/CPU counterpart
+| a &lt;-- b || copy contents of b to b || type(b) or GPU/CPU counterpart
 |}
 
