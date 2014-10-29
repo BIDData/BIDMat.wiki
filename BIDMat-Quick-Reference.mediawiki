@@ -173,4 +173,6 @@
 | v = unique(a) || unique values in a
 |- 
 | (v,i,j) = unique3(a) || returns unique values v, indices i,j<br>such that a(i) = v, v(j) = a
+|-
+| (v,i,j) = uniquerows(a) || returns unique rows v, indices i,j<br>such that a(i,?) = v, v(j,?) = a
 |}
