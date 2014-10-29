@@ -131,22 +131,6 @@
 |}
 
 
-====Creating Matrices====
-{|
-|-
-! Expression !! returns !! Description !! Type
-|-
-| [i,,d]row(2,2,4) || 2,2,4 || row constructor || [I,F,D]Mat
-|-
-| [i,,d]col(2,3,4) || 2<br>3<br>4 || column constructor || [I,F,D]Mat
-|-
-| [i,,d,g]zeros(2,4) || 0 &nbsp; 0 &nbsp; 0 &nbsp; 0<br> 0 &nbsp; 0 &nbsp; 0 &nbsp; 0|| Matrix of zeros || [I,F,D,G]Mat
-|-
-| [i,,d,g]ones(2,4) || 1 &nbsp; 1 &nbsp; 1 &nbsp; 1<br> 1 &nbsp; 1 &nbsp; 1 &nbsp; 1 || Matrix of ones || [I,F,D,G]Mat
-|-
-| [d,,g]rand(2,2) || 0.324325 &nbsp; 0.453237 <br> 0.135234 &nbsp; 0.348914 || Random matrix in [0,1] || [D,F,G]Mat
-|}
-
 ====Find Functions====
 {|
 |-
@@ -181,4 +165,21 @@
 | (v,i,j) = unique3(a) || returns unique values v, indices i,j<br>such that a(i) = v, v(j) = a
 |-
 | (v,i,j) = uniquerows(a) || returns unique rows v, indices i,j<br>such that a(i,?) = v, v(j,?) = a
+|}
+
+
+====Creating Matrices====
+{|
+|-
+! Expression !! returns !! Description !! Type
+|-
+| [i,,d]row(2,2,4) || 2,2,4 || row constructor || [I,F,D]Mat
+|-
+| [i,,d]col(2,3,4) || 2<br>3<br>4 || column constructor || [I,F,D]Mat
+|-
+| [i,,d,g]zeros(2,4) || 0 &nbsp; 0 &nbsp; 0 &nbsp; 0<br> 0 &nbsp; 0 &nbsp; 0 &nbsp; 0|| Matrix of zeros || [I,F,D,G]Mat
+|-
+| [i,,d,g]ones(2,4) || 1 &nbsp; 1 &nbsp; 1 &nbsp; 1<br> 1 &nbsp; 1 &nbsp; 1 &nbsp; 1 || Matrix of ones || [I,F,D,G]Mat
+|-
+| [d,,g]rand(2,2) || 0.324325 &nbsp; 0.453237 <br> 0.135234 &nbsp; 0.348914 || Random matrix in [0,1] || [D,F,G]Mat
 |}
