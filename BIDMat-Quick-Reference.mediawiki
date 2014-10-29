@@ -230,6 +230,14 @@ SBMat is a sparse matrix of bytes. The columns represent strings, so this format
 | val c=CSMat(sb) || convert SBMat sb to CSMat
 |}
 
+====Dictionaries====
+{|
+|-
+! Expression !! Description
+|-
+| val d=Dict(csrow("A","B")) || build a dictionary from a CSMat 
+|}
+
 ====Assignment====
 {|
 |-
