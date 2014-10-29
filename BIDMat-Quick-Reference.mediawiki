@@ -32,8 +32,7 @@
 | a ∘ b || &#42;@ || element-wise multiply
 |-
 | a ⊗ b || kron || kronecker product
-
-
+|}
 
 ====Creating Matrices====
 {|
