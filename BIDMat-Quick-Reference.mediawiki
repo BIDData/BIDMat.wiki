@@ -48,5 +48,5 @@
 |-
 | b(0 until 3) || 1<br>4<br>2 || linear access <br> (column-major) || FMat
 |-
-| irow(1->4) || 1,2,3 || casts to an open range || IMat
+| irow(1->4) || 1,2,3 || -> casts to an open range || IMat
 |}
