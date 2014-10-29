@@ -18,5 +18,5 @@ Creating Matrices
 |-
 | drow(2,4) || 2,2,4 || row constructor || DMat
 |-
-| icol(2,4)<br>col(2,4)<br>dcol(2,4) || 2<br>4 || column constructor || IMat<br>FMat<br>DMat
+| icol(2,3,4)<br>col(2,3,4)<br>dcol(2,3,4) || 2<br>3<br>4 || column constructor || IMat<br>FMat<br>DMat
 |}
