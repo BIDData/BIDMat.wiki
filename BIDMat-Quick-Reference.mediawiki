@@ -1,3 +1,25 @@
+===Basic Math Operators===
+{|
+|-
+! Operator !!  Description 
+|- 
+| a + b || element-wise addition 
+|-
+| a - b || element-wise subtraction
+|- 
+| a / b || element-wise division
+|-
+| a * b || matrix multiply
+|}
+
+===Comparison Operators===
+{|
+|-
+! Expression !!  Description !! Return type
+|- 
+| a >,<,>=,<=,==,!= || element-wise comparison || same as input
+|}
+
 ===Creating Matrices===
 {|
 |-
@@ -48,12 +70,3 @@
 |-
 | irow(1->4) || 1,2,3 || -> casts to an open range || IMat
 |}
-
-===Constructors===
-{|
-|-
-! Expression !! returns !! Description !! Type
-|-
-
-|}
-
