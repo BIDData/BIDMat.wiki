@@ -13,4 +13,8 @@ Creating Matrices
 | irow(2,2,4) || 2,2,4 || row constructor || IMat
 |-
 | icol(2,4) || 2<br>4 || column constructor || IMat
+|-
+| row(2,2,4) || 2,2,4 || row constructor || FMat
+|-
+| col(2,4) || 2<br>4 || column constructor || FMat
 |}
