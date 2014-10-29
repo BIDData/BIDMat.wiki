@@ -9,7 +9,7 @@
 |- 
 | a / b || element-wise division
 |-
-| a &ast; b || matrix multiply
+| a &#42; b || matrix multiply
 |}
 
 ====Comparison Operators====
@@ -29,7 +29,7 @@
 |-
 | a ∙→ b || dotr || dot product along rows
 |-
-| a ∘ b || *@ || element-wise multiply
+| a ∘ b || &#42;@ || element-wise multiply
 |-
 | a ⊗ b || kron || kronecker product
 
