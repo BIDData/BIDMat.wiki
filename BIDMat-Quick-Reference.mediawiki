@@ -22,7 +22,7 @@
 |-
 ! Expression !! returns !! Description !! Type
 |-
-| val a = 1.0\2 on 3\4 || 1 &nbsp; 2<br>3 &nbsp; 4 || &nbsp; || FMat
+| val a = 1.0\2 on 3\4 || 1 &nbsp; 2<br>3 &nbsp; 4 || Double and IMat,<br>cast to FMat || FMat
 |-
 | a(1,2) || 6 || array access || Float
 |-
