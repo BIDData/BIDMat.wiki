@@ -206,6 +206,14 @@ static type Mat<br>[F,D,I,S,SB,SD]Mat
 | loadLibSVM(fname) || loads file in LibSVM format || (SMat, IMat, FMat)<br>data,labels,weights
 |}
 
+====Sparse Matrices====
+
+====Complex Matrices====
+
+====ND arrays====
+
+====Images====
+
 ====String Matrices====
 {|
 |-
