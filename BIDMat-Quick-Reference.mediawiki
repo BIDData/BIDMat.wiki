@@ -215,6 +215,8 @@ static type Mat<br>[F,D,I,S,SB,SD]Mat
 |-
 | var a = b || variable assignment || type(b)
 |-
-| a &lt;-- b || copy contents of b to a || type(b) or GPU/CPU counterpart
+| a &lt;-- b || copy contents of b into a || type(b) or GPU/CPU counterpart
+|-
+| a ~ b op c || binary operator without copy<br>contents placed in a without copy<b>operator ~ actually has precedence<br>should only be used for binary operations || 
 |}
 
