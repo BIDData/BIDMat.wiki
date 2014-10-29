@@ -220,7 +220,7 @@ static type Mat<br>[F,D,I,S,SB,SD]Mat
 | a ~ b op c || contents placed in a without copy<br>operator ~ has precedence over op<br>only use for binary operations || type(a) = type(b op c)
 |}
 
-====Cachine====
+====Caching====
 {|
 |-
 ! Expression !! Caching behavior
