@@ -1,6 +1,11 @@
 Creating Matrices
 {|
 |-
+!Expression
+!returns
+!Description
+!Type
+|-
 | 1\2\3
 | (1, 2, 3)
 | horizontal concatenation
