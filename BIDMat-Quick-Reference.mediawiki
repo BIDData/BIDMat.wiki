@@ -300,3 +300,5 @@ SBMat is a sparse matrix of bytes. The columns represent strings, so this format
 | a ~ b op c || no interaction with cache
 |}
 
+====Function Reference====
+
