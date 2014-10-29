@@ -42,11 +42,11 @@
 |-
 | 0 until 2 || Range(0,1) || open range || Range
 |-
-| (0 to 3) on (4 until 8) || 0 &nbsp; 1 &nbsp; 2 &nbsp; 3<br> 4 &nbsp; 5 &nbsp; 6 &nbsp; 7 || Implicit cast to IMat || IMat
+| val b = (0 to 3) on (4 until 8) || 0 &nbsp; 1 &nbsp; 2 &nbsp; 3<br> 4 &nbsp; 5 &nbsp; 6 &nbsp; 7 || Implicit cast to IMat || IMat
 |-
-| a(0 until 2, 0) || 1<br>3 || range access || FMat
+| b(0 until 2, 0) || 1<br>4 || range access || FMat
 |-
-| a(0 until 3) || 1<br>3<br>2 || linear access <br> (column-major) || FMat
+| b(0 until 3) || 1<br>4<br>2 || linear access <br> (column-major) || FMat
 |-
 | irow(1->4) || 1,2,3 || casts to an open range || IMat
 |}
