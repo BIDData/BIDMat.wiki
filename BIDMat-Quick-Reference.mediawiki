@@ -209,7 +209,6 @@ static type Mat<br>[F,D,I,S,SB,SD]Mat
 ====String Matrices====
 {|
 |-
-|-
 ! Expression !! returns !! Description !! Type
 |-
 | csrow("you","and","me") || you,and,me || row of strings || CSMat
@@ -217,6 +216,16 @@ static type Mat<br>[F,D,I,S,SB,SD]Mat
 | val c = cscol("up","down") || up<br>down || column of strings || CSMat
 |- 
 | c(0,0) || up || array access || String
+|}
+
+====SBMat (sparse array of bytes)====
+{|
+|-
+! Expression !! Description
+|-
+| val sb=SBMat(c) || convert CSMat c to SBMat 
+|-
+| val c=CSMat(sb) || convert SBMat sb to CSMat 
 |}
 
 ====Assignment====
