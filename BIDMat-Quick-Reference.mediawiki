@@ -221,11 +221,11 @@ static type Mat<br>[F,D,I,S,SB,SD]Mat
 ====SBMat (sparse array of bytes)====
 {|
 |-
-! Expression !! Description
+! Expression !! Description !! Usage
 |-
-| val sb=SBMat(c) || convert CSMat c to SBMat 
+| val sb=SBMat(c) || convert CSMat c to SBMat || SBMats are used for efficient I/O
 |-
-| val c=CSMat(sb) || convert SBMat sb to CSMat 
+| val c=CSMat(sb) || convert SBMat sb to CSMat || CSMat are more convenient for interaction
 |}
 
 ====Assignment====
