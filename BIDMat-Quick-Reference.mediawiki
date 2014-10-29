@@ -188,13 +188,13 @@
 |-
 ! Expression !! Description !! Type
 |-
-| load[F,D,I,S,SD]Mat(filename) || loads a matrix from filename.<br>".txt" suffix is interpreted as text<br>".gz" is interpreted as gzip<br>".lz4" is read as lz4 || [F,D,I,S,SD]Mat
+| load[F,D,I,S,SD]Mat(fname) || loads a matrix from file fname.<br>".txt" suffix is interpreted as text<br>".gz" is interpreted as gzip<br>".lz4" is read as lz4 || [F,D,I,S,SD]Mat
 |-
-| save[F,D,I,S,SD]Mat(filename,a) || saves matrix "a" to filename.<br>same suffix rules as above|| [F,D,I,S,SD]Mat
+| save[F,D,I,S,SD]Mat(fname,a) || saves matrix "a" to file fname.<br>same suffix rules as above|| [F,D,I,S,SD]Mat
 |-
-| loadMat(filename) || loads a matrix from filename.<br>reads matrix type from file<br>same suffix rules || 
+| loadMat(fname) || loads a matrix from file fname.<br>reads matrix type from file<br>same suffix rules || 
 static type Mat<br> dynamic type is [F,D,I,S,SD]Mat
 |-
-| saveMat(filename,a) || saves matrix "a" to filename.<br>same suffix rules as above|| [F,D,I,S,SD]Mat
+| saveMat(fname,a) || saves matrix "a" to file fname.<br>same suffix rules as above|| [F,D,I,S,SD]Mat
 |}
 
