@@ -1,4 +1,4 @@
-===Basic Math Operators===
+====Basic Math Operators====
 {|
 |-
 ! Operator !!  Description 
@@ -12,7 +12,7 @@
 | a * b || matrix multiply
 |}
 
-===Comparison Operators===
+====Comparison Operators====
 {|
 |-
 ! Expression !!  Description !! Return type
@@ -20,7 +20,7 @@
 | a &gt;, &lt;, &gt;=, &lt;=, ==, != || element-wise comparison || same as input
 |}
 
-===Creating Matrices===
+====Creating Matrices====
 {|
 |-
 ! Expression !! returns !! Description !! Type
@@ -36,7 +36,7 @@
 | rand(2,2)<br>drand(2,2)<br>grand(2,2) || 0.324325 &nbsp; 0.453237 <br> 0.135234 &nbsp; 0.348914 || Random matrix in [0,1] || FMat<br>DMat<br>GMat
 |}
 
-===Slicing===
+====Slicing====
 
 {|
 |-
