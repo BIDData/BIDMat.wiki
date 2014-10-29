@@ -27,4 +27,6 @@
 | a(1,2) || 6 || array access || Float
 |-
 | a(0,0\2) || 1 3 || IMat column slice || FMat
+|-
+| a(?,0) || 1<br>4 || wildcard row slice || FMat
 |}
