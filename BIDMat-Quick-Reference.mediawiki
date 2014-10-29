@@ -1,10 +1,7 @@
 ===Creating Matrices===
 {|
 |-
-! Operator
-! returns
-! Description
-! Type
+! Operator !! returns !! Description !! Type
 |-
 | 1\2\3 || 1,2,3 || horizontal concatenation || IMat
 |-
