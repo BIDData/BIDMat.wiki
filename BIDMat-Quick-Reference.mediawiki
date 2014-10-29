@@ -1,7 +1,9 @@
-====Basic Math Operators====
+====Basic Operators====
 {|
 |-
-! Operator !!  Description 
+! Operator !!  Description
+|-
+| a.t || transpose 
 |- 
 | a + b || element-wise addition 
 |-
@@ -10,6 +12,10 @@
 | a / b || element-wise division
 |-
 | a &#42; b || matrix multiply
+|- 
+| a &#42;^ b || matrix multiply w/ transpose a &#42; b.t
+|-
+| a ^&#42; b || matrix multiply w/ transpose a.t &#42; b
 |}
 
 ====Comparison Operators====
