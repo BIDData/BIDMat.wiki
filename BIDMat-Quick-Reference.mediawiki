@@ -225,9 +225,9 @@ static type Mat<br>[F,D,I,S,SB,SD]Mat
 |-
 ! Expression !! Caching behavior
 |-
-| val a = expr || expr evaluated and cached, reference in a
+| val a = expr || expr evaluated and cached, reference placed in a
 |-
-| var a = expr || expr evaluated and cached, reference in a
+| var a = expr || expr evaluated and cached, reference placed in a
 |-
 | a &lt;-- expr || expr evaluated and cached, copied to a
 |-
