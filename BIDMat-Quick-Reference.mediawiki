@@ -197,9 +197,9 @@ static type Mat<br>[F,D,I,S,SB,SD]Mat
 |-
 | saveMat(fname,a) || saves matrix "a" to file fname.<br>same suffix rules as above|| [F,D,I,S,SB,SD]Mat
 |-
-| load(fname,"vname") || loads variable named "vname"<br>from Matlab v7.3 file || [F,D,I,S,SD]Mat
+| load(fname,"vname") || loads variable named "vname"<br>from Matlab v7.3 (HDF5) file || [F,D,I,S,SD]Mat
 |-
-| saveAs(fname,v,"vname") || saves variable v as "vname"<br>into Matlab v7.3 file || [F,D,I,S,SD]Mat
+| saveAs(fname,v,"vname") || saves variable v as "vname"<br>into Matlab v7.3 (HDF5) file || [F,D,I,S,SD]Mat
 |-
 | loadIDX(fname) || loads an IDX file from fname || FND
 |-
