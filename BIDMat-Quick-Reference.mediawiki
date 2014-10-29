@@ -6,6 +6,6 @@ Creating Matrices
 ! Description
 |-
 | 1\2\3
-| (1, 2, 3)
+| 1, 2, 3
 | horizontal concatenation
 |}
