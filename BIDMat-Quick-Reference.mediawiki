@@ -206,6 +206,19 @@ static type Mat<br>[F,D,I,S,SB,SD]Mat
 | loadLibSVM(fname) || loads file in LibSVM format || (SMat, IMat, FMat)<br>data,labels,weights
 |}
 
+====String Matrices====
+{|
+|-
+|-
+! Expression !! returns !! Description !! Type
+|-
+| csrow("you","and","me") || you,and,me || row of strings || CSMat
+|-
+| val c = cscol("up","down") || up<br>down || column of strings || CSMat
+|- 
+| c(0,0) || up || array access || String
+|}
+
 ====Assignment====
 {|
 |-
