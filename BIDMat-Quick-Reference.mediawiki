@@ -191,5 +191,10 @@
 | load[F,D,I,S,SD]Mat(filename) || loads a matrix from filename.<br>".txt" suffix is interpreted as text<br>".gz" is interpreted as gzip<br>".lz4" is read as lz4 || [F,D,I,S,SD]Mat
 |-
 | save[F,D,I,S,SD]Mat(filename,a) || saves matrix "a" to filename.<br>same suffix rules as above|| [F,D,I,S,SD]Mat
+|-
+| loadMat(filename) || loads a matrix from filename.<br>reads matrix type from file<br>same suffix rules || 
+returns static type Mat<br> dynamic type is [F,D,I,S,SD]Mat
+|-
+| saveMat(filename,a) || saves matrix "a" to filename.<br>same suffix rules as above|| [F,D,I,S,SD]Mat
 |}
 
