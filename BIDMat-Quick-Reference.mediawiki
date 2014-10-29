@@ -4,12 +4,9 @@ Creating Matrices
 ! Expression
 ! returns
 ! Description
+! Type
 |-
-| 1\2\3
-| 1, 2, 3
-| horizontal concatenation
+| 1\2\3 || 1, 2, 3 || horizontal concatenation
 |-
-| 1 on 2
-| 1<br>2
-| vertical concatenation
+| 1 on 2 || 1<br>2 || vertical concatenation
 |}
