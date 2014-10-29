@@ -17,7 +17,7 @@
 |-
 ! Expression !!  Description !! Return type
 |- 
-| a &gt;,&lt;,&gt;=,&lt;=,==,!= || element-wise comparison || same as input
+| a &gt;, &lt;, &gt;=, &lt;=, ==, != || element-wise comparison || same as input
 |}
 
 ===Creating Matrices===
