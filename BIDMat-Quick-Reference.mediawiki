@@ -20,6 +20,21 @@
 | a &gt;, &lt;, &gt;=, &lt;=, ==, != || element-wise comparison || same as input
 |}
 
+====Advanced Math Operators====
+{|
+|-
+! Expression !! alias !! Description 
+|-
+| a ∙ b || dot || dot product along columns
+|-
+| a ∙→ b || dotr || dot product along rows
+|-
+| a ∘ b || *@ || element-wise multiply
+|-
+| a ⊗ b || kron || kronecker product
+
+
+
 ====Creating Matrices====
 {|
 |-
