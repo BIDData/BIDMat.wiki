@@ -193,7 +193,7 @@
 | save[F,D,I,S,SD]Mat(fname,a) || saves matrix "a" to file fname.<br>same suffix rules as above|| [F,D,I,S,SD]Mat
 |-
 | loadMat(fname) || loads a matrix from file fname.<br>reads matrix type from file<br>same suffix rules || 
-static type Mat<br> dynamic type is [F,D,I,S,SD]Mat
+static type Mat<br> actual [F,D,I,S,SD]Mat
 |-
 | saveMat(fname,a) || saves matrix "a" to file fname.<br>same suffix rules as above|| [F,D,I,S,SD]Mat
 |}
