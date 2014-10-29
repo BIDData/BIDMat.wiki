@@ -82,6 +82,10 @@
 |-
 | prod(a,i) || product along index i<br> i=1: columns or i=2: rows || product values
 |- 
+| mean(a,i) || product along index i<br> i=1: columns or i=2: rows || product values
+|-
+| variance(a,i) || product along index i<br> i=1: columns or i=2: rows || product values
+|-
 | maxi(a,i) || max along index i<br> i=1: columns or i=2: rows || max values
 |- 
 | mini(a,i) || min along index i<br> i=1: columns or i=2: rows || max values
