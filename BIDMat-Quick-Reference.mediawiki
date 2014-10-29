@@ -57,5 +57,7 @@
 ! Expression !! returns !! Description !! Type
 |-
 | izeros(2,2)<br>zeros(2,2)<br>dzeros(2,2) || 0 &nbsp; 0 <br> 0 &nbsp; 0 || Matrix of zeros ||IMat<br>FMat<br>DMat
+|-
+| iones(2,2)<br>ones(2,2)<br>dones(2,2) || 1 &nbsp; 1 <br> 1 &nbsp; 1 || Matrix of ones ||IMat<br>FMat<br>DMat
 |}
 
