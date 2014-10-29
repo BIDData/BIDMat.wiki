@@ -1,4 +1,4 @@
-.h2 Creating Matrices
+===Creating Matrices===
 {|
 |-
 ! Operator
