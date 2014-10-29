@@ -206,7 +206,7 @@ static type Mat<br>[F,D,I,S,SB,SD]Mat
 | loadLibSVM(fname) || loads file in LibSVM format || (SMat, IMat, FMat)<br>data,labels,weights
 |}
 
-====Assignment and Caching====
+====Assignment====
 {|
 |-
 ! Expression !! Description !! Type
@@ -218,5 +218,19 @@ static type Mat<br>[F,D,I,S,SB,SD]Mat
 | a &lt;-- b || copy contents of b into a || type(b) or GPU/CPU counterpart
 |-
 | a ~ b op c || contents placed in a without copy<br>operator ~ has precedence over op<br>only use for binary operations || type(a) = type(b op c)
+|}
+
+====Cachine====
+{|
+|-
+! Expression !! Caching behavior
+|-
+| val a = expr || expr evaluated and cached, reference in a
+|-
+| var a = expr || expr evaluated and cached, reference in a
+|-
+| a &lt;-- expr || expr evaluated and cached, copied to a
+|-
+| a ~ b op c || no interaction with cache
 |}
 
