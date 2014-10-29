@@ -124,6 +124,7 @@
 | [d,,g]rand(2,2) || 0.324325 &nbsp; 0.453237 <br> 0.135234 &nbsp; 0.348914 || Random matrix in [0,1] || [D,F,G]Mat
 |}
 
+====Find Functions====
 {|
 |-
 ! Expression !! Description !! Returns
