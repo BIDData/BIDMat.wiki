@@ -102,3 +102,25 @@
 |- 
 | mini2(a,i) || min along index i<br> i=1: columns or i=2: rows || (minvals, mininds)
 |}
+
+====Sorts====
+{|
+|-
+! Function  !! operation !! returns
+|-
+| sort(a) || sort columns ascending || sorted values
+|-
+| sortdown(a) || sort columns descending|| sorted values
+|-
+| sort(a,i) || sort ascending<br>i=1: columns, i=2: rows || sorted values
+|-
+| sortdown(a,i) || sort descending<br>i=1: columns, i=2: rows|| sorted values
+|-
+| sort2(a) || sort columns ascending || (sortvals, sortinds)
+|-
+| sortdown2(a) || sort columns descending|| (sortvals, sortinds)
+|-
+| sort2(a,i) || sort ascending<br>i=1: columns, i=2: rows || (sortvals, sortinds)
+|-
+| sortdown2(a,i) || sort descending<br>i=1: columns, i=2: rows|| (sortvals, sortinds)
+|}
