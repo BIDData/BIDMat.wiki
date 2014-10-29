@@ -32,6 +32,10 @@
 | a ∘ b || &#42;@ || element-wise multiply
 |-
 | a ⊗ b || kron || kronecker product
+|-
+| a ▷ b || rsolve || inv(a) &#42; b
+|-
+| a ◁ b || lsolve || a &#42; inv(b)
 |}
 
 ====Slicing====
