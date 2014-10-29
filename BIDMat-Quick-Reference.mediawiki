@@ -38,7 +38,7 @@
 |-
 ! Expression !! returns !! Description !! Type
 |-
-| 0 to 2 || Range(0,1,2) || &nbsp; || immutable.Range.Inclusive
+| 0 to 2 || Range(0,1,2) || &nbsp; || Range.Inclusive
 |-
-| 0 until 2 || Range(0,1) || &nbsp; || immutable.Range
+| 0 until 2 || Range(0,1) || &nbsp; || Range
 |}
