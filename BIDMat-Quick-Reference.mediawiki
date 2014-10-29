@@ -56,5 +56,5 @@
 |-
 ! Expression !! returns !! Description !! Type
 |-
-| izeros(2,2)<br>zeros(2,2)<br>dzeros(2,2) || 0 &nbsp; 0 <br> 0 &nbsp; 0 || IMat<br>FMat<br>DMat
+| izeros(2,2)<br>zeros(2,2)<br>dzeros(2,2) || 0 &nbsp; 0 <br> 0 &nbsp; 0 || Matrix of zeros ||IMat<br>FMat<br>DMat
 
