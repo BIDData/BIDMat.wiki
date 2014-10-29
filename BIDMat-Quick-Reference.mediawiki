@@ -156,9 +156,21 @@
 ====Accumulating Functions====
 {|
 |-
+! Expression !! Description 
+|-
 | cumsum(a) || cumulative sum along columns 
 |-
 | cumsum(a,i) || cumulative sum along dimension i
 |-
 | accum(inds, vals, nrows, ncols) || accumulate vals at given indices
+|}
+
+====Set Functions====
+{|
+|-
+! Expression !! Description
+|-
+| v = unique(a) || unique values in a
+|- 
+| (v,i,j) = unique3(a) || returns unique values v, indices i,j<br>such that a(i) = v, v(j) = a
 |}
