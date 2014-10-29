@@ -239,7 +239,7 @@ SBMat is a sparse matrix of bytes. The columns represent strings, so this format
 |-
 | d("A") || 0 || lookup index of string
 |-
-| d(2) || B || retrieve string by index
+| d(1) || B || retrieve string by index
 |-
 | union(d1,d2) || d3(Dict) || returns the union of two dictionaries
 |-
