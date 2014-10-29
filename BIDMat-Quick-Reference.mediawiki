@@ -167,7 +167,6 @@
 | (v,i,j) = uniquerows(a) || returns unique rows v, indices i,j<br>such that a(i,?) = v, v(j,?) = a
 |}
 
-
 ====Creating Matrices====
 {|
 |-
@@ -183,3 +182,12 @@
 |-
 | [d,,g]rand(2,2) || 0.324325 &nbsp; 0.453237 <br> 0.135234 &nbsp; 0.348914 || Random matrix in [0,1] || [D,F,G]Mat
 |}
+
+====Loading and Saving====
+{|
+|-
+! Expression !! Description !! Type
+|-
+| load[F,D,I,S,SD]Mat(filename) || loads a matrix of the specified type from filename.<br>".txt" suffix is interpreted as text<br>".gz" is interpreted as gzip<br>".lz4" is read as lz4 || [F,D,I,S,SD]Mat
+|}
+
