@@ -1,4 +1,4 @@
-h2 { font-size: 50%; }
+style = "h2 { font-size: 50%; }"
 
 ==Basic Math Operators==
 {|
