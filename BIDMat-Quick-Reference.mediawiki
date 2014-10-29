@@ -38,8 +38,21 @@
 | a ◁ b || lsolve || a &#42; inv(b)
 |}
 
-====Slicing====
+====Matrix Size====
+{|
+|-
+! Expression !! Description !! Returns
+|-
+| size(a) || size of the matrix || (nrows, ncols)
+|-
+| a.length || number of elements || nrows &#42; ncols
+|-
+| a.nrows || number of rows || nrows
+|- 
+| a.ncols || number of cols || ncols
+|}
 
+====Slicing====
 {|
 |-
 ! Expression !! returns !! Description !! Type
