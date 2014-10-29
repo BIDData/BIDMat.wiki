@@ -133,3 +133,4 @@
 | find2(a) || find (row,col) indices of non-zeros of a || (rowinds, colinds)
 |-
 | find3(a) || find (row,col) indices and values of non-zeros of a || (rowinds, colinds, values)
+|}
