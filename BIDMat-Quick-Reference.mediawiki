@@ -13,7 +13,6 @@ Creating Matrices
 | 1
 | vertical concatenation
 |-
-|
 | 2
 |
 |}
