@@ -84,3 +84,21 @@
 |-
 | irow(1->4) || 1,2,3 || -> casts to an open range || IMat
 |}
+
+====Reductions====
+{|
+|-
+! Function  !! operation !! returns
+|-
+| sum(a,i) || sum along index i<br> i=1: columns or i=2: rows || summed values
+|-
+| prod(a,i) || product along index i<br> i=1: columns or i=2: rows || product values
+|- 
+| maxi(a,i) || max along index i<br> i=1: columns or i=2: rows || max values
+|- 
+| mini(a,i) || min along index i<br> i=1: columns or i=2: rows || max values
+|- 
+| maxi2(a,i) || max along index i<br> i=1: columns or i=2: rows || (maxvals, maxinds)
+|- 
+| mini2(a,i) || min along index i<br> i=1: columns or i=2: rows || (minvals, mininds)
+|}
