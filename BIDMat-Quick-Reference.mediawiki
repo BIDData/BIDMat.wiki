@@ -188,7 +188,7 @@
 |-
 ! Expression !! Description !! Type
 |-
-| load[F,D,I,S,SD]Mat(fname) || loads a matrix from file fname.<br>".txt" suffix is interpreted as text<br>".gz" is interpreted as gzip<br>".lz4" is read as lz4 || [F,D,I,S,SB,SD]Mat
+| load[F,D,I,S,SD]Mat(fname) || loads a matrix from file fname.<br>".txt" suffix is interpreted as text<br>".gz" is interpreted as gzip<br>".lz4" is interpreted as lz4 || [F,D,I,S,SB,SD]Mat
 |-
 | save[F,D,I,S,SD]Mat(fname,a) || saves matrix "a" to file fname.<br>same suffix rules as above|| [F,D,I,S,SB,SD]Mat
 |-
