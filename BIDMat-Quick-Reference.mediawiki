@@ -11,8 +11,7 @@ Creating Matrices
 |-
 |rowspan="2"| 1 on 2
 | 1
-| vertical concatenation
+|rowspan="2"| vertical concatenation
 |-
 | 2
-|
 |}
