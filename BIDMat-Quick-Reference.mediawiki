@@ -139,3 +139,13 @@
 |-
 | find3(a) || find (row,col) indices and values of non-zeros of a || (rowinds, colinds, values)
 |}
+
+====Accumulating Functions====
+{|
+|-
+| cumsum(a) || cumulative sum along columns 
+|-
+| cumsum(a,i) || cumulative sum along dimension i
+|-
+| accum(inds, vals, nrows, ncols) || accumulate vals at given indices
+|}
