@@ -217,6 +217,6 @@ static type Mat<br>[F,D,I,S,SB,SD]Mat
 |-
 | a &lt;-- b || copy contents of b into a || type(b) or GPU/CPU counterpart
 |-
-| a ~ b op c || binary operator without copy<br>contents placed in a without copy<br>operator ~ actually has precedence<br>should only be used for binary operations || 
+| a ~ b op c || binary operator without copy<br>contents placed in a without copy<br>operator ~ has precedence over op<br>only use for binary operations || 
 |}
 
