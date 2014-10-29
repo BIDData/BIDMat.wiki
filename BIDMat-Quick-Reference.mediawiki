@@ -219,13 +219,15 @@ static type Mat<br>[F,D,I,S,SB,SD]Mat
 |}
 
 ====SBMat (sparse array of bytes)====
+SBMat is a sparse matrix of bytes. The columns represent strings, so this format can only support
+1D arrays of string. SBMat is much more efficient for I/O than CSMat, but is typically converted to/from CSMat before and after I/O.
 {|
 |-
-! Expression !! Description !! Usage
+! Expression !! Description 
 |-
-| val sb=SBMat(c) || convert CSMat c to SBMat || SBMats are used for efficient I/O
+| val sb=SBMat(c) || convert CSMat c to SBMat 
 |-
-| val c=CSMat(sb) || convert SBMat sb to CSMat || CSMat are more convenient for interaction
+| val c=CSMat(sb) || convert SBMat sb to CSMat
 |}
 
 ====Assignment====
