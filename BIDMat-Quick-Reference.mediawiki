@@ -233,9 +233,17 @@ SBMat is a sparse matrix of bytes. The columns represent strings, so this format
 ====Dictionaries====
 {|
 |-
-! Expression !! Description
+! Expression !! Value !! Description
 |-
-| val d=Dict(csrow("A","B")) || build a dictionary from a CSMat 
+| val d=Dict(csrow("A","B")) || Dict || build a dictionary from a CSMat 
+|-
+| d("A") || 0 || lookup index of string
+|-
+| d(2) || B || retrieve string by index
+|-
+| union(d1,d2) || d3(Dict) || returns the union of two dictionaries
+|-
+| d1 --&gt; d2 || map(IMat) || mapping from indices in d1 to d2
 |}
 
 ====Assignment====
