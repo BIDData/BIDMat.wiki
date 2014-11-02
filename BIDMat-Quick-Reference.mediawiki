@@ -266,6 +266,13 @@ static type Mat<br>[F,D,I,S,SB,SD]Mat
 |}
 
 ====ND arrays====
+{|
+|-
+! Expression !! Description !! Returns
+|-
+| FND(a) || construct FND<br>from FMat a || FND
+| f.reshape(i1,i2,...) || reshape an FND || FND with dims (i1,i2,...)
+|}
 
 ====Images====
 
