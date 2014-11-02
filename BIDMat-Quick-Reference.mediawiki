@@ -209,7 +209,7 @@ static type Mat<br>[F,D,I,S,SB,SD]Mat
 ====Dense Matrices====
 {|
 |-
-! Matrix Type !! Coefficient Type
+! Matrix Type !! Element Type
 |-
 | FMat || Float
 |-
@@ -227,7 +227,24 @@ static type Mat<br>[F,D,I,S,SB,SD]Mat
 |}
 
 ====Sparse Matrices====
+{|
+|-
+! Matrix Type !! Index Type !! Element Type
+|-
+| SMat || Int || Float
+|-
+| SDMat || Int || Double
+|-
+| GSMat || Int || Float (GPU mem)
+|}
 
+Conversions
+{|
+|-
+! Function !! Arguments !! Return Values
+|-
+| sparse(ii, jj, vv, nrows, ncols) || ii vector of row indices<br>jj vectors of col indices<br>vv vector of values<br> (nrows, ncols) matrix dims || SMat
+|}
 ====Complex Matrices====
 
 ====ND arrays====
