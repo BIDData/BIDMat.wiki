@@ -243,11 +243,11 @@ Conversions
 |-
 ! Function !! Arguments !! Return Values
 |-
-| sparse(ii, jj, vv, nrows, ncols) || ii IMat of row indices<br>jj IMat of col indices<br>vv FMat of values<br> (nrows, ncols) matrix dims || SMat
+| sparse(ii, jj, vv, nrows, ncols) || ii IMat of row indices<br>jj IMat of col indices<br>vv [F,D]Mat of values<br> (nrows, ncols) matrix dims || [S,SD]Mat
 |-
-| sparse(a) || a FMat (nr,nc) || SMat (nr,nc)
+| sparse(a) || a [F,D]Mat (nr,nc) || [S,SD]Mat (nr,nc)
 |-
-| full(a) || a SMat (nr,nc) || FMat (nr,nc) 
+| full(a) || a [S,SD]Mat (nr,nc) || [F,D]Mat (nr,nc) 
 |}
 ====Complex Matrices====
 
