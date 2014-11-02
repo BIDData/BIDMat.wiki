@@ -284,7 +284,7 @@ static type Mat<br>[F,D,I,S,SB,SD]Mat
 |-
 ! Expression !! Description !! Return Type
 |-
-| loadImage(fname) !! load image from file || Image
+| loadImage(fname) || load image from file || Image
 |-
 | im.toFND || convert to ND array<br>depth,x,y || FND
 |-
