@@ -130,7 +130,6 @@
 | sortrows[down](a,i) || sort rows ascending [descending]<br>i=1: columns, i=2: rows || (sortvals, sortinds)
 |}
 
-
 ====Find Functions====
 {|
 |-
@@ -251,7 +250,18 @@ static type Mat<br>[F,D,I,S,SB,SD]Mat
 |-
 | contents(a) || a [S,SD,GS]Mat || [F,D,G]Mat<br>view of values
 |}
+
 ====Complex Matrices====
+{|
+|-
+! Expression !! Description !! Returns
+|-
+| a + b.i || build complex matrix<br>from FMat a and FMat b || CMat
+|-
+| c.re || real part of CMat c || FMat
+|-
+| c.im || imaginary part of CMat c || FMat
+|}
 
 ====ND arrays====
 
