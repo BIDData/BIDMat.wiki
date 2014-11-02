@@ -393,6 +393,8 @@ SBMat is a sparse matrix of bytes. The columns represent strings, so this format
 |-
 | invperm(p) || inverse of a permutation || IMat || IMat
 |-
+| norm(m) || matrix (Frobenius) norm || [D,F]Mat || Double
+|-
 | getdiag(m) || get the leading diagonal<br>of m as a vector || [D,I,F,G]Mat || [D,I,F,G]Mat
 |-
 | mkdiag(v) || return square matrix with<br>vector v on leading diagonal || [D,I,F,G]Mat || [D,I,F,G]Mat
