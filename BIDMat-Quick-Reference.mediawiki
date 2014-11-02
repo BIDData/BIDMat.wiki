@@ -249,7 +249,7 @@ Conversions
 |-
 | full(a) || a [S,SD,GS]Mat (nr,nc) || [F,D,G]Mat (nr,nc) 
 |-
-| contents(a) || a [S,SD,GS]Mat || [F,D,G]Mat view of values
+| contents(a) || a [S,SD,GS]Mat || [F,D,G]Mat<br>view of values
 |}
 ====Complex Matrices====
 
