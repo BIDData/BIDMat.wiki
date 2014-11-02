@@ -261,6 +261,8 @@ static type Mat<br>[F,D,I,S,SB,SD]Mat
 | c.re || real part of CMat c || FMat
 |-
 | c.im || imaginary part of CMat c || FMat
+|-
+| 3 + 4.i || implicit cast to 1x1 CMat || CMat
 |}
 
 ====ND arrays====
