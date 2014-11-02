@@ -207,6 +207,24 @@ static type Mat<br>[F,D,I,S,SB,SD]Mat
 |}
 
 ====Dense Matrices====
+{|
+|-
+! Matrix Type !! Coefficient Type
+|-
+| FMat || Float
+|-
+| DMat || Double
+|-
+| IMat || Int
+|-
+| LMat || Long
+|-
+| CMat || Float (representing complex)
+|-
+| GMat || Float in GPU mem
+|-
+| GIMat || Int in GPU mem
+|}
 
 ====Sparse Matrices====
 
