@@ -243,7 +243,11 @@ Conversions
 |-
 ! Function !! Arguments !! Return Values
 |-
-| sparse(ii, jj, vv, nrows, ncols) || ii vector of row indices<br>jj vectors of col indices<br>vv vector of values<br> (nrows, ncols) matrix dims || SMat
+| sparse(ii, jj, vv, nrows, ncols) || ii IMat of row indices<br>jj IMat of col indices<br>vv FMat of values<br> (nrows, ncols) matrix dims || SMat
+|-
+| sparse(a) || a FMat (nr,nc) || SMat (nr,nc) only non-zeros of a
+|-
+| full(a) || a SMat (nr,nc) || FMat (nr,nc) zero-filled dense version of a
 |}
 ====Complex Matrices====
 
