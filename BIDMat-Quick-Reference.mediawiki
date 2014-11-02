@@ -247,7 +247,9 @@ Conversions
 |-
 | sparse(a) || a [F,D]Mat (nr,nc) || [S,SD]Mat (nr,nc)
 |-
-| full(a) || a [S,SD]Mat (nr,nc) || [F,D]Mat (nr,nc) 
+| full(a) || a [S,SD,GS]Mat (nr,nc) || [F,D,G]Mat (nr,nc) 
+|-
+| contents(a) || a [S,SD,GS]Mat || [F,D,G]Mat view of values
 |}
 ====Complex Matrices====
 
