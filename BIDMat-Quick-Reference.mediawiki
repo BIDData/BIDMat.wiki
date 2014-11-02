@@ -280,11 +280,29 @@ static type Mat<br>[F,D,I,S,SB,SD]Mat
 |}
 
 ====Images====
+{|
+|-
+! Expression !! Description !! Return Type
+|-
+| loadImage(fname) !! load image from file || Image
+|-
+| im.toFND || convert to ND array<br>depth,x,y || FND
+|-
+| im.toFMat || convert grayscale to FMat<br>x,y || FND
+|-
+| im.toIMat || convert to ARGB IMat<br>x,y || FND
+|-
+| Image(a) || Construct an image from<br>IMat,FMat,FND || Image
+|- 
+| show(a) || display an image from<br>Image,IMat,FMat,FND || Image
+|-
+|
+| }
 
 ====String Matrices====
 {|
 |-
-! Expression !! returns !! Description !! Type
+! Expression !! returns !! Description !! Return Type
 |-
 | csrow("you","and","me") || you,and,me || row of strings || CSMat
 |-
