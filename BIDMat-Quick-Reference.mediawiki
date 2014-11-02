@@ -272,11 +272,9 @@ static type Mat<br>[F,D,I,S,SB,SD]Mat
 |-
 | FND(a) || construct FND<br>from FMat a || FND
 |-
-| a.toFMat(nr,nc) || convert to FMat<br>with dims (nr,nc) || FMat
+| a.toFMat[View](nr,nc) || convert to FMat [View]<br>with dims (nr,nc) || FMat
 |-
-| f.reshape(d1,d2,...) || reshape an FND || FND with dims (d1,d2,...)
-|-
-| f.reshapeView(d1,d2,...) || reshaped View of FND || FND with dims (d1,d2,...)
+| f.reshape[View](d1,d2,...) || reshaped FND [View] || FND with dims (d1,d2,...)
 |-
 | f.transpose(i1,i2,...) || generalized transpose || FND
 |}
