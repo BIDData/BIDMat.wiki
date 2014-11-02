@@ -276,6 +276,8 @@ static type Mat<br>[F,D,I,S,SB,SD]Mat
 |-
 | f.reshape(d1,d2,...) || reshape an FND || FND with dims (d1,d2,...)
 |-
+| f.reshapeView(d1,d2,...) || reshaped View of FND || FND with dims (d1,d2,...)
+|-
 | f.transpose(i1,i2,...) || generalized transpose || FND
 |}
 
