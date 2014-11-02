@@ -238,7 +238,7 @@ static type Mat<br>[F,D,I,S,SB,SD]Mat
 | GSMat || Int || Float (GPU mem)
 |}
 
-Conversions
+<b>Conversions</b>
 {|
 |-
 ! Function !! Arguments !! Return Values
