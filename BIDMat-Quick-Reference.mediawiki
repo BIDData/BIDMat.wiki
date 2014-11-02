@@ -292,12 +292,14 @@ static type Mat<br>[F,D,I,S,SB,SD]Mat
 |-
 | im.toIMat || convert to ARGB IMat<br>x,y || FND
 |-
+| im.resize(x,y) || scale image to given dims || Image
+|-
+| im.scale(f) || scale image using factor f || Image
+|-
 | Image(a) || Construct an image from<br>IMat,FMat,FND || Image
 |- 
-| show(a) || display an image from<br>Image,IMat,FMat,FND || Image
-|-
-|
-| }
+| show(a) || display from<br>Image,IMat,FMat,FND || Image
+|}
 
 ====String Matrices====
 {|
