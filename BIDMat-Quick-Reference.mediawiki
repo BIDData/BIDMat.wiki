@@ -388,6 +388,7 @@ SBMat is a sparse matrix of bytes. The columns represent strings, so this format
 ====Function Reference====
 =====Matrix Functions=====
 {|
+|-
 ! Expression !! Description !! Inputs !! Outputs
 |-
 | invperm(p) || inverse of a permutation || IMat || IMat
@@ -395,4 +396,24 @@ SBMat is a sparse matrix of bytes. The columns represent strings, so this format
 | getdiag(m) || get the leading diagonal<br>of m as a vector || [D,I,F,G]Mat || [D,I,F,G]Mat
 |-
 | mkdiag(v) || return square matrix with<br>vector v on leading diagonal || [D,I,F,G]Mat || [D,I,F,G]Mat
+|}
+
+=====Scientific Functions=====
+
+=====Random Functions=====
+
+=====GPU Functions=====
+{|
+|-
+! Expression !! Description
+|-
+| resetGPU[s] || Reset current[all] GPU[s] 
+|-
+| GPUmem || return GPU memory amounts
+|-
+| connect(n) || connect current GPU to GPU n 
+|-
+| disconnect(n) || disconnect from GPU n
+|-
+| canconnect(n) || check whether connection<br>is possible to GPU n
 |}
