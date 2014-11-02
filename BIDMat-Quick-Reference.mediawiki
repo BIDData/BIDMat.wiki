@@ -410,6 +410,9 @@ SBMat is a sparse matrix of bytes. The columns represent strings, so this format
 | [d]rand(m,n) || mxn matrix of uniform<br>in [0,1] random values || m,n Int || [D,F]Mat
 |- 
 | [d]rand(m,n,minv,maxv) || mxn matrix of uniform<br>in [minv,maxv] random values || m,n Int<br>minv, maxv Float || [D,F]Mat
+|-
+| [c,,d,g]normrnd(mu,sig,m,n) || mxn matrix of normal<br>values, mean mu, sdev sig || mu,sig Float<br>m,n Int || [C,F,D,G]Mat
+|-
 |}
 
 =====GPU Functions=====
