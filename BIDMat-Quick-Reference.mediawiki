@@ -409,6 +409,8 @@ SBMat is a sparse matrix of bytes. The columns represent strings, so this format
 |-
 | setseed(m) || set the random seed || m:Int || Unit
 |-
+| randperm(n) || random permutation<br>of 0,...,n-1 || n:Int || IMat
+|-
 | [d,,g]rand(m,n) || mxn matrix of uniform<br>in [0,1] random values || m,n Int || [D,F,G]Mat
 |- 
 | [d,,g]rand(m,n,minv,maxv) || mxn matrix of uniform<br>in [minv,maxv] random values || m,n Int<br>minv, maxv Float || [D,F,G]Mat
