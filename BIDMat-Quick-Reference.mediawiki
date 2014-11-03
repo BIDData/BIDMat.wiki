@@ -393,6 +393,8 @@ SBMat is a sparse matrix of bytes. The columns represent strings, so this format
 |-
 | max(a,b[,c]) || element-wise max || [D,I,F,G]Mat<br>or constant || [D,I,F,G]Mat<br>save into c
 |-
+| min(a,b[,c]) || element-wise min || [D,I,F,G]Mat<br>or constant || [D,I,F,G]Mat<br>save into c
+|-
 | invperm(p) || inverse of a permutation || IMat || IMat
 |-
 | norm(m) || matrix (Frobenius) norm || [D,F]Mat || Double
