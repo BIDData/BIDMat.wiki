@@ -413,7 +413,17 @@ SBMat is a sparse matrix of bytes. The columns represent strings, so this format
 |-
 | [c,,d,g]normrnd(mu,sig,m,n) || mxn matrix of normal<br>values, mean mu, sdev sig || mu,sig Float<br>m,n Int || [C,F,D,G]Mat
 |-
-| [,d]gamrnd(sh,sc,m,n) || mxn matrix of gamma random<br>values, shape sh, scale sc || sh,sc Float<br>m,n Int || [F,D]Mat
+| [,d]gamrnd(sh,sc,m,n) || mxn gamma random<br>values, shape sh, scale sc || sh,sc Float<br>m,n Int || [F,D]Mat
+|-
+| [,d]laprnd(a,b,m,n) || mxn laplace random<br>values, params a, b || a,b Float<br>m,n Int || [F,D]Mat
+|-
+| [,d]cauchyrnd(a,b,m,n) || mxn cauchy random<br>values, params a,b || a,b Float<br>m,n Int || [F,D]Mat
+|-
+| [,d]exprnd(a,b,m,n) || mxn exponential random<br>values, params a,b || a,b Float<br>m,n Int || [F,D]Mat
+|-
+| [,d]betarnd(p,q,m,n) || mxn beta random<br>values, params p,q || p,q Float<br>m,n Int || [F,D]Mat
+|-
+| [,d]poissrnd(lambda,m,n) || mxn poisson random<br>values, lambda || lambda FMat<br>m,n Int || IMat
 |}
 
 =====GPU Functions=====
