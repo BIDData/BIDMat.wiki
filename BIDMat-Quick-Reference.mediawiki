@@ -423,7 +423,7 @@ SBMat is a sparse matrix of bytes. The columns represent strings, so this format
 |-
 | [,d]betarnd(p,q,m,n) || mxn beta random<br>values, params p,q || p,q Float<br>m,n Int || [F,D]Mat
 |-
-| [,d]poissrnd(lambda,m,n) || mxn poisson random<br>values, lambda || lambda FMat<br>m,n Int || IMat
+| [,d]poissrnd(lambda,m,n) || mxn poisson random<br>values, rate lambda || lambda FMat<br>m,n Int || IMat
 |}
 
 =====GPU Functions=====
