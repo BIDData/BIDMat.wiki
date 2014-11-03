@@ -391,6 +391,14 @@ SBMat is a sparse matrix of bytes. The columns represent strings, so this format
 |-
 ! Expression !! Description !! Inputs !! Outputs
 |-
+| tic || start a seconds timer || none || none
+|-
+| toc || number of seconds since tic || none || Float
+|-
+| flip || reset seconds and<br>flops counters || none || none
+|-
+| [g]flop || return [g]flops<br>and time since flip|| none || (Float, Float)
+|-
 | max(a,b[,c]) || element-wise max || [D,I,F,G]Mat<br>or constant || [D,I,F,G]Mat<br>save into c
 |-
 | min(a,b[,c]) || element-wise min || [D,I,F,G]Mat<br>or constant || [D,I,F,G]Mat<br>save into c
