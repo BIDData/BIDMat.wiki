@@ -110,12 +110,18 @@ res26: BIDMat.DMat =
 Finally, for descending sorts there are functions '''sortlexdown''' and '''sortrowsdown'''.
 
 ==Set Functions==
-'''unique''' and '''uniquerows'''. The <code>unique</code> takes a single argument matrix (which should be a vector) <code>a</code> and returns:
-
+'''unique''', '''unique3''' and '''uniquerows'''. The <code>unique</code> takes a single argument matrix (which should be a vector) <code>a</code> and returns the unique values:
 <pre>
 > val a = round(4*rand(1,28))
 3,1,0,3,1,3,4,3,2,4,2,0,0,3,4,0,2,1,2,3,0,3,2,1,3,1,0,4
-> val (b, ii, jj) = unique(a)
+> val b = unique(a)
+> 0,1,2,3,4
+</pre>
+<code>unique3</code> takes a single argument matrix <code>a</code> and returns 3 matrices values:
+<pre>
+> val a = round(4*rand(1,28))
+3,1,0,3,1,3,4,3,2,4,2,0,0,3,4,0,2,1,2,3,0,3,2,1,3,1,0,4
+> val (b, ii, jj) = unique3(a)
 > b.t
 0,1,2,3,4
 > ii.t
@@ -127,7 +133,7 @@ Finally, for descending sorts there are functions '''sortlexdown''' and '''sortr
 From the three returned values, the value <code>b</code> is the set of distinct values in <code>a</code>, in sorted order. <code>ii(i)</code> holds the position of the first occurrence of <code>b(i)</code> in <code>a</code>. That is <code>a(ii) = b</code>, and each element of <code>ii</code> is the smallest value for which this holds. <code>jj</code> gives the index in <code>B</code> for each element of <code>a</code>, so that <code>b(jj) = a</code>. In summary:
 
 <pre>
-if (b, ii, jj) = unique(a), then
+if (b, ii, jj) = unique3(a), then
 a(ii) = b   where each ii(i) is the smallest such value
 b(jj) = a
 </pre>
