@@ -115,6 +115,7 @@ Finally, for descending sorts there are functions '''sortlexdown''' and '''sortr
 > val a = round(4*rand(1,28))
 3,1,0,3,1,3,4,3,2,4,2,0,0,3,4,0,2,1,2,3,0,3,2,1,3,1,0,4
 > val b = unique(a)
+> b.t
 > 0,1,2,3,4
 </pre>
 <code>unique3</code> takes a single argument matrix <code>a</code> and returns 3 matrices values:
