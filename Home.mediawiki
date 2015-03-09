@@ -1,5 +1,5 @@
 =BIDMat Matrix Library Documentation=
-==New: [http://biddata.github.io/docs/BIDMat/0.9.7/api/ API Docs]==
+==New: [http://biddata.github.io/docs/BIDMat/1.0.0/api/ API Docs]==
 ==New: [[BIDMat Quick Reference]]==
 ==Overview==
 BIDMat is a matrix library+interactive environment intended to support large-scale exploratory
