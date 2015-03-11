@@ -8,7 +8,7 @@ Dictionaries manage mappings between sets of strings (usually words or n-grams) 
 me
 > d("them")
 2
-> d(irow(0,3))
+> d(irow(0,2))
 you,them
 </pre>
 
@@ -39,10 +39,10 @@ now we can use the maps to update the indices. Suppose:
 > val d1 = Dict(csrow("it","was","the","best","of","times"))
 > val i1 = irow(0,1,2,3,4,5)
 > val d2 = Dict(csrow("it","was","the","worst","of","times"))
-> val i1 = irow(0,1,2,3,4,5)
+> val i2 = irow(0,1,2,3,4,5)
 > d1(i1)
 it,was,the,best,of,times
-> d22(i2)
+> d2(i2)
 it,was,the,worst,of,times
 > val d = Dict.union(d1,d2)
 > d.cstr.t
@@ -55,13 +55,13 @@ it,was,the,best,of,times,worst
 0,1,2,3,4,5
 > val i2x = dm2(i2)
 0,1,2,6,4,5
-> d(i1x \ ix2)
+> d(i1x \ i2x)
 it,was,the,best,of,times,it,was,the,worst,of,times
 </pre>
 
 Since its common to need the maps when merging dictionaries, a single function is provided to do this:
 <pre>
-> val (d, dm1, dm2) = Dict.union2(d1,d2)
+> val (d, dm1, dm2) = Dict.union3(d1,d2)
 </pre> 
 
 ===Flatten Command===
