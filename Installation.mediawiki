@@ -40,7 +40,7 @@ BIDMat has several components with their own very different prerequisites. There
 to build the jar. The jar itself will be placed in <code><BIDMat>/target/scala-2.10/bidmat-<version></code>. If you want to use the command line shortcute <code>bidmat</code> to start BIDMat, you should copy the jar from <code><BIDMat>/target/scala-2.10</code> to <code><BIDMat>/BIDMat.jar</code>. 
 
 ===Compiling GPU Code===
-BIDMat's native GPU code is in <code>/BIDMat/jni/src</code>. To compile it you will need the matching CUDA SDK (currently 5.5) and a compiler supported by CUDA. These are listed on the CUDA SDK site. There is a simple configure script in that directory, and in most cases you can do:
+BIDMat's native GPU code is in <code>/BIDMat/jni/src</code>. To compile it you will need the matching CUDA SDK (currently 7.0) and a compiler supported by CUDA. These are listed on the CUDA SDK site. There is a simple configure script in that directory, and in most cases you can do:
 
 <pre>
 ./configure
