@@ -409,7 +409,7 @@ will. To copy one matrix into another existing matrix,  use:
 e <-- a
 </pre>
 
-Be aware that if you need to slice the destination array, this copying will not copy the sliced portion. Slicing the other matrix (a in the above example) will work so long as the destination is not sliced. See the following example, where a remains the same after the first "copying" operation, but does get changed after the second:
+Be aware that if you need to slice the destination matrix (e in the above example), this copying will not copy the sliced portion. Slicing the other matrix (a in the above example) will work so long as the destination is not sliced. See the following example, where a remains the same after the first "copying" operation, but does get changed after the second:
 
 <pre>
 scala> val a = zeros(3,10)
