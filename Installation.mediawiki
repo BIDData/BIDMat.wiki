@@ -56,7 +56,7 @@ nvcc -c -ccbin=clang -use_fast_math -I/Users/danielseita/BIDMat/jni/include -I..
 MatKernel.cu:15:10: fatal error: 'cub/device/device_radix_sort.cuh' file not found
 </pre>
 
-Then <a href="http://nvlabs.github.io/cub/index.html">download cub</a> and unzip it in the correct directory as specified by the configuration file.
+Then <a href="http://nvlabs.github.io/cub/index.html">download cub</a> and unzip it in the correct directory as specified by the configuration file. By default, the variable is set as <code>CUB_ROOT=../../../cub</code>.
 
 We cant provide much support for developing your own GPU code, but it is not difficult. You can see from BIDMat's own kernels it involves a CUDA __global__ main C function in a .cu file in <code>BIDMat/jni/src</code>, a JNI wrapper in BIDMAT_CUMAT.cpp, and a native function declaration in Java in <code>BIDMat/src/main/java/edu/berkeley/bid/CUMAT.java</code>. Arrays are passed from Java to C using JCuda's Pointer class. 
 
