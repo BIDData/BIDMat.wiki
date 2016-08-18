@@ -1,17 +1,13 @@
 ==Prerequisites==
 * You will need a version 1.7 or later JVM. We build against an Oracle JVM but OpenJDK 1.7 (the default on Linux) seems to be working fine as the runtime. BIDMat will run as a pure java process without any acceleration at all, but that kills all the fun of using it. 
 
-* To use the native CPU libraries, you need a 64-bit Linux, Windows 7 or 8, or Intel Mac with OS 10.6-10.9. BIDMat may run on later or earlier 64-bit windows but is untested. Our Linux testing has been on RedHat Enterprise Linux 6 and Debian 6 without any issues. Other Linuxes are likely to work as well. The Mac binaries have been compiled at various times on Snow Leopard through Maverics, but unfortunately we cannot check for backward compatibility. The current version is compiled for OS 10.9. We are not planning to support 32-bit OSes. 
+* To use the native CPU libraries, you need a 64-bit Linux, Windows 7 or 8, or Intel Mac with OS 10.6 or later. BIDMat may run on later or earlier 64-bit windows but is untested. Our Linux testing has been on RedHat Enterprise Linux 6, Debian 6 and Ubuntu 14.04 without any issues. Other Linuxes are likely to work as well. The Mac binaries have been compiled at various times on Snow Leopard onwards, but unfortunately we cannot check for backward compatibility. The current version is compiled for OS 10.10. We are not planning to support 32-bit OSes. 
 
-* To benefit from GPU acceleration, you need an Nvidia Fermi or later architecture GPU (e.g. a GTX >= 500) with a recent driver. If you download the "large" BIDMat bundles, that's it. They include the jars for Scala and the shared libraries for CUDA. 
+* To benefit from GPU acceleration, you need an Nvidia Fermi or later architecture GPU (e.g. a GTX >= 500) with a recent driver. 
 
-* You need version 0.7.0a of the CUDA toolkit installed from here https://developer.nvidia.com/cuda-toolkit. Check the INSTALLING.txt file in BIDMat for info on what GPUs and versions of the CUDA toolkit are supported. The CUDA Toolkit requires a compiler. On Linux, you should have gcc and gnu development tools installed. On Macs, you need to install Xcode (which is free). On Windows, you need a supported version of Visual Studio. Most of these require a purchase, but we have had success with Visual Studio 2012 Express. The CUDA SDK will not detect VSE2012 correctly on 64bit Windows so you need to move some of the files around as described [[Visual Studio 2012 Express Setup|here]]
+* You need version 7.0 or 7.5 of the CUDA toolkit installed from here https://developer.nvidia.com/cuda-toolkit. Check the INSTALLING.txt file in BIDMat for info on what GPUs and versions of the CUDA toolkit are supported. The CUDA Toolkit requires a host compiler. On Linux, you should have gcc and gnu development tools installed. On Macs, you need to install Xcode (which is free). On Windows, you need a supported version of Visual Studio. Most of these require a purchase, but we have had success with Visual Studio 2012 Express. The CUDA SDK will not detect VSE2012 correctly on 64bit Windows so you need to move some of the files around as described [[Visual Studio 2012 Express Setup|here]]
 
 ==Executables==
-
-BIDMat is available in architecture-specific bundles at the [http://bid2.berkeley.edu/bid-data-project/download/ project download page]. These bundles include compiled versions of all the libraries you need to use BIDMat. 
-
-There are two versions of the bundles. The small version includes BIDMat and all its dependent jar and shared libraries. The large bundles also include Scala and the CUDA runtime libraries. 
 
 BIDMat source code is housed on Github at [https://github.com/BIDData/BIDMat https://github.com/BIDData/BIDMat]. Source code is included in the bundles above, but if you want to get the latest development version or contribute to it, do the following:
 
