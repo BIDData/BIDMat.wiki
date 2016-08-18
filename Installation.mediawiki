@@ -58,6 +58,37 @@ mvn scala:console
 </pre>
 NOTE: There a problems with the Scala Maven plugin and Cygwin, and the last command probably wont work from a Cygwin Terminal. If you're on Windows, open a Windows command shell and run the same command.
 
+
+You can modify the source code to customize your own version of BIDMat, although of course its better to include an unmodified bidmat dependency in your maven projects. The appropriate dependency code is in bidmat.pom. It will look something like this:
+
+<pre>
+  <repositories>
+    <repository>
+      <id>bintray-biddata-BIDData</id>
+      <name>bintray</name>
+      <url>http://dl.bintray.com/biddata/BIDData</url>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </repository>
+  </repositories>
+  <dependencies>
+    <dependency>
+      <groupId>BIDMat</groupId>
+      <artifactId>BIDMat</artifactId>
+      <version>1.1.0-cuda7.5</version>
+      <type>pom</type>
+    </dependency> 
+  </dependencies> 
+</pre>
+
+==Compiling with sbt==
+Maven is the easiest tool to use when working with releases. For current snapshots and for code that will use IScala, its easier to use Scala's sbt (simple build tool). To do this, first download the snapshot libraries for your platform with "getdevlibs.sh". Then from the BIDMat directory, do
+<pre>
+./sbt package
+</pre> 
+this will create "BIDMat.jar" in the current directory which you can start with "./bidmat". 
+
 ==Running Remotely in Windows==
 
 CUDA works seamlessly from remote machines in Linux. Using CUDA remotely with Windows can be more challenging. High-end GPUs (Tesla series) run in "TCC" mode in windows, which means that they are running outside the graphics system. Other GPUs (e.g. GTX-5XX, -6XX, 7XX and Titan) can only run in "WDM" mode, which means that are using graphics drivers and are part of the graphics system. Remote desktop disables access to the graphics system on a remote machine, which means that you cannot use CUDA with a commodity GPU on a machine you are using with Remote Desktop. This is not a problem with Tesla devices. You <b>can</b> use another remote desktop technology to access a commodity GPU, and specifically most flavors of VNC (Virtual Network Computing). We use RealVNC for our own work on remote machines.
