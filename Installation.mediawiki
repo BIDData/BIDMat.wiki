@@ -27,7 +27,13 @@ to check this. After the libraries have loaded, you should be able to do
 ./bidmat
 </pre>
 
+If all is well, the bidmat script should import BIDMat's classes and check the CUDA version and number of GPUs, which it reports something like this:
+<pre>
+1 CUDA device found, CUDA version 7.5
+</pre>
 If you're on Linux, running the "bidmat" script should work. In windows there is a bidmat.cmd script that does similar work. Its a good idea to look in these scripts and make sure the options (e.g. JVM heap size) are set to reasonable values for your machine. 
+
+==Maven Instal==
 
 
 ==Running Remotely in Windows==
