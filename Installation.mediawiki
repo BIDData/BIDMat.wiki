@@ -96,13 +96,13 @@ CUDA works seamlessly from remote machines in Linux. Using CUDA remotely with Wi
 Finally, Commodity NVIDIA GPUs do an energy-saving shutdown if they are not connected to a monitor, independent of whether a compute process is trying to use them. This is true for Windows, Linux or MacOS. So commodity devices must always be connected to a physical monitor, or to a dummy load, to be used by CUDA. You can build dummy loads with a few pennies of hardware following [http://rumorscity.com/2013/12/06/how-to-create-dummy-plugs-for-your-graphics-cards/ these directions]
 
 
-===Compiling Native Code===
-BIDMat's native code is in <code>/BIDMat/jni/src</code>. To compile it you will need the matching CUDA SDK (currently 7.0) and a compiler supported by CUDA. These are listed on the CUDA SDK site. There is a simple configure script in that directory, and in most cases you can do:
+===Compiling GPU Code===
+BIDMat's native GPU code is in <code>/BIDMat/jni/src</code>. To compile it you will need the matching CUDA SDK (currently 7.0) and a compiler supported by CUDA. These are listed on the CUDA SDK site. There is a simple configure script in that directory, and in most cases you can do:
 
 <pre>
 ./configure
 make
-make install
+make installcudalib
 </pre>
 
 make install simply places a shared library in the <code>src/main/resources/lib</code> subdirectory of your BIDMat tree. If this doesnt work, check the configure script for a missing or erroneous shell variable. 
@@ -111,15 +111,21 @@ We cant provide much support for developing your own GPU code, but it is not dif
 
 ===Compiling CPU code===
 
-BIDMat includes a number of CPU-accelerated routines that rely on Intel's compiler and the Intel Math Kernel Library (MKL). You need a version of e.g. Intel's "C++ Composer XE" for your platform. Then do
+BIDMat includes a number of CPU-accelerated routines that rely on Intel's compiler and the Intel Math Kernel Library (MKL). While it would be great to use free compilers, unfortunately only Intel's build toolchain includes acceleration of matrix operations, transcendental functions, random number generation, sparse matrix operations, and portable threading (opemMP) all of which are critical for performance. You therefore need a version of e.g. Intel's "C++ Composer XE" for your platform. Then do
+
+<pre>
+> ./configure
+> make
+> make installcpulib
+</pre>
+
+<code>make install</code> just copies the libraries into <code>BIDMat/src/main/resources/lib</code>. We rarely add to these, so you'll probably find the pre-compiled libs in the bundles for BIDMat are enough. If you are going to build both CPU and GPU libraries, do:
 
 <pre>
 > ./configure
 > make
 > make install
 </pre>
-
-<code>make install</code> just copies the libraries into <code>BIDMat/lib</code>. We rarely add to these, so you'll probably find the pre-compiled libs in the bundles for BIDMat are enough. 
 
 ===Using Eclipse===
 Eclipse has good scala integration and you can download a bundle with Eclipse and the scala plugin preinstalled from <a href="http://scala-ide.org/">here</a>. You should receive .project and .classpath files when you fetch BIDMat from github, and these define the main project settings you need for eclipse. But you will also need to connect Eclipse to the native libraries. There are two ways to do this. First you can set the "VM arguments" in your run configuration something like this:
