@@ -7,6 +7,8 @@
 
 * You need version 7.0 or 7.5 of the CUDA toolkit installed from here https://developer.nvidia.com/cuda-toolkit. Check the INSTALLING.txt file in BIDMat for info on what GPUs and versions of the CUDA toolkit are supported. The CUDA Toolkit requires a host compiler. On Linux, you should have gcc and gnu development tools installed. On Macs, you need to install Xcode (which is free). On Windows, you need a supported version of Visual Studio. Most of these require a purchase, but we have had success with Visual Studio 2012 Express. The CUDA SDK will not detect VSE2012 correctly on 64bit Windows so you need to move some of the files around as described [[Visual Studio 2012 Express Setup|here]]
 
+Note that you dont need Scala installed on your machine. The "getdevlibs.sh" script below downloads a copy of IScala which is a Scala runtime which supports running in a notebook. Maven installs a copy of scala to match the dependencies in BIDMat's libraries. 
+
 ==Current Development Version==
 
 BIDMat source code is housed on Github at [https://github.com/BIDData/BIDMat https://github.com/BIDData/BIDMat]. Source code is included in the bundles above, but if you want to get the latest development version or contribute to it, do the following:
