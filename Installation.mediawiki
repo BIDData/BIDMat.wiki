@@ -97,7 +97,7 @@ Finally, Commodity NVIDIA GPUs do an energy-saving shutdown if they are not conn
 
 
 ===Compiling GPU Code===
-BIDMat's native GPU code is in <code>/BIDMat/jni/src</code>. To compile it you will need the matching CUDA SDK (currently 7.0) and a compiler supported by CUDA. These are listed on the CUDA SDK site. There is a simple configure script in that directory, and in most cases you can do:
+BIDMat's native GPU code is in <code>/BIDMat/jni/src</code>. To compile it you will need the matching CUDA SDK (currently 7.0 or 7.5) and a compiler supported by CUDA. These are listed on the CUDA SDK site. There is a simple configure script in that directory, and in most cases you can do:
 
 <pre>
 ./configure
