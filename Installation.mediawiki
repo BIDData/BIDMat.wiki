@@ -33,7 +33,7 @@ If all is well, the bidmat script should import BIDMat's classes and check the C
 </pre>
 If you're on Linux, running the "bidmat" script should work. In windows there is a bidmat.cmd script that does similar work. Its a good idea to look in these scripts and make sure the options (e.g. JVM heap size) are set to reasonable values for your machine. 
 
-==Installing with Maven==
+==Installing a Release with Maven==
 BIDMach can be built and run with several versions of CUDA under Maven. Make sure you have a Maven version >=3.0.
 You can build BIDMach for a specific CUDA/JCUDA version by setting those properties inside the pom file. After git clone, there will be a pom-sample.xml file the BIDMach directory. Copy it to pom.xml and edit for the BIDMat and CUDA/JCUDA version you want to use. 
 <pre>
