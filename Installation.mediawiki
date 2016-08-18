@@ -42,13 +42,13 @@ You can also start a Jupyter notebook if you have Jupyter installed on your mach
 
 ==Installing a Release with Maven==
 BIDMach can be built and run with several versions of CUDA under Maven. Make sure you have a Maven version >=3.0.
-You can build BIDMach for a specific CUDA/JCUDA version by setting those properties inside the pom file. After git clone, there will be a pom-sample.xml file the BIDMach directory. Copy it to pom.xml and edit for the BIDMat and CUDA/JCUDA version you want to use. 
+You can build BIDMach for a specific CUDA versions by setting those properties inside the pom file. After git clone, there will be a pom-sample.xml file the BIDMach directory. Copy it to pom.xml and edit for the BIDMat and CUDA/JCUDA version you want to use. 
 <pre>
 git clone http://github.com/BIDData/BIDMach
 cd BIDMach
 cp pom-sample.xml pom.xml
 </pre>
-Set the BIDMat/CUDA/JCUDA version in pom.xml to "1.1.0/7.0/0.7.0a" or "1.1.0/7.5/0.7.5b". Then run
+Set version/jcudaVersion in pom.xml to "1.1.0-cuda7.0/0.7.0a" or "1.1.0-cuda7.5/0.7.5b". Then run
 <pre>
 mvn package
 </pre>
