@@ -96,7 +96,7 @@ CUDA works seamlessly from remote machines in Linux. Using CUDA remotely with Wi
 Finally, Commodity NVIDIA GPUs do an energy-saving shutdown if they are not connected to a monitor, independent of whether a compute process is trying to use them. This is true for Windows, Linux or MacOS. So commodity devices must always be connected to a physical monitor, or to a dummy load, to be used by CUDA. You can build dummy loads with a few pennies of hardware following [http://rumorscity.com/2013/12/06/how-to-create-dummy-plugs-for-your-graphics-cards/ these directions]
 
 
-===Compiling GPU Code===
+===Compiling Native GPU Libraries===
 BIDMat's native GPU code is in <code>/BIDMat/jni/src</code>. To compile it you will need the matching CUDA SDK (currently 7.0 or 7.5) and a compiler supported by CUDA. These are listed on the CUDA SDK site. There is a simple configure script in that directory, and in most cases you can do:
 
 <pre>
@@ -109,7 +109,7 @@ make install simply places a shared library in the <code>src/main/resources/lib<
 
 We cant provide much support for developing your own GPU code, but it is not difficult. You can see from BIDMat's own kernels it involves a CUDA __global__ main C function in a .cu file in <code>BIDMat/jni/src</code>, a JNI wrapper in BIDMAT_CUMAT.cpp, and a native function declaration in Java in <code>BIDMat/src/main/java/edu/berkeley/bid/CUMAT.java</code>. Arrays are passed from Java to C using JCuda's Pointer class. 
 
-===Compiling CPU code===
+===Compiling Native CPU Libraries===
 
 BIDMat includes a number of CPU-accelerated routines that rely on Intel's compiler and the Intel Math Kernel Library (MKL). While it would be great to use free compilers, unfortunately only Intel's build toolchain includes acceleration of matrix operations, transcendental functions, random number generation, sparse matrix operations, and portable threading (opemMP) all of which are critical for performance. You therefore need a version of e.g. Intel's "C++ Composer XE" for your platform. Then do
 
