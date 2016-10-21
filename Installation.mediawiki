@@ -1,13 +1,13 @@
 ==Prerequisites==
 * You will need a version 1.7 or later JVM. We build against an Oracle JVM but OpenJDK 1.7 (the default on Linux) seems to be working fine as the runtime. BIDMat will run as a pure java process without any acceleration at all, but that kills all the fun of using it. 
 
-* To use the native CPU libraries, you need a 64-bit Linux, Windows 7 or 8, or Intel Mac with OS 10.6 or later. BIDMat may run on later or earlier 64-bit windows but is untested. Our Linux testing has been on RedHat Enterprise Linux 6, Debian 6 and Ubuntu 14.04 without any issues. Other Linuxes are likely to work as well. The Mac binaries have been compiled at various times on Snow Leopard onwards, but unfortunately we cannot check for backward compatibility. The current version is compiled for OS 10.10. We are not planning to support 32-bit OSes. 
+* To use the native CPU libraries, you need a 64-bit Linux, Windows 7 or 8, or Intel Mac with OS 10.6 or later. BIDMat may run on later or earlier 64-bit windows but is untested. Our Linux testing has been on RedHat Enterprise Linux 6, Debian 6, Ubuntu 14.04 and Amazon Linux without any issues. Other Linuxes are likely to work as well. The Mac binaries have been compiled at various times on Snow Leopard onwards, but unfortunately we cannot check for backward compatibility. The current version is compiled for OS 10.10. We are not planning to support 32-bit OSes. 
 
-* To benefit from GPU acceleration, you need an Nvidia Fermi or later architecture GPU (e.g. a GTX >= 500) with a recent driver. 
+* To benefit from GPU acceleration, you need an Nvidia Fermi or later architecture GPU (e.g. a GTX >= 500) with a recent driver. Fermi support is likely to disappear soon however. 
 
-* You need version 7.0 or 7.5 of the CUDA toolkit installed from here https://developer.nvidia.com/cuda-toolkit. Check the INSTALLING.txt file in BIDMat for info on what GPUs and versions of the CUDA toolkit are supported. The CUDA Toolkit requires a host compiler. On Linux, you should have gcc and gnu development tools installed. On Macs, you need to install Xcode (which is free). On Windows, you need a supported version of Visual Studio. Most of these require a purchase, but we have had success with Visual Studio 2012 Express. The CUDA SDK will not detect VSE2012 correctly on 64bit Windows so you need to move some of the files around as described [[Visual Studio 2012 Express Setup|here]]
+* You need version 7.0 or 7.5 or 8.0 of the CUDA toolkit installed from here https://developer.nvidia.com/cuda-toolkit. Check the INSTALLING.txt file in BIDMat for info on what GPUs and versions of the CUDA toolkit are supported. The CUDA Toolkit requires a host compiler. On Linux, you should have gcc and gnu development tools installed. On Macs, you need to install Xcode (which is free). On Windows, you need a supported version of Visual Studio. Most of these require a purchase, but we have had success with Visual Studio 2012 Express. The CUDA SDK will not detect VSE2012 correctly on 64bit Windows so you need to move some of the files around as described [[Visual Studio 2012 Express Setup|here]]
 
-Note that you dont need Scala installed on your machine. The "getdevlibs.sh" script below downloads a copy of IScala which is a Scala runtime which supports running in a notebook. Maven installs a copy of scala to match the dependencies in BIDMat's libraries. 
+Note that you dont need Scala installed on your machine. Maven installs a copy of scala to match the dependencies in BIDMat's libraries. 
 
 ==Current Development Version==
 
@@ -18,9 +18,9 @@ BIDMat source code is housed on Github at [https://github.com/BIDData/BIDMat htt
 * This will create a directory BIDMat under the parent containing the source code. 
 * cd to the BIDMat directory and do
 <pre>
-./getdevlibs.sh
+mvn install
 </pre>
-This will download all the libraries (jar files and native libraries) for your platform and CUDA version. The script automatically determines the CUDA version by invoking the CUDA compiler "nvcc --version". Make sure your paths are set so that the right version of CUDA (if you have multiple versions) is first in $PATH. You can do 
+This will download all the libraries (java and native jar files) for your platform and CUDA version. The script automatically determines the CUDA version by invoking the CUDA compiler "nvcc --version". Make sure your paths are set so that the right version of CUDA (if you have multiple versions) is first in $PATH. You can do 
 <pre>
 nvcc --version
 </pre>
@@ -48,7 +48,7 @@ git clone http://github.com/BIDData/BIDMach
 cd BIDMach
 cp pom-sample.xml pom.xml
 </pre>
-Set version/jcudaVersion in pom.xml to "1.1.0-cuda7.0/0.7.0a" or "1.1.0-cuda7.5/0.7.5b". Then run
+Set version/jcudaVersion in pom.xml to "1.1.0-cuda7.0/0.7.0a" or "1.1.0-cuda7.5/0.7.5b" or "1.1.1-cuda8.0/0.8.0RC". Then run
 <pre>
 mvn package
 </pre>
