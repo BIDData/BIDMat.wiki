@@ -121,12 +121,22 @@ BIDMat includes a number of CPU-accelerated routines that rely on Intel's compil
 > make installcpulib
 </pre>
 
-<code>make install</code> just copies the libraries into <code>BIDMat/src/main/resources/lib</code>. We rarely add to these, so you'll probably find the pre-compiled libs in the bundles for BIDMat are enough. If you are going to build both CPU and GPU libraries, do:
+<code>make install</code> just copies the libraries into <code>BIDMat/src/main/resources/lib</code>. Then to package these into jars used by BIDMat, cd to the main BIDMat directory and do:
+<pre>
+mvn -Dgpu install
+</pre>
+
+We rarely add to these, so you'll probably find the pre-compiled libs in the bundles for BIDMat are enough. If you are going to build both CPU and GPU libraries (which means you have purchased the Intel compiler), do:
 
 <pre>
 > ./configure
 > make
 > make install
+</pre>
+
+The to wrap these as jars used by BIDMat, cd to the main BIDMat directory and do:
+<pre>
+mvn -Dcpu -Dgpu install
 </pre>
 
 ===Using Eclipse===
