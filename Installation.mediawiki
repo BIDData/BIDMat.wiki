@@ -7,6 +7,8 @@
 
 * You need version 7.0 or 7.5 or 8.0 of the CUDA toolkit installed from here https://developer.nvidia.com/cuda-toolkit. Check the INSTALLING.txt file in BIDMat for info on what GPUs and versions of the CUDA toolkit are supported. The CUDA Toolkit requires a host compiler. On Linux, you should have gcc and gnu development tools installed. On Macs, you need to install Xcode (which is free). On Windows, you need a supported version of Visual Studio. Most of these require a purchase, but we have had success with Visual Studio 2012 Express. The CUDA SDK will not detect VSE2012 correctly on 64bit Windows so you need to move some of the files around as described [[Visual Studio 2012 Express Setup|here]]
 
+* Apache maven 3.0 or later.
+
 Note that you dont need Scala installed on your machine. Maven installs a copy of scala to match the dependencies in BIDMat's libraries. 
 
 ==Current Development Version==
@@ -34,30 +36,30 @@ If all is well, the bidmat script should import BIDMat's classes and check the C
 1 CUDA device found, CUDA version 7.5
 </pre>
 If you're on Linux, running the "bidmat" script should work. In windows there is a bidmat.cmd script that does similar work. Its a good idea to look in these scripts and make sure the options (e.g. JVM heap size) are set to reasonable values for your machine. 
+You can also start a scala interpreter from maven with the command below, although there are terminal bugs in cygwin/windows that make it unusable there. You can instead start bidmat from a windows command prompt with the command below:
+<pre> 
+mvn scala:console
+</pre>
+Note that this invocation doesnt load the bidmat init file. You have to load it manually with:
+<pre>
+scala&lt; :load lib/bidmat_init.scala
+</pre>
 
 You can also start a Jupyter notebook if you have Jupyter installed on your machine. To do this call:
 <pre>
 ./bidmat notebook
 </pre>
 
-==Installing a Release with Maven==
-BIDMach can be built and run with several versions of CUDA under Maven. Make sure you have a Maven version >=3.0.
-You can build BIDMach for a specific CUDA versions by setting those properties inside the pom file. After git clone, there will be a pom-sample.xml file the BIDMach directory. Copy it to pom.xml and edit for the BIDMat and CUDA/JCUDA version you want to use. 
-<pre>
-git clone http://github.com/BIDData/BIDMach
-cd BIDMach
-cp pom-sample.xml pom.xml
-</pre>
-Set version/jcudaVersion in pom.xml to "1.1.0-cuda7.0/0.7.0a" or "1.1.0-cuda7.5/0.7.5b" or "1.1.1-cuda8.0/0.8.0RC". Then run
+==Installing a Specific Release with Maven==
+To install a specific version other than the default, edit the pom.xml file and set version/jcudaVersion to "1.1.0-cuda7.0/0.7.0a" or "1.1.0-cuda7.5/0.7.5b" or "1.1.1-cuda8.0/0.8.0RC". Then run
 <pre>
 mvn package
 </pre>
-To start an interpreter do:
-<pre> 
-mvn scala:console
+or 
+<pre>
+mvn install
 </pre>
-NOTE: There a problems with the Scala Maven plugin and Cygwin, and the last command probably wont work from a Cygwin Terminal. If you're on Windows, open a Windows command shell and run the same command.
-
+To install in your local repo. 
 
 You can modify the source code to customize your own version of BIDMat, although of course its better to include an unmodified bidmat dependency in your maven projects. The appropriate dependency code is in bidmat.pom. It will look something like this:
 
