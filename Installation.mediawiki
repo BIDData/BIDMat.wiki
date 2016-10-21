@@ -42,7 +42,7 @@ mvn scala:console
 </pre>
 Note that this invocation doesnt load the bidmat init file. You have to load it manually with:
 <pre>
-scala&lt; :load lib/bidmat_init.scala
+scala> :load lib/bidmat_init.scala
 </pre>
 
 You can also start a Jupyter notebook if you have Jupyter installed on your machine. To do this call:
