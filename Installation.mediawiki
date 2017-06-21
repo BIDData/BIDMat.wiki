@@ -1,13 +1,13 @@
 ==Prerequisites==
-* You will need a version 1.7 or later JVM. We build against an Oracle JVM but OpenJDK 1.7 (the default on Linux) seems to be working fine as the runtime. BIDMat will run as a pure java process without any acceleration at all, but that kills all the fun of using it. 
+* You will need a version 1.7 or later JDK (JDK 8 recommended). We build against an Oracle JVM but OpenJDK 1.8 (the default on Linux) seems to be working fine as the runtime. BIDMat will run as a pure java process without any acceleration at all, but that kills all the fun of using it. 
 
-* To use the native CPU libraries, you need a 64-bit Linux, Windows 7 or 8, or Intel Mac with OS 10.6 or later. BIDMat may run on later or earlier 64-bit windows but is untested. Our Linux testing has been on RedHat Enterprise Linux 6, Debian 6, Ubuntu 14.04 and Amazon Linux without any issues. Other Linuxes are likely to work as well. The Mac binaries have been compiled at various times on Snow Leopard onwards, but unfortunately we cannot check for backward compatibility. The current version is compiled for OS 10.10. We are not planning to support 32-bit OSes. 
+* To use the native CPU libraries, you need a 64-bit Linux, Windows 7 or 8, or Intel Mac with OS 10.6 or later. BIDMat may run on later or earlier 64-bit windows but is untested. Our Linux testing has been on RedHat Enterprise Linux 6, Debian 6, Ubuntu 14.04 and 16.04 and Amazon Linux without any issues. Other Linuxes are likely to work as well. The Mac binaries have been compiled at various times on Snow Leopard onwards, but unfortunately we cannot check for backward compatibility. The current version is compiled for OS 10.10. We are not planning to support 32-bit OSes. 
 
 * To benefit from GPU acceleration, you need an Nvidia Fermi or later architecture GPU (e.g. a GTX >= 500) with a recent driver. Fermi support is likely to disappear soon however. 
 
 * You need version 7.0 or 7.5 or 8.0 of the CUDA toolkit installed from here https://developer.nvidia.com/cuda-toolkit. Check the INSTALLING.txt file in BIDMat for info on what GPUs and versions of the CUDA toolkit are supported. The CUDA Toolkit requires a host compiler. On Linux, you should have gcc and gnu development tools installed. On Macs, you need to install Xcode (which is free). On Windows, you need a supported version of Visual Studio. Most of these require a purchase, but we have had success with Visual Studio 2012 Express. The CUDA SDK will not detect VSE2012 correctly on 64bit Windows so you need to move some of the files around as described [[Visual Studio 2012 Express Setup|here]]
 
-* Apache maven 3.0 or later.
+* Apache maven 3.X.
 
 Note that you dont need Scala installed on your machine. Maven installs a copy of scala to match the dependencies in BIDMat's libraries. 
 
@@ -20,7 +20,7 @@ BIDMat source code is housed on Github at [https://github.com/BIDData/BIDMat htt
 * This will create a directory BIDMat under the parent containing the source code. 
 * cd to the BIDMat directory and do
 <pre>
-mvn install
+mvn clean install
 </pre>
 This will download all the libraries (java and native jar files) for your platform and CUDA version. The script automatically determines the CUDA version by invoking the CUDA compiler "nvcc --version". Make sure your paths are set so that the right version of CUDA (if you have multiple versions) is first in $PATH. You can do 
 <pre>
@@ -33,7 +33,7 @@ to check this. After the libraries have loaded, you should be able to do
 
 If all is well, the bidmat script should import BIDMat's classes and check the CUDA version and number of GPUs, which it reports something like this:
 <pre>
-1 CUDA device found, CUDA version 7.5
+1 CUDA device found, CUDA version 8.0
 </pre>
 If you're on Linux, running the "bidmat" script should work. In windows there is a bidmat.cmd script that does similar work. Its a good idea to look in these scripts and make sure the options (e.g. JVM heap size) are set to reasonable values for your machine. 
 You can also start a scala interpreter from maven with the command below, although there are terminal bugs in cygwin/windows that make it unusable there. You can instead start bidmat from a windows command prompt with the command below:
@@ -51,11 +51,7 @@ You can also start a Jupyter notebook if you have Jupyter installed on your mach
 </pre>
 
 ==Installing a Specific Release with Maven==
-To install a specific version other than the default, edit the pom.xml file and set version/jcudaVersion to "1.1.0-cuda7.0/0.7.0a" or "1.1.0-cuda7.5/0.7.5b" or "1.1.1-cuda8.0/0.8.0RC". Then run
-<pre>
-mvn package
-</pre>
-or 
+To install a specific version other than the default, edit the pom.xml file and set version/jcudaVersion to "1.1.0-cuda7.0/0.7.0a" or "1.1.0-cuda7.5/0.7.5b". Then run
 <pre>
 mvn install
 </pre>
@@ -85,7 +81,7 @@ You can modify the source code to customize your own version of BIDMat, although
 </pre>
 
 ==Compiling with sbt==
-Maven is the easiest tool to use when working with releases. For current snapshots and for code that will use IScala, its easier to use Scala's sbt (simple build tool). To do this, first download the snapshot libraries for your platform with "getdevlibs.sh". Then from the BIDMat directory, do
+Maven is the official build tool now because of its support for profiles and native code. We include and sbt build file, but it is not guaranteed to be up-to-date. From the BIDMat directory, do
 <pre>
 ./sbt package
 </pre> 
@@ -99,7 +95,7 @@ Finally, Commodity NVIDIA GPUs do an energy-saving shutdown if they are not conn
 
 
 ===Compiling Native GPU Libraries===
-BIDMat's native GPU code is in <code>/BIDMat/jni/src</code>. To compile it you will need the matching CUDA SDK (currently 7.0 or 7.5) and a compiler supported by CUDA. These are listed on the CUDA SDK site. There is a simple configure script in that directory, and in most cases you can do:
+BIDMat's native GPU code is in <code>/BIDMat/jni/src</code>. To compile it you will need the matching CUDA SDK (currently 7.0, 7.5, 8.0) and a compiler supported by CUDA. These are listed on the CUDA SDK site. There is a simple configure script in that directory, and in most cases you can do:
 
 <pre>
 ./configure
