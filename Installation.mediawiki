@@ -1,15 +1,41 @@
 ==Prerequisites==
-* You will need a version 1.7 or later JDK (JDK 8 recommended). We build against an Oracle JVM but OpenJDK 1.8 (the default on Linux) seems to be working fine as the runtime. BIDMat will run as a pure java process without any acceleration at all, but that kills all the fun of using it. 
 
-* To use the native CPU libraries, you need a 64-bit Linux, Windows 7 or 8, or Intel Mac with OS 10.6 or later. BIDMat may run on later or earlier 64-bit windows but is untested. Our Linux testing has been on RedHat Enterprise Linux 6, Debian 6, Ubuntu 14.04 and 16.04 and Amazon Linux without any issues. Other Linuxes are likely to work as well. The Mac binaries have been compiled at various times on Snow Leopard onwards, but unfortunately we cannot check for backward compatibility. The current version is compiled for OS 10.10. We are not planning to support 32-bit OSes. 
+To benefit from the native libraries you need a compatible CPU/OS and GPU. CPU native libraries were built for 64-bit IA (Intel Architecture) machines using the Intel Compiler on Windows, Linux and Mac. To use GPU acceleration you need an NVIDIA Fermi or later architecture (GTX 500 or higher) that supports CUDA. A number of advanced kernels only run on Kepler (GTX 600 or higher). We have tested BIDMach on 
+* Windows 7, 8 and 8.1 64-bit
+* Linux Redhat Enterprise 6.2, Amazon Linux and Ubuntu 14 and 16
+* Mac OS 10.5 - 10.12
 
-* To benefit from GPU acceleration, you need an Nvidia Fermi or later architecture GPU (e.g. a GTX >= 500) with a recent driver. Fermi support is likely to disappear soon however. 
+===CUDA===
+Make sure a supported version of CUDA is installed on the machine (8.0 now), and that the CUDA runtime libraries are in the library path
+* LD_LIBRARY_PATH on Linux
+* %PATH% on Windows
+* On Mac OSX, link ~/Library/Java/Extensions to point to the CUDA library path
 
-* You need version 7.0 or 7.5 or 8.0 of the CUDA toolkit installed from here https://developer.nvidia.com/cuda-toolkit. Check the INSTALLING.txt file in BIDMat for info on what GPUs and versions of the CUDA toolkit are supported. The CUDA Toolkit requires a host compiler. On Linux, you should have gcc and gnu development tools installed. On Macs, you need to install Xcode (which is free). On Windows, you need a supported version of Visual Studio. Most of these require a purchase, but we have had success with Visual Studio 2012 Express. The CUDA SDK will not detect VSE2012 correctly on 64bit Windows so you need to move some of the files around as described [[Visual Studio 2012 Express Setup|here]]
+The library paths depend on where the CUDA toolkit was installed, but on Linux the default it /usr/local/cuda/lib etc.
 
-* Apache maven 3.X.
+To build the libraries, you also need the CUDA compiler nvcc in your $PATH. $PATH should contain the cuda binary path for the version of CUDA you plan to use, e.g. /usr/local/cuda-8.0/bin. To check this, do 
+<pre>
+nvcc --version
+</pre>
+which will print out the CUDA version for the compiler. 
 
-Note that you dont need Scala installed on your machine. Maven installs a copy of scala to match the dependencies in BIDMat's libraries. 
+===CUDNN===
+To use GPU-accelerated deep learning kernels, you should install CUDNN 5.0.
+
+===Java===
+You will need a version of Java 8 JDK, either the Oracle JDK, or OpenJDK on Linux. 
+
+Note that you dont need Scala installed on your machine. Maven installs the dependencies in BIDMach's libraries and the bidmach script loads IScala.
+
+===Maven===
+BIDMach is built with maven 3.x
+
+===Installing on MacOSX Yosemite or later===
+Due to the additional security features on recent Mac OSes, its no longer possible to pass the path to the CUDA libraries through DYLD_LIBRARY_PATH. The library path is hard-wired and cannot be changed. The easiest way to add the libraries is to make a symlink from one of the (unused) library extensions. i.e. 
+<pre>
+mkdir ~/Library/Java
+ln -s /usr/local/cuda/lib ~/Library/Java/Extensions
+</pre>
 
 ==Current Development Version==
 
