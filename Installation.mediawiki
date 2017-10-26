@@ -107,11 +107,11 @@ You can modify the source code to customize your own version of BIDMat, although
 </pre>
 
 ==Compiling with sbt==
-Maven is the official build tool now because of its support for profiles and native code. We include and sbt build file, but it is not guaranteed to be up-to-date. From the BIDMat directory, do
+Maven is the official build tool now because of its support for profiles and native code. BIDMach requires hardware-specific dependencies which are loaded automatically by maven. sbt cannot currently do this, so you first need to build using maven by doing "mvn clean install" in the main BIDMat directory. Then you can do:
 <pre>
 ./sbt package
 </pre> 
-this will create "BIDMat.jar" in the current directory which you can start with "./bidmat". 
+and you can run it with "./sbt console". 
 
 ==Running Remotely in Windows==
 
@@ -121,7 +121,7 @@ Finally, Commodity NVIDIA GPUs do an energy-saving shutdown if they are not conn
 
 
 ===Compiling Native GPU Libraries===
-BIDMat's native GPU code is in <code>/BIDMat/jni/src</code>. To compile it you will need the matching CUDA SDK (currently 7.0, 7.5, 8.0) and a compiler supported by CUDA. These are listed on the CUDA SDK site. There is a simple configure script in that directory, and in most cases you can do:
+BIDMat's native GPU code is in <code>/BIDMat/jni/src</code>. To compile it you will need the matching CUDA SDK (currently 8.0) and a compiler supported by CUDA. These are listed on the CUDA SDK site. There is a simple configure script in that directory, and in most cases you can do:
 
 <pre>
 ./configure
