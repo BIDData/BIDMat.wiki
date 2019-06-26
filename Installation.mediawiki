@@ -1,12 +1,12 @@
 ==Prerequisites==
 
 To benefit from the native libraries you need a compatible CPU/OS and GPU. CPU native libraries were built for 64-bit IA (Intel Architecture) machines using the Intel Compiler on Windows, Linux and Mac. To use GPU acceleration you need an NVIDIA Fermi or later architecture (GTX 500 or higher) that supports CUDA. A number of advanced kernels only run on Kepler (GTX 600 or higher). We have tested BIDMat on 
-* Windows 7, 8 and 8.1 64-bit
+* Windows 7, 8, 8.1 and 10 64-bit
 * Linux Redhat Enterprise 6.2, Amazon Linux and Ubuntu 14 and 16
 * Mac OS 10.5 - 10.12
 
 ===CUDA===
-Make sure a supported version of CUDA is installed on the machine (8.0 now), and that the CUDA runtime libraries are in the library path
+Make sure a supported version of CUDA is installed on the machine (9.2 now), and that the CUDA runtime libraries are in the library path
 * LD_LIBRARY_PATH on Linux
 * %PATH% on Windows
 * On Mac OSX, link ~/Library/Java/Extensions to point to the CUDA library path
@@ -20,7 +20,7 @@ nvcc --version
 which will print out the CUDA version for the compiler. 
 
 ===CUDNN===
-To use GPU-accelerated deep learning kernels, you should install CUDNN 5.0.
+To use GPU-accelerated deep learning kernels, you should install CUDNN 7.6 for CUDA 9.2.
 
 ===Java===
 You will need a version of Java 8 JDK, either the Oracle JDK, or OpenJDK on Linux. 
